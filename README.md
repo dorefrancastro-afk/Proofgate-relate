@@ -6,7 +6,7 @@ A stale approval can let an agent act on revoked evidence. ProofGate checks the 
 
 [Try the browser lab](#run-the-browser-lab) · [Run the three native cases](#run-the-native-reference) · [Explore the saved Relate graphs](docs/jury/README.md) · [Inspect the candidate evidence](docs/final-closure/README.md)
 
-[Watch the original R3.1 purchasing walkthrough](https://youtu.be/lCtSYDWLaCM). The Final Closure video in the private candidate package covers the interactive DevOps and Documents labs, native receipt recovery and the paired benchmark.
+[Watch the original R3.1 purchasing walkthrough](https://youtu.be/lCtSYDWLaCM). The 60-second film in the private candidate package shows the offline demonstration, the interactive DevOps and Documents labs, native receipt recovery and the paired benchmark. The HTTP mock can be run separately using the steps below.
 
 ## What Relate does
 
@@ -90,7 +90,25 @@ PYTHONPATH="$PWD/app/src" "$RUN_ROOT/native/venv/bin/python" -B -m proofgate.jur
   --mode offline --fixture-approval --data-dir "$RUN_ROOT/approved"
 ```
 
-These examples use a deterministic proposer and require no credentials. To run all three native domains and inspect fresh persistent outcomes:
+The purchasing agent has three explicit modes. `offline` uses a deterministic proposer. `mock` serves versioned Chat Completions responses on loopback and sends them through the same HTTP adapter and tool-call parser as the real provider. Both modes run without a credential or a paid service. In either case the proposal enters the native gateway, which checks evidence, policy and approval, records the local effect when authorized and recovers the stored receipt on retry. The mock supplies only the model's responses. The separate `--fixture-approval` flag supplies approval for the fictional order.
+
+To try the HTTP path with one valid proposal, start with the native environment created above.
+
+```bash
+PYTHONPATH="$PWD/app/src" "$RUN_ROOT/native/venv/bin/python" -B -m proofgate.jury_agent \
+  --mode mock --mock-scenario valid --fixture-approval --data-dir "$RUN_ROOT/mock-valid"
+```
+
+For all ten purchasing scenarios, give the acceptance script a new directory. Its `acceptance.json` links the provider and tool interactions to the observed proposal, decision, effect and receipt. The scenarios include missing approval, evidence revoked between proposal and execution, unauthorized direct execution, payload changes, retries and an independent order.
+
+```bash
+PYTHONPATH="$PWD/app/src:$PWD" "$RUN_ROOT/native/venv/bin/python" -B \
+  scripts/jury_mock_acceptance.py "$RUN_ROOT/mock-suite"
+```
+
+`provider` uses a real tool-capable model selected with `--model`. The hosted OpenAI path reads `OPENAI_API_KEY` from the operator's environment and may incur a charge. A local compatible model can use a loopback port. Each mode is selected explicitly. The film and the HTTP mock provide evidence for the credential-free routes. Real model inference has a separate qualification status. [Provider setup and limits](docs/competitive/AGENT_INTEGRATION_REPORT.md#run)
+
+To run all three native domains and inspect fresh persistent outcomes:
 
 ```bash
 export PYTHONPATH="$PWD:$PWD/app/src:$PWD/tests"
@@ -129,7 +147,7 @@ The script records the Git SHA, native replays, browser observations, parity res
 
 ## Scope and credits
 
-The static browser runs fictional proposals and shows decisions and links. Native local effects come from a separate Python command and private workspace. The demo covers no external procurement, production deployment, payment or identity system. Live model inference remains unverified because the qualification environment lacked an authorized provider or a local tool-capable model. A lost browser profile may remove the purchasing case's OPFS state.
+The static browser runs fictional proposals and shows decisions and links. Native local effects come from a separate Python command and private workspace. The demo covers no external procurement, production deployment, payment or identity system. The mock contract applies to the purchasing proposer. DevOps and Documents exercise native evidence checks and file publication independently. Live model inference remains unverified. A lost browser profile may remove the purchasing case's OPFS state.
 
 ProofGate was created by DoreCastro. Relate by Neo4j supplies both embedded graph engines. OpenAI Codex assisted implementation, documentation and verification.
 

@@ -34,7 +34,7 @@ from .contracts import ReadPolicy, ReadQuote, ReadSupplier, RequestVerification
 
 
 _AGENT = "agent"
-_MODES = frozenset({"offline-double", "replay", "jury-provider", "jury-offline"})
+_MODES = frozenset({"offline-double", "replay", "jury-provider", "jury-offline", "jury-mock"})
 _END_STATES = frozenset({"COMPLETED", "FAILED", "TIMED_OUT"})
 _CHECK_LIMITS = {"max_nodes": 2000, "max_edges": 6000}
 _MAX_SOURCE_BYTES = 16_384

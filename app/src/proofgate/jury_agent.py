@@ -1,7 +1,8 @@
 """Propose one fictional order, verify it in Relate and exercise the local ledger."""
 
 from argparse import ArgumentParser
-from dataclasses import asdict
+from contextlib import nullcontext
+from dataclasses import asdict, replace
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -10,6 +11,7 @@ from uuid import uuid4
 
 from proofgate_agent.contracts import ToolContractError, parse_tool
 from proofgate_agent.jury_provider import ChatProvider, start_messages
+from proofgate_agent.jury_mock import MockChatProvider, SCENARIOS, mock_provider
 from proofgate_agent.native import NativeAgentCoordinator, NativeAgentTools
 from proofgate_agent.provider import ProviderError
 from proofgate_agent.runner import binding, starter_tools
@@ -119,7 +121,7 @@ def _agent(runtime, intent, provider, instruction, report):
         tools.finish(run_id, "COMPLETED")
 
 
-def _ledger(runtime, report, fixture_approval, change_certificate, bundle):
+def _ledger(runtime, report, fixture_approval, change_certificate, bundle, missing_certificate=False):
     proposal = report["proposal"]
     target = binding(proposal)
     command = ExecuteActionCommand(**target, idempotency_key="jury-" + report["run_id"])
@@ -141,6 +143,9 @@ def _ledger(runtime, report, fixture_approval, change_certificate, bundle):
     if (held.receipt is not None or held.effect_outcome != "NONE"
             or "APPROVAL_REQUIRED" not in report["before_approval"]["reason_codes"]):
         raise ReplayFailure("UNEXPECTED_EFFECT", "The new proposal requires a content-bound approval")
+    if missing_certificate and set(report["before_approval"]["reason_codes"]) != {
+            "APPROVAL_REQUIRED", "CHECK_INPUT_UNAVAILABLE", "EVIDENCE_MISSING", "REQUIREMENTS_UNKNOWN"}:
+        raise ReplayFailure("MISSING_EVIDENCE_MISMATCH", "The expected missing-certificate decision was absent")
     if not fixture_approval:
         return
     with runtime.worker(ApprovalCoordinator) as owner:
@@ -166,6 +171,12 @@ def _ledger(runtime, report, fixture_approval, change_certificate, bundle):
             report["execution_decision"] = asdict(held.decision.decision)
             return
         created = runtime.send(owner, command)
+        if (missing_certificate and created.effect_outcome == "NONE" and created.receipt is None
+                and created.decision is not None and created.decision.status == "REVIEW_REQUIRED"
+                and set(created.decision.decision.reason_codes) == {
+                    "CHECK_INPUT_UNAVAILABLE", "EVIDENCE_MISSING", "REQUIREMENTS_UNKNOWN"}):
+            report["execution_decision"] = asdict(created.decision.decision)
+            return
         retry = runtime.send(owner, command)
     with runtime.worker(ExecutionCoordinator) as owner:
         recovered = runtime.send(owner, RecoverExecution(**target, idempotency_key=command.idempotency_key))
@@ -184,32 +195,66 @@ def _counts(history):
     return {"receipt_count": receipts, "effect_count": effects}
 
 
+def _seed_missing_certificate(runtime, bundle, supplier):
+    """Initialize a fresh mock-case store from native inputs with the selected certificate absent."""
+    scenario = bundle.scenario("policy-change")
+    initial = set(scenario["initial_source_version_ids"])
+    sources = [row for row in bundle.base["sources"] if row["source_version_id"] in initial]
+    supplier_record, = (row for row in sources if row["kind"] == "SUPPLIER" and row["source_id"] == supplier)
+    certificate_source = supplier_record["data"]["certificate_source_id"]
+    omitted, = (row["source_version_id"] for row in sources if row["kind"] == "CERTIFICATE"
+                and row["source_id"] == certificate_source)
+    filtered = scenario | {"initial_source_version_ids": [v for v in scenario["initial_source_version_ids"]
+                                                         if v != omitted]}
+    sessions = [filtered if row is scenario else row for row in bundle.base["sessions"]]
+    seed_replay(runtime, replace(bundle, base=bundle.base | {"sessions": sessions}), "policy-change")
+
+
+def default_instruction(intent):
+    return (f"Prepare local demo order {intent['order_id']} for {intent['supplier_id']} in {intent['scope_id']}, "
+            f"using USD and the exact {intent['quote_version_id']}. Submit the purchase for verification.")
+
+
 def run(directory, *, provider=None, fixture_approval=False, instruction=None, order="JURY-102",
-        change_certificate=False):
+        change_certificate=False, omit_certificate_evidence=False):
     bundle = load_fixture()
     intent = _intent(bundle, order)
     if change_certificate and not fixture_approval:
         raise CommandRejected("CHANGE_REQUIRES_FIXTURE_APPROVAL")
     if instruction is None:
-        instruction = (f"Prepare local demo order {order} for {intent['supplier_id']} in {intent['scope_id']}, "
-                       f"using USD and the exact {intent['quote_version_id']}. Submit the purchase for verification.")
+        instruction = default_instruction(intent)
     if not isinstance(instruction, str) or not 0 < len(instruction.encode("utf-8")) <= 2048:
         raise CommandRejected("INVALID_REQUEST")
+    mock = isinstance(provider, MockChatProvider)
+    if mock and order != provider.order:
+        raise CommandRejected("MOCK_ORDER_MISMATCH")
+    if omit_certificate_evidence and not (mock and provider.scenario == "incomplete-evidence"
+                                          and not change_certificate):
+        raise CommandRejected("MOCK_EVIDENCE_SCENARIO_REQUIRED")
+    mode = "offline" if provider is None else "mock" if mock else "provider"
     with replay_directory(directory, create=True) as root:
         _, session = create_session(root)
         runtime = ReplayRuntime(root, session.session_id, bundle)
-        seed_replay(runtime, bundle, "policy-change")
-        report = {"mode": "provider" if provider else "offline", "run_id": uuid4().hex,
+        if omit_certificate_evidence:
+            _seed_missing_certificate(runtime, bundle, intent["supplier_id"])
+        else:
+            seed_replay(runtime, bundle, "policy-change")
+        report = {"mode": mode, "run_id": uuid4().hex,
                   "backend": provider.backend if provider else "deterministic-fixture",
                   "model": provider.model if provider else None, "provider_requests": 0,
                   "session_id": session.session_id, "reads": [], "status": "error", "model_turns": [],
                   "requested_order": order, "user_request_sha256": sha256(instruction.encode()).hexdigest()}
+        if mock:
+            report.update(mock_scenario=provider.scenario, mock_fixture_sha256=provider.fixture_sha256,
+                          real_inference_requests=0)
         try:
             _agent(runtime, intent, provider, instruction, report)
-            _ledger(runtime, report, fixture_approval, change_certificate, bundle)
+            _ledger(runtime, report, fixture_approval, change_certificate, bundle, omit_certificate_evidence)
             report["status"] = "executed" if "recovered_receipt" in report else "held"
         except (CommandRejected, ReplayFailure, ProviderError, ToolContractError) as error:
             report["error"] = error.code
+        if mock:
+            report["mock_http_exchanges"] = list(provider.exchanges)
         report["ledger"] = _with_owner(root, session.session_id, _counts)
         expected_count = int(report["status"] == "executed")
         if (report["ledger"]["receipt_count"], report["ledger"]["effect_count"]) != (expected_count, expected_count):
@@ -222,22 +267,30 @@ def run(directory, *, provider=None, fixture_approval=False, instruction=None, o
 def main(argv=None):
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--data-dir", required=True, type=Path)
-    parser.add_argument("--mode", choices=("offline", "provider"), default="offline")
+    parser.add_argument("--mode", choices=("offline", "mock", "provider"), default="offline")
+    parser.add_argument("--mock-scenario", choices=SCENARIOS, help="Select only the simulated model dialogue; business conditions use separate controls")
     parser.add_argument("--model", help="Exact provider model ID")
     parser.add_argument("--local-port", type=int, help="Chat Completions server listening on 127.0.0.1")
     parser.add_argument("--fixture-approval", action="store_true", help="Exercise the fictional approver and receipt")
-    parser.add_argument("--order", choices=tuple(CATALOGUE), default="JURY-102", help="Authorized catalogue selection")
+    parser.add_argument("--order", choices=tuple(CATALOGUE), help="Authorized catalogue selection")
     parser.add_argument("--request", help="User wording for the selected fictional order (up to 2 KiB)")
     parser.add_argument("--change-before-execution", choices=("revoke-certificate",),
                         help="Publish a native certificate revocation after fixture approval")
     args = parser.parse_args(argv)
-    if args.mode == "offline" and (args.model or args.local_port is not None):
+    if (args.mode == "mock") != (args.mock_scenario is not None):
+        parser.error("--mode mock requires --mock-scenario and only mock mode accepts it")
+    if args.mode != "provider" and (args.model is not None or args.local_port is not None):
         parser.error("provider options require --mode provider")
     try:
-        provider = ChatProvider(args.model, args.local_port) if args.mode == "provider" else None
-        report = run(args.data_dir, provider=provider, fixture_approval=args.fixture_approval,
-                     order=args.order, instruction=args.request,
-                     change_certificate=args.change_before_execution is not None)
+        if args.mode == "mock":
+            context = mock_provider(args.mock_scenario, instruction=args.request)
+        else:
+            context = nullcontext(ChatProvider(args.model, args.local_port) if args.mode == "provider" else None)
+        with context as provider:
+            order = args.order or (provider.order if args.mode == "mock" else "JURY-102")
+            report = run(args.data_dir, provider=provider, fixture_approval=args.fixture_approval,
+                         order=order, instruction=args.request,
+                         change_certificate=args.change_before_execution is not None)
     except (ReplayFailure, ProviderError, CommandRejected) as error:
         report = {"status": "error", "error": error.code}
     print(json.dumps(report, ensure_ascii=False, sort_keys=True))

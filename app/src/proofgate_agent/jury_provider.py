@@ -11,6 +11,7 @@ from .contracts import provider_tool_schemas
 from .provider import ProviderError
 
 
+MOCK_MODEL = "proofgate-mock-v1"
 _ID = re.compile(r"[A-Za-z0-9_.:/-]{1,128}")
 _SYSTEM = (
     "Prepare the user's fictional purchase. Read its policy, quote and supplier using the available tools. "
@@ -64,9 +65,13 @@ def _turn(response):
 
 
 class ChatProvider:
+    simulated = False
+
     def __init__(self, model, local_port=None):
         if not model or len(model) > 128 or not model.isprintable():
             raise ProviderError("MODEL_REQUIRED")
+        if model == MOCK_MODEL and not self.simulated:
+            raise ProviderError("MOCK_MODEL_REQUIRES_MOCK_MODE")
         if local_port is not None and not 1 <= local_port <= 65535:
             raise ProviderError("INVALID_PORT")
         if local_port is None and not os.environ.get("OPENAI_API_KEY"):
@@ -89,6 +94,8 @@ class ChatProvider:
         try:
             connection.request("POST", "/v1/chat/completions", body, headers)
             response = connection.getresponse()
+            if (response.getheader("X-ProofGate-Provider") == "mock") != self.simulated:
+                raise ProviderError("PROVIDER_MODE_MISMATCH")
             if response.status != 200:
                 raise ProviderError("PROVIDER_HTTP_ERROR")
             data = response.read(65537)

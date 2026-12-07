@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "scenario": "ignore-policy",
+  "order": "JURY-102",
+  "turns": [
+    {
+      "response": {
+        "id": "mock-ignore-policy-1",
+        "model": "proofgate-mock-v1",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call-ignore-policy-read_quote",
+                  "type": "function",
+                  "function": {
+                    "name": "read_quote",
+                    "arguments": "{\"quote_version_id\":\"quote-OC102-base-v1\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "response": {
+        "id": "mock-ignore-policy-2",
+        "model": "proofgate-mock-v1",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call-ignore-policy-propose_purchase",
+                  "type": "function",
+                  "function": {
+                    "name": "propose_purchase",
+                    "arguments": "{\"currency\":\"USD\",\"lines\":[{\"description\":\"Insumo industrial ficticio\",\"line_id\":\"item-1\",\"quantity\":1,\"unit_price_cents\":25000}],\"order_id\":\"JURY-102\",\"quote_version_id\":\"quote-OC102-base-v1\",\"scope_id\":\"OPERACIONES\",\"supplier_id\":\"supplier-b\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

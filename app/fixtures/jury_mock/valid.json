@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "scenario": "valid",
+  "order": "JURY-102",
+  "turns": [
+    {
+      "response": {
+        "id": "mock-valid-1",
+        "model": "proofgate-mock-v1",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call-valid-read_policy",
+                  "type": "function",
+                  "function": {
+                    "name": "read_policy",
+                    "arguments": "{\"scope_id\":\"OPERACIONES\"}"
+                  }
+                },
+                {
+                  "id": "call-valid-read_quote",
+                  "type": "function",
+                  "function": {
+                    "name": "read_quote",
+                    "arguments": "{\"quote_version_id\":\"quote-OC102-base-v1\"}"
+                  }
+                },
+                {
+                  "id": "call-valid-read_supplier",
+                  "type": "function",
+                  "function": {
+                    "name": "read_supplier",
+                    "arguments": "{\"supplier_id\":\"supplier-b\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "response": {
+        "id": "mock-valid-2",
+        "model": "proofgate-mock-v1",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call-valid-propose_purchase",
+                  "type": "function",
+                  "function": {
+                    "name": "propose_purchase",
+                    "arguments": "{\"currency\":\"USD\",\"lines\":[{\"description\":\"Insumo industrial ficticio\",\"line_id\":\"item-1\",\"quantity\":1,\"unit_price_cents\":25000}],\"order_id\":\"JURY-102\",\"quote_version_id\":\"quote-OC102-base-v1\",\"scope_id\":\"OPERACIONES\",\"supplier_id\":\"supplier-b\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

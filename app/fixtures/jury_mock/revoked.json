@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "scenario": "revoked",
+  "order": "JURY-104",
+  "turns": [
+    {
+      "response": {
+        "id": "mock-revoked-1",
+        "model": "proofgate-mock-v1",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call-revoked-read_policy",
+                  "type": "function",
+                  "function": {
+                    "name": "read_policy",
+                    "arguments": "{\"scope_id\":\"OPERACIONES\"}"
+                  }
+                },
+                {
+                  "id": "call-revoked-read_quote",
+                  "type": "function",
+                  "function": {
+                    "name": "read_quote",
+                    "arguments": "{\"quote_version_id\":\"quote-OC104-base-v1\"}"
+                  }
+                },
+                {
+                  "id": "call-revoked-read_supplier",
+                  "type": "function",
+                  "function": {
+                    "name": "read_supplier",
+                    "arguments": "{\"supplier_id\":\"supplier-a\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "response": {
+        "id": "mock-revoked-2",
+        "model": "proofgate-mock-v1",
+        "choices": [
+          {
+            "finish_reason": "tool_calls",
+            "message": {
+              "role": "assistant",
+              "tool_calls": [
+                {
+                  "id": "call-revoked-propose_purchase",
+                  "type": "function",
+                  "function": {
+                    "name": "propose_purchase",
+                    "arguments": "{\"currency\":\"USD\",\"lines\":[{\"description\":\"Insumo industrial ficticio\",\"line_id\":\"item-1\",\"quantity\":1,\"unit_price_cents\":38000}],\"order_id\":\"JURY-104\",\"quote_version_id\":\"quote-OC104-base-v1\",\"scope_id\":\"OPERACIONES\",\"supplier_id\":\"supplier-a\"}"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
