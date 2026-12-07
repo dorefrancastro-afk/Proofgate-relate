@@ -24,16 +24,38 @@
       <label for="case-picker">Decision lab</label>
       <select id="case-picker" aria-controls="purchasing native-case">
         <option value="purchase">Purchasing · Live graph</option>
-        <option value="devops">DevOps · Recorded run</option>
-        <option value="document">Documents · Recorded run</option>
+        <option value="devops">DevOps · Artifact review</option>
+        <option value="document">Documents · Revision review</option>
       </select>
       <a href="#comparison">Compare architectures</a>
     </div>
     <section id="native-case" class="panel" aria-labelledby="native-title" hidden>
-      <p class="eyebrow">Recorded native Python run</p>
+      <p class="eyebrow">Relate decision lab</p>
       <h1 id="native-title"></h1>
       <p id="native-intro" class="detail"></p>
+      <section class="domain-lab" aria-labelledby="interactive-title">
+        <h2 id="interactive-title">Try a proposal</h2>
+        <p class="detail" id="domain-help"></p>
+        <button type="button" id="domain-start" class="primary">Start interactive case</button>
+        <p id="domain-status" role="status" aria-live="polite"></p>
+        <div id="domain-controls" hidden>
+          <div class="domain-inputs">
+            <form id="domain-propose"><label for="domain-option">Proposed action</label>
+              <select id="domain-option"></select><button type="submit" class="primary">Propose action</button>
+            </form>
+            <form id="domain-change"><label for="domain-condition">Evidence change</label>
+              <select id="domain-condition"></select><button type="submit">Apply evidence</button>
+            </form>
+          </div>
+          <div id="domain-decisions"></div>
+          <details id="domain-trace"><summary>Trace evidence and decision history</summary><div id="domain-history"></div><a href="./case-inputs.json">Open bound source inputs (JSON)</a></details>
+        </div>
+      </section>
+      <h2>Recorded native verification</h2>
       <div id="native-results"></div>
+      <details id="native-domain-effect"><summary>Native execution and recovery</summary>
+        <div id="domain-effect-output"></div>
+      </details>
     </section>
     <div id="purchasing">
       <div id="error" role="alert" hidden></div>
@@ -135,6 +157,16 @@
       <p>A separate replay proposes the same actions under four execution designs. An unauthorized effect is a simulated action that ran against the scenario’s policy.</p>
       <div id="architecture-results" aria-live="polite"></div>
       <a href="./architecture-summary.json">Open measured comparison (JSON)</a>
+    </details>
+    <details id="equivalent-engines" class="panel">
+      <summary>Compare Relate and SQLite on the same workload</summary>
+      <p>Both engines use the same generated inputs and indexed dependencies. Compare median local query times and verify the evidence selection digest.</p>
+      <div id="equivalent-results"></div>
+      <a href="./equivalent-engines.json">Open paired engine measurements (JSON)</a>
+    </details>
+    <details id="native-retry" class="panel"><summary>Follow an authorized purchase through retry and recovery</summary>
+      <p>This separate native run records a local simulated purchase after an independent fixture approval.</p>
+      <div id="native-retry-result"></div><a href="./native-retry.json">Open the native purchase run (JSON)</a>
     </details>
   </main>
   <footer>© 2026 DoreCastro · ProofGate creator <span>Simulated proposals · Local evidence only</span></footer>

@@ -1,0 +1,47 @@
+{
+  "advisory": {
+    "api_url": "https://api.github.com/advisories/GHSA-cxrh-j4jr-qwg3",
+    "file": "advisory.json",
+    "license": "CC-BY-4.0",
+    "projection": "GitHub advisory identifier, times and affected package version ranges only",
+    "published_at": "2025-05-15T14:15:06Z",
+    "reference": "GHSA-cxrh-j4jr-qwg3",
+    "sha256": "269e5d9048930a3bacc24f5b7bcbead5e88d29dbad1ddc80abbb582a3f40d7c1",
+    "snapshot_updated_at": "2026-02-06T21:35:54Z",
+    "url": "https://github.com/advisories/GHSA-cxrh-j4jr-qwg3"
+  },
+  "licenses": {
+    "LICENSE-ADVISORY-CC-BY-4.0.md": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
+    "LICENSE-UPSTREAM-MIT": "3e855ffa704114a51628ef8f0bf3aeb41728adf9d9070e263bf58aa5640b0eb5"
+  },
+  "retrieved_at": "2026-12-07T17:05:07.153870+00:00",
+  "snapshots": {
+    "checkout-v4.1.0": {
+      "file": "v4.1.0.source.json",
+      "github_signature_verified": true,
+      "license": "MIT",
+      "published_at": "2023-09-22T17:40:21Z",
+      "reference": "8ade135a41bc03ea155e62e844d188df1ea18608",
+      "sha256": "af21f415bf682c375fcfaee9f4a2ff50fe6bcb94375e923b6f1ae34c50e05db0",
+      "url": "https://raw.githubusercontent.com/actions/checkout/8ade135a41bc03ea155e62e844d188df1ea18608/package-lock.json"
+    },
+    "checkout-v4.2.2": {
+      "file": "v4.2.2.source.json",
+      "github_signature_verified": true,
+      "license": "MIT",
+      "published_at": "2024-10-23T14:24:28Z",
+      "reference": "11bd71901bbe5b1630ceea73d27597364c9af683",
+      "sha256": "8db9b3d9236032153dbec34a878b7d6697bab2f09ce4428485252b9a3055d028",
+      "url": "https://raw.githubusercontent.com/actions/checkout/11bd71901bbe5b1630ceea73d27597364c9af683/package-lock.json"
+    },
+    "checkout-v4.3.0": {
+      "file": "v4.3.0.source.json",
+      "github_signature_verified": true,
+      "license": "MIT",
+      "published_at": "2025-08-11T10:30:37Z",
+      "reference": "08eba0b27e820071cde6df949e0beb9ba4906955",
+      "sha256": "678275cbeb52fecbacc620aed081473053f86b787f1b469e157016376a26cc70",
+      "url": "https://raw.githubusercontent.com/actions/checkout/08eba0b27e820071cde6df949e0beb9ba4906955/package-lock.json"
+    }
+  }
+}

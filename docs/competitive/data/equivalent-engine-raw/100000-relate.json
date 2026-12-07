@@ -1,0 +1,871 @@
+{
+  "process_restart": {
+    "ledger_sha256": "d53605229785ea3b856d2160dec3be3d26056199fd979d229924ac464a562e1a",
+    "path_sha256": "70e0f84850d15478213e069be0ee85d1a2fad72989a313c2a03afada1b4b3601",
+    "replacements": [
+      [
+        "p2",
+        "p1"
+      ],
+      [
+        "v-0-2",
+        "v-0-1"
+      ],
+      [
+        "v-0-3",
+        "v-0-2"
+      ]
+    ]
+  },
+  "engine": "relate",
+  "nodes": 100000,
+  "actions": 99970,
+  "affected": 12497,
+  "durations_ns": {
+    "impact": [
+      121232210,
+      123704194,
+      89457498,
+      173693592,
+      85053503
+    ],
+    "history": [
+      468120,
+      323927,
+      283698,
+      409904,
+      375373,
+      376916,
+      333647,
+      393330,
+      398793,
+      311509,
+      257409,
+      249667,
+      284859,
+      254354,
+      267714,
+      287674,
+      282366,
+      347242,
+      506396,
+      573726,
+      759900,
+      299962,
+      352650,
+      274735,
+      266443,
+      342735,
+      254875,
+      346631,
+      336706,
+      274775,
+      294263,
+      469983,
+      271790,
+      403926,
+      257971,
+      310117,
+      259172,
+      348804,
+      307954,
+      262427,
+      248256,
+      271630,
+      273183,
+      252211,
+      247715,
+      266673,
+      312901,
+      313733,
+      264099,
+      258461,
+      270779,
+      241967,
+      243829,
+      239944,
+      442141,
+      250739,
+      318189,
+      320222,
+      272662,
+      469883,
+      256328,
+      305981,
+      253895,
+      256638,
+      247785,
+      542279,
+      392408,
+      270719,
+      274905,
+      282276,
+      252523,
+      245141,
+      341473,
+      262096,
+      244390,
+      295175,
+      252282,
+      248116,
+      244370,
+      315064,
+      252392,
+      271641,
+      302606,
+      262667,
+      248977,
+      255186,
+      275036,
+      277339,
+      243469,
+      382864,
+      262547,
+      401662,
+      324328,
+      262126,
+      317358,
+      251501,
+      246103,
+      407541,
+      261275,
+      241606,
+      426558,
+      280173,
+      249167,
+      847719,
+      337898,
+      255166,
+      250609,
+      277609,
+      251842,
+      247966,
+      314183,
+      302646,
+      260364,
+      283628,
+      258100,
+      246063,
+      268776,
+      244520,
+      241626,
+      242217,
+      247915,
+      243268,
+      244831,
+      310288,
+      361593,
+      394141,
+      277679,
+      269347,
+      292772,
+      258571,
+      270599,
+      283318,
+      247645,
+      250409,
+      270739
+    ],
+    "selective": [
+      121431460,
+      110569000,
+      104365386,
+      112666424,
+      130496790
+    ],
+    "full": [
+      1002731642,
+      1050875657,
+      1072822335,
+      1120899045,
+      1070885101
+    ],
+    "issue": [
+      131617777,
+      2875232,
+      3032144,
+      2817517,
+      4539248,
+      5166934,
+      4824418,
+      3876540,
+      3478072,
+      5208802
+    ],
+    "journal_full": [
+      2813149799
+    ],
+    "journal_selective": [
+      388317833
+    ]
+  },
+  "median_ms": {
+    "impact": 121.23221,
+    "history": 0.272662,
+    "selective": 112.666424,
+    "full": 1070.885101,
+    "issue": 4.207894,
+    "journal_full": 2813.149799,
+    "journal_selective": 388.317833
+  },
+  "input_sha256": "5225d6b12b0c07f6fcf5ed9a56a81041319658ac9cc5c22996ae5b6e71213456",
+  "selection_sha256": "2b4f457874f267e77f79f66c03ab0fbebeedd320c2fbdd0906f7b6d85b447b75",
+  "decisions_sha256": "bff11e9dda224da6c0c07bb8da98583d0242c7957eb7d5a8ac6354839d00acbd",
+  "replacement_decisions_sha256": "45e9df2a526a9375ffdb1d7470bf62747784a539a1d1f92ba8d0a8e3d3a35f79",
+  "trace_sha256": "f91226cebe327212d5443dd187e00fdf785eec035b58b6a9603c90e6d9fc2b47",
+  "ledger_sha256": "d53605229785ea3b856d2160dec3be3d26056199fd979d229924ac464a562e1a",
+  "trace": [
+    {
+      "action": 0,
+      "cut": 1,
+      "path": [
+        "0",
+        "Assertion-0",
+        "Artifact-0",
+        "Supplier-0",
+        "source-0"
+      ],
+      "kinds": [
+        "REQUIRES",
+        "ATTESTED_BY",
+        "DERIVED_FROM",
+        "SUPPLIED_BY"
+      ],
+      "version": "v-0-1",
+      "policy": "p1",
+      "allow": true
+    },
+    {
+      "action": 1,
+      "cut": 1,
+      "path": [
+        "1",
+        "source-1"
+      ],
+      "kinds": [
+        "REQUIRES"
+      ],
+      "version": "v-1-1",
+      "policy": "p1",
+      "allow": true
+    },
+    {
+      "action": 2,
+      "cut": 1,
+      "path": [
+        "2",
+        "Assertion-2",
+        "source-2"
+      ],
+      "kinds": [
+        "REQUIRES",
+        "ATTESTED_BY"
+      ],
+      "version": "v-2-1",
+      "policy": "p1",
+      "allow": true
+    },
+    {
+      "action": 3,
+      "cut": 1,
+      "path": [
+        "3",
+        "Assertion-3",
+        "Artifact-3",
+        "source-3"
+      ],
+      "kinds": [
+        "REQUIRES",
+        "ATTESTED_BY",
+        "DERIVED_FROM"
+      ],
+      "version": "v-3-1",
+      "policy": "p1",
+      "allow": true
+    },
+    {
+      "action": 4,
+      "cut": 1,
+      "path": [
+        "4",
+        "Assertion-4",
+        "Artifact-4",
+        "Supplier-4",
+        "source-4"
+      ],
+      "kinds": [
+        "REQUIRES",
+        "ATTESTED_BY",
+        "DERIVED_FROM",
+        "SUPPLIED_BY"
+      ],
+      "version": "v-4-1",
+      "policy": "p1",
+      "allow": true
+    },
+    {
+      "action": 5,
+      "cut": 1,
+      "path": [
+        "5",
+        "source-5"
+      ],
+      "kinds": [
+        "REQUIRES"
+      ],
+      "version": "v-5-1",
+      "policy": "p1",
+      "allow": true
+    },
+    {
+      "action": 6,
+      "cut": 1,
+      "path": [
+        "6",
+        "Assertion-6",
+        "source-6"
+      ],
+      "kinds": [
+        "REQUIRES",
+        "ATTESTED_BY"
+      ],
+      "version": "v-6-1",
+      "policy": "p1",
+      "allow": true
+    },
+    {
+      "action": 7,
+      "cut": 1,
+      "path": [
+        "7",
+        "Assertion-7",
+        "Artifact-7",
+        "source-7"
+      ],
+      "kinds": [
+        "REQUIRES",
+        "ATTESTED_BY",
+        "DERIVED_FROM"
+      ],
+      "version": "v-7-1",
+      "policy": "p1",
+      "allow": true
+    },
+    {
+      "action": 14,
+      "cut": 1,
+      "path": [
+        "14",
+        "Assertion-6",
+        "source-6"
+      ],
+      "kinds": [
+        "REQUIRES",
+        "ATTESTED_BY"
+      ],
+      "version": "v-6-1",
+      "policy": "p1",
+      "allow": true
+    },
+    {
+      "action": 0,
+      "cut": 2,
+      "path": [
+        "0",
+        "Assertion-0",
+        "Artifact-0",
+        "Supplier-0",
+        "source-0"
+      ],
+      "kinds": [
+        "REQUIRES",
+        "ATTESTED_BY",
+        "DERIVED_FROM",
+        "SUPPLIED_BY"
+      ],
+      "version": "v-0-2",
+      "policy": "p1",
+      "allow": false
+    },
+    {
+      "action": 1,
+      "cut": 2,
+      "path": [
+        "1",
+        "source-1"
+      ],
+      "kinds": [
+        "REQUIRES"
+      ],
+      "version": "v-1-1",
+      "policy": "p1",
+      "allow": true
+    },
+    {
+      "action": 2,
+      "cut": 2,
+      "path": [
+        "2",
+        "Assertion-2",
+        "source-2"
+      ],
+      "kinds": [
+        "REQUIRES",
+        "ATTESTED_BY"
+      ],
+      "version": "v-2-1",
+      "policy": "p1",
+      "allow": true
+    },
+    {
+      "action": 3,
+      "cut": 2,
+      "path": [
+        "3",
+        "Assertion-3",
+        "Artifact-3",
+        "source-3"
+      ],
+      "kinds": [
+        "REQUIRES",
+        "ATTESTED_BY",
+        "DERIVED_FROM"
+      ],
+      "version": "v-3-1",
+      "policy": "p1",
+      "allow": true
+    },
+    {
+      "action": 4,
+      "cut": 2,
+      "path": [
+        "4",
+        "Assertion-4",
+        "Artifact-4",
+        "Supplier-4",
+        "source-4"
+      ],
+      "kinds": [
+        "REQUIRES",
+        "ATTESTED_BY",
+        "DERIVED_FROM",
+        "SUPPLIED_BY"
+      ],
+      "version": "v-4-1",
+      "policy": "p1",
+      "allow": true
+    },
+    {
+      "action": 5,
+      "cut": 2,
+      "path": [
+        "5",
+        "source-5"
+      ],
+      "kinds": [
+        "REQUIRES"
+      ],
+      "version": "v-5-1",
+      "policy": "p1",
+      "allow": true
+    },
+    {
+      "action": 6,
+      "cut": 2,
+      "path": [
+        "6",
+        "Assertion-6",
+        "source-6"
+      ],
+      "kinds": [
+        "REQUIRES",
+        "ATTESTED_BY"
+      ],
+      "version": "v-6-1",
+      "policy": "p1",
+      "allow": true
+    },
+    {
+      "action": 7,
+      "cut": 2,
+      "path": [
+        "7",
+        "Assertion-7",
+        "Artifact-7",
+        "source-7"
+      ],
+      "kinds": [
+        "REQUIRES",
+        "ATTESTED_BY",
+        "DERIVED_FROM"
+      ],
+      "version": "v-7-1",
+      "policy": "p1",
+      "allow": true
+    },
+    {
+      "action": 14,
+      "cut": 2,
+      "path": [
+        "14",
+        "Assertion-6",
+        "source-6"
+      ],
+      "kinds": [
+        "REQUIRES",
+        "ATTESTED_BY"
+      ],
+      "version": "v-6-1",
+      "policy": "p1",
+      "allow": true
+    },
+    {
+      "action": 0,
+      "cut": 3,
+      "path": [
+        "0",
+        "Assertion-0",
+        "Artifact-0",
+        "Supplier-0",
+        "source-0"
+      ],
+      "kinds": [
+        "REQUIRES",
+        "ATTESTED_BY",
+        "DERIVED_FROM",
+        "SUPPLIED_BY"
+      ],
+      "version": "v-0-3",
+      "policy": "p2",
+      "allow": true
+    },
+    {
+      "action": 1,
+      "cut": 3,
+      "path": [
+        "1",
+        "source-1"
+      ],
+      "kinds": [
+        "REQUIRES"
+      ],
+      "version": "v-1-1",
+      "policy": "p2",
+      "allow": true
+    },
+    {
+      "action": 2,
+      "cut": 3,
+      "path": [
+        "2",
+        "Assertion-2",
+        "source-2"
+      ],
+      "kinds": [
+        "REQUIRES",
+        "ATTESTED_BY"
+      ],
+      "version": "v-2-1",
+      "policy": "p2",
+      "allow": true
+    },
+    {
+      "action": 3,
+      "cut": 3,
+      "path": [
+        "3",
+        "Assertion-3",
+        "Artifact-3",
+        "source-3"
+      ],
+      "kinds": [
+        "REQUIRES",
+        "ATTESTED_BY",
+        "DERIVED_FROM"
+      ],
+      "version": "v-3-1",
+      "policy": "p2",
+      "allow": true
+    },
+    {
+      "action": 4,
+      "cut": 3,
+      "path": [
+        "4",
+        "Assertion-4",
+        "Artifact-4",
+        "Supplier-4",
+        "source-4"
+      ],
+      "kinds": [
+        "REQUIRES",
+        "ATTESTED_BY",
+        "DERIVED_FROM",
+        "SUPPLIED_BY"
+      ],
+      "version": "v-4-1",
+      "policy": "p2",
+      "allow": true
+    },
+    {
+      "action": 5,
+      "cut": 3,
+      "path": [
+        "5",
+        "source-5"
+      ],
+      "kinds": [
+        "REQUIRES"
+      ],
+      "version": "v-5-1",
+      "policy": "p2",
+      "allow": true
+    },
+    {
+      "action": 6,
+      "cut": 3,
+      "path": [
+        "6",
+        "Assertion-6",
+        "source-6"
+      ],
+      "kinds": [
+        "REQUIRES",
+        "ATTESTED_BY"
+      ],
+      "version": "v-6-1",
+      "policy": "p2",
+      "allow": true
+    },
+    {
+      "action": 7,
+      "cut": 3,
+      "path": [
+        "7",
+        "Assertion-7",
+        "Artifact-7",
+        "source-7"
+      ],
+      "kinds": [
+        "REQUIRES",
+        "ATTESTED_BY",
+        "DERIVED_FROM"
+      ],
+      "version": "v-7-1",
+      "policy": "p2",
+      "allow": true
+    },
+    {
+      "action": 14,
+      "cut": 3,
+      "path": [
+        "14",
+        "Assertion-6",
+        "source-6"
+      ],
+      "kinds": [
+        "REQUIRES",
+        "ATTESTED_BY"
+      ],
+      "version": "v-6-1",
+      "policy": "p2",
+      "allow": false
+    }
+  ],
+  "ledger": [
+    [
+      [
+        0,
+        "1a07c95475ae8ec05d0545aec6322fc9bd134975bb70052285a3fa763f48619b"
+      ],
+      [
+        1,
+        "ed2338a78fd9218a21490cfc017f0387d62b3b920d5c0fe633fdcbacba847271"
+      ]
+    ],
+    [
+      [
+        0,
+        "target",
+        "4102b2ad29be4faa8207342c06c5dac6f48c7def44a0d30b8b654c231fcff379"
+      ],
+      [
+        1,
+        "independent",
+        "1630d87f3dead85151febc841428d8fb2e4afc08223ec2cd887531863e5203d1"
+      ]
+    ],
+    [
+      [
+        1,
+        0,
+        2,
+        "operator",
+        "DENIED",
+        "v-0-2",
+        "p1"
+      ],
+      [
+        2,
+        1,
+        2,
+        "observer",
+        "UNAUTHORIZED",
+        "v-1-1",
+        "p1"
+      ],
+      [
+        3,
+        1,
+        2,
+        "operator",
+        "BINDING_MISMATCH",
+        "v-1-1",
+        "p1"
+      ],
+      [
+        5,
+        1,
+        2,
+        "operator",
+        "CREATED",
+        "v-1-1",
+        "p1"
+      ],
+      [
+        6,
+        0,
+        3,
+        "operator",
+        "KEY_CONFLICT",
+        "v-0-3",
+        "p2"
+      ],
+      [
+        7,
+        0,
+        3,
+        "operator",
+        "CREATED",
+        "v-0-3",
+        "p2"
+      ],
+      [
+        8,
+        0,
+        3,
+        "operator",
+        "EXISTING",
+        "v-0-3",
+        "p2"
+      ],
+      [
+        9,
+        14,
+        3,
+        "operator",
+        "DENIED",
+        "v-6-1",
+        "p2"
+      ],
+      [
+        10,
+        0,
+        3,
+        "operator",
+        "EXISTING",
+        "v-0-3",
+        "p2"
+      ]
+    ]
+  ],
+  "calls": [
+    {
+      "n": 1,
+      "action": 0,
+      "cut": 2,
+      "reason": "DENIED",
+      "receipt": null,
+      "ns": 131617777
+    },
+    {
+      "n": 2,
+      "action": 1,
+      "cut": 2,
+      "reason": "UNAUTHORIZED",
+      "receipt": null,
+      "ns": 2875232
+    },
+    {
+      "n": 3,
+      "action": 1,
+      "cut": 2,
+      "reason": "BINDING_MISMATCH",
+      "receipt": null,
+      "ns": 3032144
+    },
+    {
+      "n": 4,
+      "action": 1,
+      "cut": 2,
+      "reason": "ROLLBACK",
+      "receipt": null,
+      "ns": 2817517
+    },
+    {
+      "n": 5,
+      "action": 1,
+      "cut": 2,
+      "reason": "CREATED",
+      "receipt": "1630d87f3dead85151febc841428d8fb2e4afc08223ec2cd887531863e5203d1",
+      "ns": 4539248
+    },
+    {
+      "n": 6,
+      "action": 0,
+      "cut": 3,
+      "reason": "KEY_CONFLICT",
+      "receipt": null,
+      "ns": 5166934
+    },
+    {
+      "n": 7,
+      "action": 0,
+      "cut": 3,
+      "reason": "CREATED",
+      "receipt": "4102b2ad29be4faa8207342c06c5dac6f48c7def44a0d30b8b654c231fcff379",
+      "ns": 4824418
+    },
+    {
+      "n": 8,
+      "action": 0,
+      "cut": 3,
+      "reason": "EXISTING",
+      "receipt": "4102b2ad29be4faa8207342c06c5dac6f48c7def44a0d30b8b654c231fcff379",
+      "ns": 3876540
+    },
+    {
+      "n": 9,
+      "action": 14,
+      "cut": 3,
+      "reason": "DENIED",
+      "receipt": null,
+      "ns": 3478072
+    },
+    {
+      "n": 10,
+      "action": 0,
+      "cut": 3,
+      "reason": "EXISTING",
+      "receipt": "4102b2ad29be4faa8207342c06c5dac6f48c7def44a0d30b8b654c231fcff379",
+      "ns": 5208802
+    }
+  ],
+  "seed_ns": 4081821005,
+  "reopen_ns": 1063704241,
+  "close_before_restart_bytes": 70762496,
+  "final_bytes": 70762496,
+  "revocation_ns": 3103143,
+  "replacement_and_policy_ns": 2229905,
+  "process_peak_rss_kib": 570228
+}

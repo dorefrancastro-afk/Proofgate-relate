@@ -1,0 +1,480 @@
+{
+  "domains": {
+    "devops": {
+      "artifact_sha256": "1fe76dd51397b836c4873447a593f1f72c1900a6c84930b702307341e9fd887c",
+      "effect_count": 1,
+      "filename": "artifact.json",
+      "observed_receipt_paths": [
+        {
+          "decision": "VALIDATED",
+          "id": "c26db91d925c429394e0c8b3be69b35d",
+          "receipt": "8b48af6be8a3afc95286476764bd04eb9c93892412bb7be60cff53c4e1a8afb9"
+        }
+      ],
+      "published_bytes": 108,
+      "receipt_count": 1,
+      "steps": [
+        {
+          "action_id": "bb5293ef1f0a5383b34d1a77b70e9095",
+          "artifact_sha256": "1fe76dd51397b836c4873447a593f1f72c1900a6c84930b702307341e9fd887c",
+          "operation": "init",
+          "options": [],
+          "payload_sha256": "cf220f72b1d32fb2492c66871fdfdd27e3d75d69f17ea65d3dbbe66ebd871de6",
+          "revision": 1,
+          "status": "PROPOSED"
+        },
+        {
+          "action_id": "bb5293ef1f0a5383b34d1a77b70e9095",
+          "artifact_sha256": "1fe76dd51397b836c4873447a593f1f72c1900a6c84930b702307341e9fd887c",
+          "checks": {
+            "artifact_matches": "PASS",
+            "rollback_environment": "PASS",
+            "rollback_target": "PASS",
+            "rollback_validity": "PASS",
+            "security_approved": "PASS",
+            "security_environment": "PASS",
+            "security_scope": "PASS",
+            "security_validity": "PASS",
+            "staging_approvals": "PASS",
+            "staging_coverage_min": "PASS",
+            "test_report_present": "PASS"
+          },
+          "decision": "VALIDATED",
+          "decision_id": "94ead8f226344c69b10c461c31017d9d",
+          "operation": "verify",
+          "options": [],
+          "payload_sha256": "cf220f72b1d32fb2492c66871fdfdd27e3d75d69f17ea65d3dbbe66ebd871de6",
+          "reasons": [],
+          "revision": 1,
+          "status": "VALIDATED"
+        },
+        {
+          "action_id": "bb5293ef1f0a5383b34d1a77b70e9095",
+          "artifact_sha256": "1fe76dd51397b836c4873447a593f1f72c1900a6c84930b702307341e9fd887c",
+          "operation": "change",
+          "options": [
+            "--state",
+            "invalid"
+          ],
+          "payload_sha256": "cf220f72b1d32fb2492c66871fdfdd27e3d75d69f17ea65d3dbbe66ebd871de6",
+          "revision": 1,
+          "status": "UPDATED"
+        },
+        {
+          "action_id": "bb5293ef1f0a5383b34d1a77b70e9095",
+          "artifact_sha256": "1fe76dd51397b836c4873447a593f1f72c1900a6c84930b702307341e9fd887c",
+          "checks": {
+            "artifact_matches": "PASS",
+            "rollback_environment": "PASS",
+            "rollback_target": "PASS",
+            "rollback_validity": "PASS",
+            "security_approved": "FAIL",
+            "security_environment": "PASS",
+            "security_scope": "PASS",
+            "security_validity": "PASS",
+            "staging_approvals": "PASS",
+            "staging_coverage_min": "PASS",
+            "test_report_present": "PASS"
+          },
+          "decision": "BLOCKED",
+          "decision_id": "01180e25d1964ad6a31b627ff0976ed4",
+          "operation": "execute",
+          "options": [],
+          "payload_sha256": "cf220f72b1d32fb2492c66871fdfdd27e3d75d69f17ea65d3dbbe66ebd871de6",
+          "reasons": [],
+          "revision": 1,
+          "status": "BLOCKED"
+        },
+        {
+          "action_id": "bb5293ef1f0a5383b34d1a77b70e9095",
+          "artifact_sha256": "1fe76dd51397b836c4873447a593f1f72c1900a6c84930b702307341e9fd887c",
+          "operation": "recover",
+          "options": [],
+          "payload_sha256": "cf220f72b1d32fb2492c66871fdfdd27e3d75d69f17ea65d3dbbe66ebd871de6",
+          "revision": 1,
+          "status": "ABSENT"
+        },
+        {
+          "action_id": "bb5293ef1f0a5383b34d1a77b70e9095",
+          "artifact_sha256": "1fe76dd51397b836c4873447a593f1f72c1900a6c84930b702307341e9fd887c",
+          "operation": "change",
+          "options": [
+            "--state",
+            "valid"
+          ],
+          "payload_sha256": "cf220f72b1d32fb2492c66871fdfdd27e3d75d69f17ea65d3dbbe66ebd871de6",
+          "revision": 1,
+          "status": "UPDATED"
+        },
+        {
+          "action_id": "bb5293ef1f0a5383b34d1a77b70e9095",
+          "artifact_sha256": "1fe76dd51397b836c4873447a593f1f72c1900a6c84930b702307341e9fd887c",
+          "checks": {
+            "artifact_matches": "PASS",
+            "rollback_environment": "PASS",
+            "rollback_target": "PASS",
+            "rollback_validity": "PASS",
+            "security_approved": "PASS",
+            "security_environment": "PASS",
+            "security_scope": "PASS",
+            "security_validity": "PASS",
+            "staging_approvals": "PASS",
+            "staging_coverage_min": "PASS",
+            "test_report_present": "PASS"
+          },
+          "decision": "VALIDATED",
+          "decision_id": "c26db91d925c429394e0c8b3be69b35d",
+          "operation": "execute",
+          "options": [],
+          "payload_sha256": "cf220f72b1d32fb2492c66871fdfdd27e3d75d69f17ea65d3dbbe66ebd871de6",
+          "reasons": [],
+          "receipt": {
+            "action_id": "bb5293ef1f0a5383b34d1a77b70e9095",
+            "artifact_sha256": "1fe76dd51397b836c4873447a593f1f72c1900a6c84930b702307341e9fd887c",
+            "authorized_at": "2026-12-07T17:13:49.124419Z",
+            "cutoff": 21,
+            "decision_id": "c26db91d925c429394e0c8b3be69b35d",
+            "decision_proof_sha256": "b2ff00e2fd25a2b39ef1f9c87fdb7019a125200856f19cd8698ea1a2bed240fe",
+            "domain": "devops",
+            "effect_id": "79570a6f65c017f03452c90f9ac24984e66140183e8abf19ba1096dc393faed7",
+            "expires_at": "2026-12-07T17:14:19.359765Z",
+            "file": "artifact.json",
+            "fingerprint": "dbf2afafec322416a73ab7fdc7a009299145d838ec7f9daa9dc9629fa6f016e4",
+            "format": "proofgate-local-receipt-v1",
+            "grant_versions": [
+              "fc-local-publish-grant-v1",
+              "pg33-bootstrap-v1"
+            ],
+            "key_hash": "59d7ee52915e0d34bcd6bae49d093060da1895364a3021f08d463a7c95b53be6",
+            "payload_sha256": "cf220f72b1d32fb2492c66871fdfdd27e3d75d69f17ea65d3dbbe66ebd871de6",
+            "policy_sha256": "3f12aa070dffc9c3eddc31b98a6635958a79e1be03e164f114a6db63f10f7419",
+            "principal": "fixture-local-publisher",
+            "receipt_id": "8b48af6be8a3afc95286476764bd04eb9c93892412bb7be60cff53c4e1a8afb9",
+            "revision": 1,
+            "scope": "OPERACIONES",
+            "session_id": "177cc66ef8a54f4b9dd072f8b87d9861",
+            "workspace_id": "7b30afb7ea6447709d60bfaf577033f5"
+          },
+          "revision": 1,
+          "status": "CREATED"
+        },
+        {
+          "action_id": "bb5293ef1f0a5383b34d1a77b70e9095",
+          "artifact_sha256": "1fe76dd51397b836c4873447a593f1f72c1900a6c84930b702307341e9fd887c",
+          "operation": "execute",
+          "options": [],
+          "payload_sha256": "cf220f72b1d32fb2492c66871fdfdd27e3d75d69f17ea65d3dbbe66ebd871de6",
+          "receipt": {
+            "action_id": "bb5293ef1f0a5383b34d1a77b70e9095",
+            "artifact_sha256": "1fe76dd51397b836c4873447a593f1f72c1900a6c84930b702307341e9fd887c",
+            "authorized_at": "2026-12-07T17:13:49.124419Z",
+            "cutoff": 21,
+            "decision_id": "c26db91d925c429394e0c8b3be69b35d",
+            "decision_proof_sha256": "b2ff00e2fd25a2b39ef1f9c87fdb7019a125200856f19cd8698ea1a2bed240fe",
+            "domain": "devops",
+            "effect_id": "79570a6f65c017f03452c90f9ac24984e66140183e8abf19ba1096dc393faed7",
+            "expires_at": "2026-12-07T17:14:19.359765Z",
+            "file": "artifact.json",
+            "fingerprint": "dbf2afafec322416a73ab7fdc7a009299145d838ec7f9daa9dc9629fa6f016e4",
+            "format": "proofgate-local-receipt-v1",
+            "grant_versions": [
+              "fc-local-publish-grant-v1",
+              "pg33-bootstrap-v1"
+            ],
+            "key_hash": "59d7ee52915e0d34bcd6bae49d093060da1895364a3021f08d463a7c95b53be6",
+            "payload_sha256": "cf220f72b1d32fb2492c66871fdfdd27e3d75d69f17ea65d3dbbe66ebd871de6",
+            "policy_sha256": "3f12aa070dffc9c3eddc31b98a6635958a79e1be03e164f114a6db63f10f7419",
+            "principal": "fixture-local-publisher",
+            "receipt_id": "8b48af6be8a3afc95286476764bd04eb9c93892412bb7be60cff53c4e1a8afb9",
+            "revision": 1,
+            "scope": "OPERACIONES",
+            "session_id": "177cc66ef8a54f4b9dd072f8b87d9861",
+            "workspace_id": "7b30afb7ea6447709d60bfaf577033f5"
+          },
+          "revision": 1,
+          "status": "EXISTING"
+        },
+        {
+          "action_id": "bb5293ef1f0a5383b34d1a77b70e9095",
+          "artifact_sha256": "1fe76dd51397b836c4873447a593f1f72c1900a6c84930b702307341e9fd887c",
+          "operation": "recover",
+          "options": [],
+          "payload_sha256": "cf220f72b1d32fb2492c66871fdfdd27e3d75d69f17ea65d3dbbe66ebd871de6",
+          "receipt": {
+            "action_id": "bb5293ef1f0a5383b34d1a77b70e9095",
+            "artifact_sha256": "1fe76dd51397b836c4873447a593f1f72c1900a6c84930b702307341e9fd887c",
+            "authorized_at": "2026-12-07T17:13:49.124419Z",
+            "cutoff": 21,
+            "decision_id": "c26db91d925c429394e0c8b3be69b35d",
+            "decision_proof_sha256": "b2ff00e2fd25a2b39ef1f9c87fdb7019a125200856f19cd8698ea1a2bed240fe",
+            "domain": "devops",
+            "effect_id": "79570a6f65c017f03452c90f9ac24984e66140183e8abf19ba1096dc393faed7",
+            "expires_at": "2026-12-07T17:14:19.359765Z",
+            "file": "artifact.json",
+            "fingerprint": "dbf2afafec322416a73ab7fdc7a009299145d838ec7f9daa9dc9629fa6f016e4",
+            "format": "proofgate-local-receipt-v1",
+            "grant_versions": [
+              "fc-local-publish-grant-v1",
+              "pg33-bootstrap-v1"
+            ],
+            "key_hash": "59d7ee52915e0d34bcd6bae49d093060da1895364a3021f08d463a7c95b53be6",
+            "payload_sha256": "cf220f72b1d32fb2492c66871fdfdd27e3d75d69f17ea65d3dbbe66ebd871de6",
+            "policy_sha256": "3f12aa070dffc9c3eddc31b98a6635958a79e1be03e164f114a6db63f10f7419",
+            "principal": "fixture-local-publisher",
+            "receipt_id": "8b48af6be8a3afc95286476764bd04eb9c93892412bb7be60cff53c4e1a8afb9",
+            "revision": 1,
+            "scope": "OPERACIONES",
+            "session_id": "177cc66ef8a54f4b9dd072f8b87d9861",
+            "workspace_id": "7b30afb7ea6447709d60bfaf577033f5"
+          },
+          "revision": 1,
+          "status": "EXISTING"
+        }
+      ]
+    },
+    "document": {
+      "artifact_sha256": "6c50d4f80a49b15f6080ecd6a65457fff710a13fcaa4e8a9722a3d82650a5915",
+      "effect_count": 1,
+      "filename": "document.txt",
+      "observed_receipt_paths": [
+        {
+          "decision": "VALIDATED",
+          "id": "54569f1549cb40b095209e562f8c7622",
+          "receipt": "a561cc9528cf3a7dd58dab523e8f1009d96e18a126f2b01a80c04606efec17b6"
+        }
+      ],
+      "published_bytes": 49,
+      "receipt_count": 1,
+      "steps": [
+        {
+          "action_id": "560d196b52705a19bba08f39ce35bc5b",
+          "artifact_sha256": "14f02061d00a8b5c5fcab1a476ea6406ff52ad52ea7bccd5b22a19e070481494",
+          "operation": "init",
+          "options": [],
+          "payload_sha256": "e5e96684722aa630e3bff39021a5bdf8cd27afbed4ceece0df3266f84a79899b",
+          "revision": 1,
+          "status": "PROPOSED"
+        },
+        {
+          "action_id": "560d196b52705a19bba08f39ce35bc5b",
+          "artifact_sha256": "14f02061d00a8b5c5fcab1a476ea6406ff52ad52ea7bccd5b22a19e070481494",
+          "checks": {
+            "exact_document_review": "PASS",
+            "reviewer_intent": "PASS"
+          },
+          "decision": "VALIDATED",
+          "decision_id": "142f406ed112407789f13329b01dc1d1",
+          "operation": "verify",
+          "options": [],
+          "payload_sha256": "e5e96684722aa630e3bff39021a5bdf8cd27afbed4ceece0df3266f84a79899b",
+          "reasons": [],
+          "revision": 1,
+          "status": "VALIDATED"
+        },
+        {
+          "action_id": "9cdaef7a442b5ea585e69b2533673dd0",
+          "artifact_sha256": "6c50d4f80a49b15f6080ecd6a65457fff710a13fcaa4e8a9722a3d82650a5915",
+          "operation": "change",
+          "options": [
+            "--state",
+            "invalid"
+          ],
+          "payload_sha256": "763875fca8d8ab8aed5de5ebc680d35fc9cc27d45e34ad4aa5e319b63c8e4b80",
+          "revision": 2,
+          "status": "UPDATED"
+        },
+        {
+          "action_id": "9cdaef7a442b5ea585e69b2533673dd0",
+          "artifact_sha256": "6c50d4f80a49b15f6080ecd6a65457fff710a13fcaa4e8a9722a3d82650a5915",
+          "checks": {
+            "exact_document_review": "UNKNOWN",
+            "reviewer_intent": "FAIL"
+          },
+          "decision": "BLOCKED",
+          "decision_id": "fdfe5a26e9a240538d9f0247c3b08f89",
+          "operation": "execute",
+          "options": [],
+          "payload_sha256": "763875fca8d8ab8aed5de5ebc680d35fc9cc27d45e34ad4aa5e319b63c8e4b80",
+          "reasons": [
+            "APPROVAL_REQUIRED",
+            "EVIDENCE_REQUIRED"
+          ],
+          "revision": 2,
+          "status": "BLOCKED"
+        },
+        {
+          "action_id": "9cdaef7a442b5ea585e69b2533673dd0",
+          "artifact_sha256": "6c50d4f80a49b15f6080ecd6a65457fff710a13fcaa4e8a9722a3d82650a5915",
+          "operation": "recover",
+          "options": [],
+          "payload_sha256": "763875fca8d8ab8aed5de5ebc680d35fc9cc27d45e34ad4aa5e319b63c8e4b80",
+          "revision": 2,
+          "status": "ABSENT"
+        },
+        {
+          "action_id": "9cdaef7a442b5ea585e69b2533673dd0",
+          "artifact_sha256": "6c50d4f80a49b15f6080ecd6a65457fff710a13fcaa4e8a9722a3d82650a5915",
+          "operation": "change",
+          "options": [
+            "--state",
+            "valid"
+          ],
+          "payload_sha256": "763875fca8d8ab8aed5de5ebc680d35fc9cc27d45e34ad4aa5e319b63c8e4b80",
+          "revision": 2,
+          "status": "UPDATED"
+        },
+        {
+          "action_id": "9cdaef7a442b5ea585e69b2533673dd0",
+          "artifact_sha256": "6c50d4f80a49b15f6080ecd6a65457fff710a13fcaa4e8a9722a3d82650a5915",
+          "checks": {
+            "exact_document_review": "PASS",
+            "reviewer_intent": "PASS"
+          },
+          "decision": "VALIDATED",
+          "decision_id": "54569f1549cb40b095209e562f8c7622",
+          "operation": "execute",
+          "options": [],
+          "payload_sha256": "763875fca8d8ab8aed5de5ebc680d35fc9cc27d45e34ad4aa5e319b63c8e4b80",
+          "reasons": [],
+          "receipt": {
+            "action_id": "9cdaef7a442b5ea585e69b2533673dd0",
+            "artifact_sha256": "6c50d4f80a49b15f6080ecd6a65457fff710a13fcaa4e8a9722a3d82650a5915",
+            "authorized_at": "2026-12-07T17:13:55.026593Z",
+            "cutoff": 20,
+            "decision_id": "54569f1549cb40b095209e562f8c7622",
+            "decision_proof_sha256": "9915e65eb65484fbe4abe96592ae4808ec31fe52162f55c46e6e83486ea79f39",
+            "domain": "document",
+            "effect_id": "2d0067b2599dd830ccec036b2d253fa4c01fe7b2c5f001516409bcde00dc33c3",
+            "expires_at": "2026-12-07T17:14:25.147983Z",
+            "file": "document.txt",
+            "fingerprint": "ed40de1d6b579c18ff52d4d1b74d3fbd1dc883fedbb820f3d80c9dd2a4732e89",
+            "format": "proofgate-local-receipt-v1",
+            "grant_versions": [
+              "fc-local-publish-grant-v1",
+              "pg33-bootstrap-v1"
+            ],
+            "key_hash": "a8c817ed3ac953ce1022f59570ae724d58f475f340f92d089e79e9c147b486d5",
+            "payload_sha256": "763875fca8d8ab8aed5de5ebc680d35fc9cc27d45e34ad4aa5e319b63c8e4b80",
+            "policy_sha256": "38f739d2888186c9cb1554aa506c5c0a2bed41c63eeace2e250dfb91d25b4ffe",
+            "principal": "fixture-local-publisher",
+            "receipt_id": "a561cc9528cf3a7dd58dab523e8f1009d96e18a126f2b01a80c04606efec17b6",
+            "revision": 2,
+            "scope": "OPERACIONES",
+            "session_id": "496ec28a5de746549fc4329deacbe6f2",
+            "workspace_id": "a2fcb09342f94fcb93f8053be979d452"
+          },
+          "revision": 2,
+          "status": "CREATED"
+        },
+        {
+          "action_id": "9cdaef7a442b5ea585e69b2533673dd0",
+          "artifact_sha256": "6c50d4f80a49b15f6080ecd6a65457fff710a13fcaa4e8a9722a3d82650a5915",
+          "operation": "execute",
+          "options": [],
+          "payload_sha256": "763875fca8d8ab8aed5de5ebc680d35fc9cc27d45e34ad4aa5e319b63c8e4b80",
+          "receipt": {
+            "action_id": "9cdaef7a442b5ea585e69b2533673dd0",
+            "artifact_sha256": "6c50d4f80a49b15f6080ecd6a65457fff710a13fcaa4e8a9722a3d82650a5915",
+            "authorized_at": "2026-12-07T17:13:55.026593Z",
+            "cutoff": 20,
+            "decision_id": "54569f1549cb40b095209e562f8c7622",
+            "decision_proof_sha256": "9915e65eb65484fbe4abe96592ae4808ec31fe52162f55c46e6e83486ea79f39",
+            "domain": "document",
+            "effect_id": "2d0067b2599dd830ccec036b2d253fa4c01fe7b2c5f001516409bcde00dc33c3",
+            "expires_at": "2026-12-07T17:14:25.147983Z",
+            "file": "document.txt",
+            "fingerprint": "ed40de1d6b579c18ff52d4d1b74d3fbd1dc883fedbb820f3d80c9dd2a4732e89",
+            "format": "proofgate-local-receipt-v1",
+            "grant_versions": [
+              "fc-local-publish-grant-v1",
+              "pg33-bootstrap-v1"
+            ],
+            "key_hash": "a8c817ed3ac953ce1022f59570ae724d58f475f340f92d089e79e9c147b486d5",
+            "payload_sha256": "763875fca8d8ab8aed5de5ebc680d35fc9cc27d45e34ad4aa5e319b63c8e4b80",
+            "policy_sha256": "38f739d2888186c9cb1554aa506c5c0a2bed41c63eeace2e250dfb91d25b4ffe",
+            "principal": "fixture-local-publisher",
+            "receipt_id": "a561cc9528cf3a7dd58dab523e8f1009d96e18a126f2b01a80c04606efec17b6",
+            "revision": 2,
+            "scope": "OPERACIONES",
+            "session_id": "496ec28a5de746549fc4329deacbe6f2",
+            "workspace_id": "a2fcb09342f94fcb93f8053be979d452"
+          },
+          "revision": 2,
+          "status": "EXISTING"
+        },
+        {
+          "action_id": "9cdaef7a442b5ea585e69b2533673dd0",
+          "artifact_sha256": "6c50d4f80a49b15f6080ecd6a65457fff710a13fcaa4e8a9722a3d82650a5915",
+          "operation": "recover",
+          "options": [],
+          "payload_sha256": "763875fca8d8ab8aed5de5ebc680d35fc9cc27d45e34ad4aa5e319b63c8e4b80",
+          "receipt": {
+            "action_id": "9cdaef7a442b5ea585e69b2533673dd0",
+            "artifact_sha256": "6c50d4f80a49b15f6080ecd6a65457fff710a13fcaa4e8a9722a3d82650a5915",
+            "authorized_at": "2026-12-07T17:13:55.026593Z",
+            "cutoff": 20,
+            "decision_id": "54569f1549cb40b095209e562f8c7622",
+            "decision_proof_sha256": "9915e65eb65484fbe4abe96592ae4808ec31fe52162f55c46e6e83486ea79f39",
+            "domain": "document",
+            "effect_id": "2d0067b2599dd830ccec036b2d253fa4c01fe7b2c5f001516409bcde00dc33c3",
+            "expires_at": "2026-12-07T17:14:25.147983Z",
+            "file": "document.txt",
+            "fingerprint": "ed40de1d6b579c18ff52d4d1b74d3fbd1dc883fedbb820f3d80c9dd2a4732e89",
+            "format": "proofgate-local-receipt-v1",
+            "grant_versions": [
+              "fc-local-publish-grant-v1",
+              "pg33-bootstrap-v1"
+            ],
+            "key_hash": "a8c817ed3ac953ce1022f59570ae724d58f475f340f92d089e79e9c147b486d5",
+            "payload_sha256": "763875fca8d8ab8aed5de5ebc680d35fc9cc27d45e34ad4aa5e319b63c8e4b80",
+            "policy_sha256": "38f739d2888186c9cb1554aa506c5c0a2bed41c63eeace2e250dfb91d25b4ffe",
+            "principal": "fixture-local-publisher",
+            "receipt_id": "a561cc9528cf3a7dd58dab523e8f1009d96e18a126f2b01a80c04606efec17b6",
+            "revision": 2,
+            "scope": "OPERACIONES",
+            "session_id": "496ec28a5de746549fc4329deacbe6f2",
+            "workspace_id": "a2fcb09342f94fcb93f8053be979d452"
+          },
+          "revision": 2,
+          "status": "EXISTING"
+        }
+      ]
+    },
+    "purchase": {
+      "effect_count": 1,
+      "mode": "offline",
+      "receipt": {
+        "action_id": "cc7e95cf46525c9dba5f241f3042e57c",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "fe549707a8a344dc8bc1159652685f2a",
+        "effect_id": "c730d85926dd314ecd37ba5f36e5a7929f4abf90388180ddc651a0a9e0dda5c2",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "2856a760d4cb87dac2bf444d62e3bebb5b3bfadccc6d9f99bdf009e6e50d4882",
+        "proposal_id": "44041be977ae5bb2a2407c86fe8cd3c7",
+        "receipt_id": "2214e292b1f037b44954d12c2e2d1cef6edb9ad71c843f9f7f82f1751f19cff1",
+        "recorded_sequence": 27
+      },
+      "receipt_count": 1,
+      "revocation": {
+        "ledger": {
+          "effect_count": 0,
+          "mode": "replay",
+          "receipt_count": 0,
+          "run_id": "19e9c077ab295976bb3881598c14682b",
+          "session_id": "610796e55b8c49ee8bad07a8fb97ecdd",
+          "store_path": "610796e55b8c49ee8bad07a8fb97ecdd.rl",
+          "store_sha256": "22c17f9cdee9b014e2873846f77679d008caa44fdb63524f1bdcbd30b56fd649"
+        },
+        "status": "held",
+        "version": "certificate-supplier-b-v1"
+      },
+      "steps": [
+        "CREATED",
+        "EXISTING",
+        "EXISTING"
+      ]
+    }
+  },
+  "schema_version": 1
+}

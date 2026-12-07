@@ -1,0 +1,118 @@
+{
+  "candidate_tested": "ee531d34a2c1eeaff2047643fcc92d3bd4824c2a",
+  "lanes": {
+    "lanes": {
+      "first": {
+        "git_sha": "8feb86e8ec10847061b045da145b6975f90e21a5",
+        "tests": 951,
+        "skipped": 63,
+        "log_sha256": "f9473deb1428bda7466c6669c6829fb062446c629a7e6adefd08c6d1f6bc9ac8"
+      },
+      "retained": {
+        "git_sha": "4bbe549834a3907a938e1b59dd850dda2ccf49a9",
+        "tests": 951,
+        "skipped": 19,
+        "log_sha256": "07b3c7819b31e80200784ae9556c92afc0c62a2a4cfdb4c632ff2b93e294d543"
+      },
+      "ce_default": {
+        "git_sha": "ee531d34a2c1eeaff2047643fcc92d3bd4824c2a",
+        "tests": 964,
+        "skipped": 63,
+        "log_sha256": "046fa1c3ff69a7de56ddf2d6d2f07632607c9075bfee1a5526e7befe0a785e42"
+      },
+      "ce_retained": {
+        "git_sha": "ee531d34a2c1eeaff2047643fcc92d3bd4824c2a",
+        "tests": 964,
+        "skipped": 19,
+        "log_sha256": "e30a4db64df080cea1e15ff50d946a29600886228f843c5bcad6616d4da0c80b"
+      }
+    },
+    "classifications": {
+      "RECOVERED_WITH_ORIGINAL_INPUTS": 44,
+      "BLOCKED_HISTORICAL_CUSTODY": 10,
+      "BLOCKED_KERNEL_ISOLATION": 9
+    }
+  },
+  "search": {
+    "repositories": {
+      "original": {
+        "commits": 393,
+        "unique_blobs": 1868,
+        "unique_json_blobs": 115,
+        "archive_or_named_targets": 17
+      },
+      "related": {
+        "commits": 5,
+        "unique_blobs": 563,
+        "unique_json_blobs": 92,
+        "archive_or_named_targets": 0
+      }
+    },
+    "local_workspace": {
+      "json_files": 6316,
+      "distinct_json": 1212,
+      "archive_files": 16,
+      "distinct_archives": 13
+    },
+    "containers": 42,
+    "git_bundles": 6,
+    "members_checked": 5624,
+    "json_members": 1329,
+    "matched_digests": 0,
+    "native_directory_candidate_paths": 0,
+    "archive_read_errors": 0
+  },
+  "protected": {
+    "preflight": {
+      "lock_sha256": "f062c7880026d8e21036110cfd3f3b6115bd64b5f3bac2ccfab160f633e24484",
+      "product_execution": "NOT_RUN",
+      "relate_db": "1.2.0",
+      "status": "ENVIRONMENT_MATCH"
+    },
+    "launcher_exit": 1,
+    "diagnostic": "bwrap: setting up uid map: Read-only file system",
+    "process_profile": "kernel",
+    "result_bytes": 0,
+    "historical": {
+      "archive_sha256": "b4e4e5445accd41077a249473c18028ce596dd95195c8422cc2354769eddfdd9",
+      "archived_candidate": "cddf24929958705ae79465a5869af4c45d65e7d2",
+      "archive_entries": 18,
+      "manifest_entries_verified": 22,
+      "manifests_match": true,
+      "protected_test_outcomes_in_pack": [
+        "skipped 'requires the actual private Bubblewrap demonstration environment'",
+        "skipped 'requires the actual private Bubblewrap demonstration environment'",
+        "skipped 'requires the actual private Bubblewrap demonstration environment'",
+        "skipped 'requires the actual private Bubblewrap demonstration environment'",
+        "skipped 'requires the actual private Bubblewrap demonstration environment'",
+        "skipped 'requires the actual private Bubblewrap demonstration environment'",
+        "skipped 'requires the actual private Bubblewrap demonstration environment'",
+        "skipped 'requires the actual private Bubblewrap demonstration environment'",
+        "skipped 'requires the actual private Bubblewrap demonstration environment'"
+      ],
+      "old_demo_status": "A1_DEMO_ONLY_VERIFIED",
+      "current_candidate_covered": false
+    }
+  },
+  "external_evidence_sha256": {
+    "ProofGate-artifact-count.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "ProofGate-pull-refs.tsv": "217be5ac3470f743aa7b0817e1ccfb84092de9237d928b0a903428071a0365fa",
+    "ProofGate-release-count.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "ProofGate-runner-access.log": "67522825656fb8092ae4db6a436b2aad857054a3f7b587f46c1725d77df82871",
+    "ProofGate-runner-labels.tsv": "9bff24d71433266ed4ea455281661734020dc012967c2f213ae253ac60982497",
+    "Proofgate-relate-artifact-count.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "Proofgate-relate-release-count.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "Proofgate-relate-runner-access.log": "67522825656fb8092ae4db6a436b2aad857054a3f7b587f46c1725d77df82871",
+    "Proofgate-relate-runner-labels.tsv": "9bff24d71433266ed4ea455281661734020dc012967c2f213ae253ac60982497",
+    "archive-search.json": "3cb4c1079933117cf72c9c86aaeb79917889192f38e12f35d339a972470922d8",
+    "candidate-refs.tsv": "ad730d7b1dc7b7c3b1ac8d6e2709acddd731cee804f6284cc92fc97d0a42dc41",
+    "docker-platform.txt": "657cd06ae71ec6184f356fee5bfd25f581eb5359d53fd8b828ec76a05ecd12e3",
+    "historical-ubuntu-summary.json": "ed4be9030a3919eb894a7cc8facd7958fc93463e6ca29828c0d16dbd587dd6e6",
+    "lane-comparison.json": "ef40fd444aa20acd6ba8e6062e3551a19c958b7516edea1ffbba929acdc8932c",
+    "local-hash-candidates.json": "baa54302c4440ac3b280b8bd9fab1df4042d30b49f7d228e11f886540a36131a",
+    "local-platform.log": "cbe48df038553e9f943330ec40e9ee008a0fe15b0af9a4ffacc9e186d36c56e7",
+    "local-protected.exit": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+    "local-protected.log": "a7e81ecfcbdf9706ded99d8bb23c4748a0df117f095a622c5a2181c35f499c68",
+    "original-refs.tsv": "6db754670f763ba8678e2aed17289d83a3269a3eb2e0be65ccf0ca54d0b774b9"
+  }
+}

@@ -44,6 +44,27 @@ def run(browser, base, source):
                 else:
                     page.locator("#native-results summary").click()
                 results[name + "-expanded"] = inspect(page, source)
+                if case != "purchase":
+                    page.get_by_role("button", name="Start interactive case").click()
+                    expect(page.get_by_label("Proposed action")).to_be_focused()
+                    option = "production-39" if case == "devops" else "v2"
+                    page.get_by_label("Proposed action").select_option(option)
+                    page.get_by_role("button", name="Propose action").click()
+                    expect(page.locator(f'[data-proposal="{option}"]')).to_be_visible()
+                    page.get_by_role("button", name="Apply evidence").click()
+                    expect(page.locator("#domain-status")).to_contain_text("Cut 1")
+                    page.locator("#domain-trace > summary").click()
+                    page.locator("#domain-history summary").first.click()
+                    results[name + "-interactive"] = inspect(page, source)
+                    page.locator("#native-domain-effect > summary").click()
+                    expect(page.locator("#domain-effect-summary code")).to_be_visible()
+                    results[name + "-native-receipt"] = inspect(page, source)
+                else:
+                    page.locator("#equivalent-engines > summary").click()
+                    page.get_by_label("Generated graph size").select_option("100000")
+                    page.locator("#native-retry > summary").click()
+                    expect(page.locator("#native-retry-result code")).to_be_visible()
+                    results[name + "-paired-benchmark"] = inspect(page, source)
         finally:
             page.close()
     return results

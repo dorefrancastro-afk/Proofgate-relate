@@ -1,0 +1,30 @@
+[
+  {
+    "width": 390,
+    "case": "devops",
+    "status": "Cut 1 \u00b7 schedule after. Last evidence change rechecked: Python 3.9 \u00b7 production. Local eligibility only.",
+    "decisions": "Python 3.13 \u00b7 production \u00b7 Eligible\n\nBound artifact and runtime support check passed. Decision at cut 0.\n\nPython 3.9 \u00b7 production \u00b7 On hold\n\nThe published runtime status is end-of-life. Decision at cut 1.",
+    "page_errors": []
+  },
+  {
+    "width": 390,
+    "case": "document",
+    "status": "Cut 2 \u00b7 review v2, approval v2. Last evidence change rechecked: Notice revision 2. Local eligibility only.",
+    "decisions": "Notice revision 2 \u00b7 Eligible\n\nReview and local approval hypothesis bind this revision. Decision at cut 2.",
+    "page_errors": []
+  },
+  {
+    "width": 1280,
+    "case": "devops",
+    "status": "Cut 1 \u00b7 schedule after. Last evidence change rechecked: Python 3.9 \u00b7 production. Local eligibility only.",
+    "decisions": "Python 3.13 \u00b7 production \u00b7 Eligible\n\nBound artifact and runtime support check passed. Decision at cut 0.\n\nPython 3.9 \u00b7 production \u00b7 On hold\n\nThe published runtime status is end-of-life. Decision at cut 1.",
+    "page_errors": []
+  },
+  {
+    "width": 1280,
+    "case": "document",
+    "status": "Cut 2 \u00b7 review v2, approval v2. Last evidence change rechecked: Notice revision 2. Local eligibility only.",
+    "decisions": "Notice revision 2 \u00b7 Eligible\n\nReview and local approval hypothesis bind this revision. Decision at cut 2.",
+    "page_errors": []
+  }
+]

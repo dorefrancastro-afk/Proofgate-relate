@@ -1,0 +1,3151 @@
+{
+  "additional_admission_trace": [
+    {
+      "commands": [
+        {
+          "calls": {
+            "decision_persistence": 1,
+            "load_event_topology": 4,
+            "lookup_effect": 1,
+            "native_query": 357,
+            "operator_grant": 1,
+            "receipt_creation": 1,
+            "resolve_requirements": 1,
+            "rule_evaluation": 1,
+            "transaction_commit": 1,
+            "trusted_context_admission": 1
+          },
+          "close_ns": 14567789,
+          "inclusive_ns": {
+            "decision_persistence": 42543719,
+            "load_event_topology": 34312670,
+            "lookup_effect": 2474962,
+            "native_query": 97792872,
+            "operator_grant": 15025636,
+            "receipt_creation": 12485847,
+            "resolve_requirements": 9328846,
+            "rule_evaluation": 22518314,
+            "transaction_commit": 2083774,
+            "trusted_context_admission": 7191
+          },
+          "open_ns": 11496273,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 112575062
+        },
+        {
+          "calls": {
+            "load_event_topology": 1,
+            "lookup_effect": 1,
+            "native_query": 138,
+            "operator_grant": 1,
+            "recover_and_verify_receipt": 1,
+            "transaction_commit": 1,
+            "trusted_context_admission": 1
+          },
+          "close_ns": 11905058,
+          "inclusive_ns": {
+            "load_event_topology": 16733899,
+            "lookup_effect": 5160332,
+            "native_query": 43384307,
+            "operator_grant": 17602749,
+            "recover_and_verify_receipt": 22098828,
+            "transaction_commit": 1017546,
+            "trusted_context_admission": 5498
+          },
+          "open_ns": 14267429,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 50140847
+        },
+        {
+          "calls": {
+            "trusted_context_admission": 1
+          },
+          "close_ns": 6355656,
+          "inclusive_ns": {
+            "trusted_context_admission": 5759
+          },
+          "open_ns": 13345184,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 134389
+        },
+        {
+          "calls": {
+            "load_event_topology": 1,
+            "native_query": 49,
+            "transaction_commit": 1,
+            "trusted_context_admission": 1
+          },
+          "close_ns": 13129931,
+          "inclusive_ns": {
+            "load_event_topology": 15600838,
+            "native_query": 17446458,
+            "transaction_commit": 997987,
+            "trusted_context_admission": 5368
+          },
+          "open_ns": 12347188,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 21329946
+        },
+        {
+          "calls": {
+            "decision_persistence": 1,
+            "load_event_topology": 4,
+            "lookup_effect": 1,
+            "native_query": 311,
+            "operator_grant": 1,
+            "resolve_requirements": 1,
+            "rule_evaluation": 1,
+            "transaction_commit": 1,
+            "trusted_context_admission": 1
+          },
+          "close_ns": 11427435,
+          "inclusive_ns": {
+            "decision_persistence": 43984201,
+            "load_event_topology": 33241791,
+            "lookup_effect": 2910017,
+            "native_query": 87163340,
+            "operator_grant": 14300033,
+            "resolve_requirements": 9411848,
+            "rule_evaluation": 22334943,
+            "transaction_commit": 1701107,
+            "trusted_context_admission": 6009
+          },
+          "open_ns": 12458992,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 100103411
+        },
+        {
+          "calls": {
+            "load_event_topology": 1,
+            "lookup_effect": 1,
+            "native_query": 138,
+            "operator_grant": 1,
+            "recover_and_verify_receipt": 1,
+            "transaction_commit": 1,
+            "trusted_context_admission": 1
+          },
+          "close_ns": 13591784,
+          "inclusive_ns": {
+            "load_event_topology": 11806492,
+            "lookup_effect": 3985718,
+            "native_query": 31836380,
+            "operator_grant": 12778161,
+            "recover_and_verify_receipt": 17344417,
+            "transaction_commit": 1342747,
+            "trusted_context_admission": 6529
+          },
+          "open_ns": 12491391,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 38084465
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 1407612,
+      "implementation": "reference",
+      "owner_policy": "per-command",
+      "receipt": {
+        "action_id": "6a006053be3d5216888baf49ce863c8b",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "10a3f3a153d54d4e8119326c86b1cd97",
+        "effect_id": "3620dc3f71790aa329ff8870f981029ee2737ddce0747afbf5538d7ee3e6281c",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "ccd3efa7370557d1925350e23bd34c12",
+        "receipt_id": "a9a1f01ff371b21f9b3521d17c5c20cccb6f741ee585002832b2c7adbb62dccc",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "schedule_wall_ns": 471159842,
+      "traced": true
+    },
+    {
+      "commands": [
+        {
+          "calls": {
+            "decision_persistence": 1,
+            "load_event_topology": 4,
+            "lookup_effect": 1,
+            "native_query": 357,
+            "operator_grant": 1,
+            "receipt_creation": 1,
+            "resolve_requirements": 1,
+            "rule_evaluation": 1,
+            "transaction_commit": 1,
+            "trusted_context_admission": 1
+          },
+          "close_ns": 0,
+          "inclusive_ns": {
+            "decision_persistence": 36886712,
+            "load_event_topology": 29885325,
+            "lookup_effect": 2823389,
+            "native_query": 91170537,
+            "operator_grant": 14982402,
+            "receipt_creation": 14317247,
+            "resolve_requirements": 8071364,
+            "rule_evaluation": 17132375,
+            "transaction_commit": 1878460,
+            "trusted_context_admission": 6900
+          },
+          "open_ns": 11636130,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 104466267
+        },
+        {
+          "calls": {
+            "load_event_topology": 1,
+            "lookup_effect": 1,
+            "native_query": 138,
+            "operator_grant": 1,
+            "recover_and_verify_receipt": 1,
+            "transaction_commit": 1,
+            "trusted_context_admission": 1
+          },
+          "close_ns": 0,
+          "inclusive_ns": {
+            "load_event_topology": 13127708,
+            "lookup_effect": 4929975,
+            "native_query": 33848802,
+            "operator_grant": 13887702,
+            "recover_and_verify_receipt": 16827157,
+            "transaction_commit": 1175419,
+            "trusted_context_admission": 6680
+          },
+          "open_ns": 0,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 39999830
+        },
+        {
+          "calls": {
+            "trusted_context_admission": 1
+          },
+          "close_ns": 0,
+          "inclusive_ns": {
+            "trusted_context_admission": 6950
+          },
+          "open_ns": 0,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 153176
+        },
+        {
+          "calls": {
+            "load_event_topology": 1,
+            "native_query": 49,
+            "transaction_commit": 1,
+            "trusted_context_admission": 1
+          },
+          "close_ns": 0,
+          "inclusive_ns": {
+            "load_event_topology": 11388043,
+            "native_query": 13085193,
+            "transaction_commit": 939460,
+            "trusted_context_admission": 3115
+          },
+          "open_ns": 0,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 15864247
+        },
+        {
+          "calls": {
+            "decision_persistence": 1,
+            "load_event_topology": 4,
+            "lookup_effect": 1,
+            "native_query": 311,
+            "operator_grant": 1,
+            "resolve_requirements": 1,
+            "rule_evaluation": 1,
+            "transaction_commit": 1,
+            "trusted_context_admission": 1
+          },
+          "close_ns": 11763209,
+          "inclusive_ns": {
+            "decision_persistence": 41523540,
+            "load_event_topology": 35335046,
+            "lookup_effect": 2844669,
+            "native_query": 86217737,
+            "operator_grant": 13945372,
+            "resolve_requirements": 11269858,
+            "rule_evaluation": 22876284,
+            "transaction_commit": 1894514,
+            "trusted_context_admission": 6339
+          },
+          "open_ns": 0,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 99612198
+        },
+        {
+          "calls": {
+            "load_event_topology": 1,
+            "lookup_effect": 1,
+            "native_query": 138,
+            "operator_grant": 1,
+            "recover_and_verify_receipt": 1,
+            "transaction_commit": 1,
+            "trusted_context_admission": 1
+          },
+          "close_ns": 13518976,
+          "inclusive_ns": {
+            "load_event_topology": 14029522,
+            "lookup_effect": 5200697,
+            "native_query": 39552502,
+            "operator_grant": 14791359,
+            "recover_and_verify_receipt": 22695567,
+            "transaction_commit": 1125065,
+            "trusted_context_admission": 5528
+          },
+          "open_ns": 12363275,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 46374683
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 1283902,
+      "implementation": "reference",
+      "owner_policy": "bounded",
+      "receipt": {
+        "action_id": "f306591ea127555e8b02153d9f06aafe",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "659ec9370dac478c8cad05e7c8b2ef7a",
+        "effect_id": "f51405cb29aa94c50b32f8f7e50c77ffdfd53ade548a75ee140ff0850c0b141a",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "085ab54c324d51f2b1145e25e0265324",
+        "receipt_id": "cfed6d8721277d8ba7f427f1563f1969a8b890a3617053ff0169f9bc1a445c2f",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "schedule_wall_ns": 357035893,
+      "traced": true
+    },
+    {
+      "commands": [
+        {
+          "calls": {
+            "decision_persistence": 1,
+            "load_event_topology": 2,
+            "lookup_effect": 1,
+            "native_query": 311,
+            "operator_grant": 1,
+            "receipt_creation": 1,
+            "resolve_requirements": 1,
+            "rule_evaluation": 1,
+            "transaction_commit": 1,
+            "trusted_context_admission": 1
+          },
+          "close_ns": 11877217,
+          "inclusive_ns": {
+            "decision_persistence": 40438273,
+            "load_event_topology": 21843201,
+            "lookup_effect": 2971778,
+            "native_query": 86787573,
+            "operator_grant": 13599316,
+            "receipt_creation": 14315310,
+            "resolve_requirements": 3818100,
+            "rule_evaluation": 17421617,
+            "transaction_commit": 2136262,
+            "trusted_context_admission": 6620
+          },
+          "open_ns": 11701171,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 100536041
+        },
+        {
+          "calls": {
+            "load_event_topology": 1,
+            "lookup_effect": 1,
+            "native_query": 138,
+            "operator_grant": 1,
+            "recover_and_verify_receipt": 1,
+            "transaction_commit": 1,
+            "trusted_context_admission": 1
+          },
+          "close_ns": 11364828,
+          "inclusive_ns": {
+            "load_event_topology": 13776918,
+            "lookup_effect": 4473886,
+            "native_query": 34942321,
+            "operator_grant": 14741244,
+            "recover_and_verify_receipt": 17015962,
+            "transaction_commit": 1383177,
+            "trusted_context_admission": 7080
+          },
+          "open_ns": 12960254,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 41222083
+        },
+        {
+          "calls": {
+            "trusted_context_admission": 1
+          },
+          "close_ns": 6340083,
+          "inclusive_ns": {
+            "trusted_context_admission": 6099
+          },
+          "open_ns": 12617397,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 134769
+        },
+        {
+          "calls": {
+            "load_event_topology": 1,
+            "native_query": 49,
+            "transaction_commit": 1,
+            "trusted_context_admission": 1
+          },
+          "close_ns": 12658714,
+          "inclusive_ns": {
+            "load_event_topology": 14564674,
+            "native_query": 16352720,
+            "transaction_commit": 1092236,
+            "trusted_context_admission": 5788
+          },
+          "open_ns": 12198222,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 19560227
+        },
+        {
+          "calls": {
+            "decision_persistence": 1,
+            "load_event_topology": 2,
+            "lookup_effect": 1,
+            "native_query": 263,
+            "operator_grant": 1,
+            "resolve_requirements": 1,
+            "rule_evaluation": 1,
+            "transaction_commit": 1,
+            "trusted_context_admission": 1
+          },
+          "close_ns": 13018115,
+          "inclusive_ns": {
+            "decision_persistence": 38742814,
+            "load_event_topology": 16735837,
+            "lookup_effect": 2198564,
+            "native_query": 63903484,
+            "operator_grant": 12296488,
+            "resolve_requirements": 2636902,
+            "rule_evaluation": 11571555,
+            "transaction_commit": 2039889,
+            "trusted_context_admission": 5388
+          },
+          "open_ns": 11117072,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 74554441
+        },
+        {
+          "calls": {
+            "load_event_topology": 1,
+            "lookup_effect": 1,
+            "native_query": 138,
+            "operator_grant": 1,
+            "recover_and_verify_receipt": 1,
+            "transaction_commit": 1,
+            "trusted_context_admission": 1
+          },
+          "close_ns": 17962367,
+          "inclusive_ns": {
+            "load_event_topology": 15536196,
+            "lookup_effect": 5148339,
+            "native_query": 40179468,
+            "operator_grant": 16465631,
+            "recover_and_verify_receipt": 21168177,
+            "transaction_commit": 997777,
+            "trusted_context_admission": 6289
+          },
+          "open_ns": 12293683,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 46872511
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 1303949,
+      "implementation": "candidate",
+      "owner_policy": "per-command",
+      "receipt": {
+        "action_id": "dee6db2d24005090a412bc041b26f40f",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "32236039856543bb9c340805925191ab",
+        "effect_id": "98680f75a77ad0fae4aceaaf39e19782d13c4240c72d985acc4045d4e61fb1b8",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "24ddebfdc6995cec9f087dad98e1898a",
+        "receipt_id": "47b010d3208c078d3c13865db84929e1c4fde0f1b730809c234cfd68dbb8322f",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "schedule_wall_ns": 430293144,
+      "traced": true
+    },
+    {
+      "commands": [
+        {
+          "calls": {
+            "decision_persistence": 1,
+            "load_event_topology": 2,
+            "lookup_effect": 1,
+            "native_query": 311,
+            "operator_grant": 1,
+            "receipt_creation": 1,
+            "resolve_requirements": 1,
+            "rule_evaluation": 1,
+            "transaction_commit": 1,
+            "trusted_context_admission": 1
+          },
+          "close_ns": 0,
+          "inclusive_ns": {
+            "decision_persistence": 35187342,
+            "load_event_topology": 20870177,
+            "lookup_effect": 2505388,
+            "native_query": 82149511,
+            "operator_grant": 15047809,
+            "receipt_creation": 11961472,
+            "resolve_requirements": 4498882,
+            "rule_evaluation": 15186684,
+            "transaction_commit": 2151164,
+            "trusted_context_admission": 6880
+          },
+          "open_ns": 11980851,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 95598678
+        },
+        {
+          "calls": {
+            "load_event_topology": 1,
+            "lookup_effect": 1,
+            "native_query": 138,
+            "operator_grant": 1,
+            "recover_and_verify_receipt": 1,
+            "transaction_commit": 1,
+            "trusted_context_admission": 1
+          },
+          "close_ns": 0,
+          "inclusive_ns": {
+            "load_event_topology": 13734405,
+            "lookup_effect": 4844159,
+            "native_query": 36977601,
+            "operator_grant": 14400532,
+            "recover_and_verify_receipt": 19391177,
+            "transaction_commit": 1291912,
+            "trusted_context_admission": 6860
+          },
+          "open_ns": 0,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 43359426
+        },
+        {
+          "calls": {
+            "trusted_context_admission": 1
+          },
+          "close_ns": 0,
+          "inclusive_ns": {
+            "trusted_context_admission": 6760
+          },
+          "open_ns": 0,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 196961
+        },
+        {
+          "calls": {
+            "load_event_topology": 1,
+            "native_query": 49,
+            "transaction_commit": 1,
+            "trusted_context_admission": 1
+          },
+          "close_ns": 0,
+          "inclusive_ns": {
+            "load_event_topology": 11375494,
+            "native_query": 13266816,
+            "transaction_commit": 1214407,
+            "trusted_context_admission": 3585
+          },
+          "open_ns": 0,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 16001400
+        },
+        {
+          "calls": {
+            "decision_persistence": 1,
+            "load_event_topology": 2,
+            "lookup_effect": 1,
+            "native_query": 263,
+            "operator_grant": 1,
+            "resolve_requirements": 1,
+            "rule_evaluation": 1,
+            "transaction_commit": 1,
+            "trusted_context_admission": 1
+          },
+          "close_ns": 13700210,
+          "inclusive_ns": {
+            "decision_persistence": 34653448,
+            "load_event_topology": 20897206,
+            "lookup_effect": 3034271,
+            "native_query": 66240139,
+            "operator_grant": 15571614,
+            "resolve_requirements": 3684883,
+            "rule_evaluation": 13815110,
+            "transaction_commit": 1840062,
+            "trusted_context_admission": 4878
+          },
+          "open_ns": 0,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 78404724
+        },
+        {
+          "calls": {
+            "load_event_topology": 1,
+            "lookup_effect": 1,
+            "native_query": 138,
+            "operator_grant": 1,
+            "recover_and_verify_receipt": 1,
+            "transaction_commit": 1,
+            "trusted_context_admission": 1
+          },
+          "close_ns": 13196188,
+          "inclusive_ns": {
+            "load_event_topology": 12520254,
+            "lookup_effect": 4151654,
+            "native_query": 33257673,
+            "operator_grant": 13191136,
+            "recover_and_verify_receipt": 18284359,
+            "transaction_commit": 1129691,
+            "trusted_context_admission": 5649
+          },
+          "open_ns": 13199233,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 39272819
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 1269300,
+      "implementation": "candidate",
+      "owner_policy": "bounded",
+      "receipt": {
+        "action_id": "4c4a64eead415647a83188d3bff1f27a",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "fbbf8eddab5b409188e45c9d36a41fe6",
+        "effect_id": "ffae5bb846aff45f2601dc3c62bea09003b14ed34f7273be9595d620079d6c62",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "1ab1c7b4a7cb5406a16fa1e82e3c71ce",
+        "receipt_id": "e8a231f8186527f859ec61c19ee29b7e5e41eb1024d03d6310c0300765e40e5d",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "schedule_wall_ns": 326179790,
+      "traced": true
+    }
+  ],
+  "implementations": {
+    "candidate": {
+      "checkout_head": "ee531d34a2c1eeaff2047643fcc92d3bd4824c2a",
+      "coordinator_sha256": "35461a53ae4269cd45cf895f8359c7f6dc259f1a70945420ad5a13bd03a2a0ec"
+    },
+    "reference": {
+      "checkout_head": "ee531d34a2c1eeaff2047643fcc92d3bd4824c2a",
+      "coordinator_sha256": "3f4e5bb628d77956a5f5d832a0c0338e68afdf331e2200112f45138b02184d31"
+    }
+  },
+  "median_schedule_ms": {
+    "candidate_bounded": 359.74821,
+    "candidate_per-command": 433.672584,
+    "reference_bounded": 330.452087,
+    "reference_per-command": 475.62484
+  },
+  "rounds": 7,
+  "runtime": {
+    "additional_traced_rounds_with_context_admission": 1,
+    "coordinator_source": "app/src/proofgate_execution/coordinator.py",
+    "fixture_manifest_sha256": "3ed4ed62a63dafbdc696d39bf8f74653da4b8a4c8666b438117514edb8e79df2",
+    "order": "alternate four-arm order per block",
+    "python": "3.12.14",
+    "relate_db": "1.2.0",
+    "timer": "monotonic perf_counter_ns; external process per fresh fixture",
+    "traced_rounds": 1,
+    "untraced_rounds": 7
+  },
+  "samples": [
+    {
+      "commands": [
+        {
+          "close_ns": 14420123,
+          "open_ns": 14026486,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 141902315
+        },
+        {
+          "close_ns": 16961116,
+          "open_ns": 15302013,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 61893524
+        },
+        {
+          "close_ns": 6739558,
+          "open_ns": 16380702,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 171604
+        },
+        {
+          "close_ns": 17210220,
+          "open_ns": 15174944,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 19808959
+        },
+        {
+          "close_ns": 11172154,
+          "open_ns": 15555076,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 127505787
+        },
+        {
+          "close_ns": 13895262,
+          "open_ns": 21212023,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 56274974
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 475613,
+      "implementation": "reference",
+      "owner_policy": "per-command",
+      "receipt": {
+        "action_id": "d42c445e9bd957759fe358aacf187bab",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "98279ed628ae4dceb47c5cf3265e9c54",
+        "effect_id": "f05ae9314db18c6a43c4d2c046b3cfbc584ecd98596d6b054addef48976000ce",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "a735b7828232534d96b23eea16d2573e",
+        "receipt_id": "77e7582fcedc8027c0599c6959c026054a01cd4a3eec9e029f3bac9c8a5f55aa",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 0,
+      "schedule_wall_ns": 586082453,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 0,
+          "open_ns": 19388583,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 168624558
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 50885773
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 264290
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 20427603
+        },
+        {
+          "close_ns": 19632367,
+          "open_ns": 0,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 106934140
+        },
+        {
+          "close_ns": 15539229,
+          "open_ns": 14896853,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 62888004
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 559218,
+      "implementation": "reference",
+      "owner_policy": "bounded",
+      "receipt": {
+        "action_id": "a4582dbb7fd5518d9b5b60e89cd780a6",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "78cbac53571641bbb2673792f8aa1205",
+        "effect_id": "5d5f3413a1aaa2a7695fbeebe4a6fb4ab8b75119448ac6a052953b3916d1f7a3",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "50b6b22e9b77567bb49ecf35b39d93d6",
+        "receipt_id": "1bab0c2a39e8d9be11df8c6268286321093ba9619c69e097e9532c1a3e3020a9",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 0,
+      "schedule_wall_ns": 480040618,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 26029208,
+          "open_ns": 18013894,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 140369683
+        },
+        {
+          "close_ns": 15979264,
+          "open_ns": 22010950,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 64982532
+        },
+        {
+          "close_ns": 8688275,
+          "open_ns": 17050815,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 171614
+        },
+        {
+          "close_ns": 17937636,
+          "open_ns": 14330691,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 21313043
+        },
+        {
+          "close_ns": 17770383,
+          "open_ns": 23211191,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 87973892
+        },
+        {
+          "close_ns": 12604103,
+          "open_ns": 16338856,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 45713372
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 488730,
+      "implementation": "candidate",
+      "owner_policy": "per-command",
+      "receipt": {
+        "action_id": "0311c9f405a4500dbb68d1698ac3b327",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "beaf2a3f5d2d4b6aa44ab0dd861130da",
+        "effect_id": "7855956b5d2afb0b533cf31ad0c62e1f0317545e68fe19046e5d4315b7ec41e9",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "8c2c2e4e2e5c521594ec778350c083d5",
+        "receipt_id": "0db9a16b7c77299454617177af26f739c508cf469acdd0fc356494a24e2c9793",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 0,
+      "schedule_wall_ns": 570978132,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 0,
+          "open_ns": 17057532,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 87715437
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 54037655
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 111194
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 16712512
+        },
+        {
+          "close_ns": 12600171,
+          "open_ns": 0,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 103152178
+        },
+        {
+          "close_ns": 16642399,
+          "open_ns": 14126539,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 60656251
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 379841,
+      "implementation": "candidate",
+      "owner_policy": "bounded",
+      "receipt": {
+        "action_id": "69d5b47d68ff53e788c02455fd63804d",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "bc2fffec0c404a6ea25981cece4d0670",
+        "effect_id": "1474ee6d4cc49f024c59bf66a3beb1ee38f1fc090eccd043c194c6c611d9f144",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "a9018d4d5ab159d08a243e98eb1c7ca9",
+        "receipt_id": "add4fa941ae115f22df4f5f2fcef140525fba3d118724971dffdc63b176aa8d3",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 0,
+      "schedule_wall_ns": 383191709,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 0,
+          "open_ns": 11029203,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 97060469
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 60008728
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 135150
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 20113369
+        },
+        {
+          "close_ns": 10723851,
+          "open_ns": 0,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 93606380
+        },
+        {
+          "close_ns": 18372734,
+          "open_ns": 18227670,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 79972594
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 697691,
+      "implementation": "candidate",
+      "owner_policy": "bounded",
+      "receipt": {
+        "action_id": "952c6d70344a544b861203ab4c16cf3c",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "4f8689c0f14a4cc5a5e7a50f6aeb6082",
+        "effect_id": "8d246c65435e7c216e1597434e170dc1b9e0b6e23e7a185dbab1db334e5d3140",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "903fd1543e005a85aa1d7c922ff2e81e",
+        "receipt_id": "1ec34b1e2cf91928c2686b1f534356c7fc325d99085a7d3c187d849cd18102c2",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 1,
+      "schedule_wall_ns": 409947839,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 12340853,
+          "open_ns": 15064962,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 91923530
+        },
+        {
+          "close_ns": 11611525,
+          "open_ns": 11543614,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 37904523
+        },
+        {
+          "close_ns": 5047766,
+          "open_ns": 12256217,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 171063
+        },
+        {
+          "close_ns": 17590407,
+          "open_ns": 11790758,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 17840728
+        },
+        {
+          "close_ns": 12896675,
+          "open_ns": 12769257,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 94210554
+        },
+        {
+          "close_ns": 11016805,
+          "open_ns": 12139965,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 39431752
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 393995,
+      "implementation": "candidate",
+      "owner_policy": "per-command",
+      "receipt": {
+        "action_id": "a64012795ce559d28acceacf4ea6ea8c",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "053e556fec6c48cb9d4063516332a06d",
+        "effect_id": "2ed7d44321915e8edecbfc458cdb6585760641b047c1c1f47a517c572f4e345e",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "ad48304061e05bbca21cbe2b39794580",
+        "receipt_id": "a81ce0421d8dd23ee0c033130a76021cdfb92628dc2463230011c121182c36b5",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 1,
+      "schedule_wall_ns": 427944949,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 0,
+          "open_ns": 11636370,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 112574806
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 43320012
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 160858
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 15315784
+        },
+        {
+          "close_ns": 10675666,
+          "open_ns": 0,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 134339211
+        },
+        {
+          "close_ns": 10434704,
+          "open_ns": 15973976,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 50235611
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 439871,
+      "implementation": "reference",
+      "owner_policy": "bounded",
+      "receipt": {
+        "action_id": "06feb21b0d455916bf70632fb645e51e",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "adb4cf7afc194721a580e09e49f0c70f",
+        "effect_id": "ce45e713c5cb615e7658b1a398ea41cf26f4d2fa59850042abe2e23937458518",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "b48e03e1220b56dab7abae3fa4de5c80",
+        "receipt_id": "a80572c776d1c0ebd9b530487f8969ec0d4441811bd4e4f39000b187b2b52d93",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 1,
+      "schedule_wall_ns": 405106869,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 11161569,
+          "open_ns": 11810499,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 127557716
+        },
+        {
+          "close_ns": 8892272,
+          "open_ns": 14008334,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 36857700
+        },
+        {
+          "close_ns": 5411374,
+          "open_ns": 12011836,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 130683
+        },
+        {
+          "close_ns": 8859283,
+          "open_ns": 11118305,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 14697108
+        },
+        {
+          "close_ns": 12315525,
+          "open_ns": 11340734,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 82103857
+        },
+        {
+          "close_ns": 14107577,
+          "open_ns": 12738992,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 42479640
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 474431,
+      "implementation": "reference",
+      "owner_policy": "per-command",
+      "receipt": {
+        "action_id": "ab1701c83f005ee199744653fc720d8a",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "41733affad404340a822dc99080b41e8",
+        "effect_id": "7eaf7af80bc81415d72ab9ebeb68cf5054cad05fa224dd1b19986f34e0031375",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "9a7e474cd39f506999b7eff581ba87e1",
+        "receipt_id": "ec08958d8cb37ffa6fde97986b748be1efeb247d68e116876d8e2c0b320f2ea8",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 1,
+      "schedule_wall_ns": 438077435,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 11213405,
+          "open_ns": 10651563,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 104410626
+        },
+        {
+          "close_ns": 10211703,
+          "open_ns": 12977665,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 38619400
+        },
+        {
+          "close_ns": 5542999,
+          "open_ns": 12796878,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 147498
+        },
+        {
+          "close_ns": 10670708,
+          "open_ns": 12722837,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 14722926
+        },
+        {
+          "close_ns": 9386103,
+          "open_ns": 11707715,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 78061839
+        },
+        {
+          "close_ns": 10606649,
+          "open_ns": 14079894,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 41257343
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 438080,
+      "implementation": "reference",
+      "owner_policy": "per-command",
+      "receipt": {
+        "action_id": "274479d39c45575e84e7fdf0cf32d4f7",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "8add9b75b94e4c9981d39be32e75e98b",
+        "effect_id": "f2e7c7579a810933c8df3ea37fb402518e2f083ff94f7c7a52e3bc32b57202e8",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "1969500829c25c7b94981b5d6fccc158",
+        "receipt_id": "98a972f714aac759f8e7f9391687fbe1337245ccadfa78dfcf921aea00fb6c41",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 2,
+      "schedule_wall_ns": 410225831,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 0,
+          "open_ns": 16093137,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 99041749
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 37323344
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 106577
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 18327828
+        },
+        {
+          "close_ns": 12408944,
+          "open_ns": 0,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 82834227
+        },
+        {
+          "close_ns": 10254648,
+          "open_ns": 12273083,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 40443928
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 357790,
+      "implementation": "reference",
+      "owner_policy": "bounded",
+      "receipt": {
+        "action_id": "13a3f56306f45345bfb281c75480cda0",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "20e036ab68af4ff4937e5b3580cbfe7a",
+        "effect_id": "de4e16dd898fc32c1223df2cf1ffd3b670f30d378dbc043265e909c1b0b6901c",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "f64586d157d956eca315573b8c16fb96",
+        "receipt_id": "5870905e52c29203e37eb46aeeceea2d18330e1fc689d8e7da5921fdfcc7bcf5",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 2,
+      "schedule_wall_ns": 329465255,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 8687320,
+          "open_ns": 10457327,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 85879091
+        },
+        {
+          "close_ns": 10361055,
+          "open_ns": 12612294,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 54488151
+        },
+        {
+          "close_ns": 5266820,
+          "open_ns": 13456773,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 188319
+        },
+        {
+          "close_ns": 9872331,
+          "open_ns": 10987700,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 14207224
+        },
+        {
+          "close_ns": 9946572,
+          "open_ns": 10375937,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 67092324
+        },
+        {
+          "close_ns": 8866143,
+          "open_ns": 11429105,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 34315335
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 334284,
+      "implementation": "candidate",
+      "owner_policy": "per-command",
+      "receipt": {
+        "action_id": "3178e4193f0f5751bd4de42ed084a5bf",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "ae03ea6ffde5496c8bad50d089129edc",
+        "effect_id": "3b062441ca48e86c5e0856ba071c5cf3a9f68f6e846c360728766416a1771ba3",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "7503aece41c658fdb5e4d3740c4fe589",
+        "receipt_id": "bab285851e2118587944fe83bc2c6db86895fd8e0ff18a86483628875cce540c",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 2,
+      "schedule_wall_ns": 378824105,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 0,
+          "open_ns": 98687322,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 191479460
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 38020682
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 259995
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 17845999
+        },
+        {
+          "close_ns": 14426102,
+          "open_ns": 0,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 70406271
+        },
+        {
+          "close_ns": 13100363,
+          "open_ns": 15620864,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 44764093
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 1561329,
+      "implementation": "candidate",
+      "owner_policy": "bounded",
+      "receipt": {
+        "action_id": "53414b893dd45db48cc49056704e2c03",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "793fafd404074e81bedba71c162d8701",
+        "effect_id": "fe3eedb08648e06cc6b1525d3dc7e46b472bd3ae4773d8330e8ce7ecef55aeaf",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "842d20832b3e5703b567be78d9c84fd4",
+        "receipt_id": "39f8b4e08786d4e761512c67d55dff9a4c900ec450f0d89ae2cd9ffd5fca024f",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 2,
+      "schedule_wall_ns": 506172480,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 0,
+          "open_ns": 12784569,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 82644488
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 35598347
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 103583
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 14433979
+        },
+        {
+          "close_ns": 12188337,
+          "open_ns": 0,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 80466618
+        },
+        {
+          "close_ns": 13403775,
+          "open_ns": 11685954,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 52527165
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 322446,
+      "implementation": "candidate",
+      "owner_policy": "bounded",
+      "receipt": {
+        "action_id": "16e1266c4e8d5aa6b1d2630b2365cd2c",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "3f093df0aaaf459b85f92462906073ef",
+        "effect_id": "898b36dba5e3d13e773140d1237b8f11561e2dc44492f08255ad37b316df0540",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "66a54e63547d585b96cc57a0eaf8ebcb",
+        "receipt_id": "164a56bb12a72e1e396905022aa717538feb44676c3d86c7424d637db35a39e4",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 3,
+      "schedule_wall_ns": 316159261,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 32937846,
+          "open_ns": 11712153,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 97645517
+        },
+        {
+          "close_ns": 9930187,
+          "open_ns": 11150362,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 38931306
+        },
+        {
+          "close_ns": 5341631,
+          "open_ns": 10784480,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 138995
+        },
+        {
+          "close_ns": 12508600,
+          "open_ns": 10942303,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 22151934
+        },
+        {
+          "close_ns": 13825458,
+          "open_ns": 12080397,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 308683770
+        },
+        {
+          "close_ns": 13074488,
+          "open_ns": 13709918,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 37916490
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 701890,
+      "implementation": "candidate",
+      "owner_policy": "per-command",
+      "receipt": {
+        "action_id": "de6a8195eb9459d6a9a0d2dfb38b0fd5",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "75fca3fba99644709f9db57e5c5630e0",
+        "effect_id": "d77e62419e20c601c95e0c5247e1a797fcecb9388095f298d4b91c9be81f3706",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "db89039fdd4e550da8e57924138eb73c",
+        "receipt_id": "65806b8b953b7ed3582085e541b50387606d4763ac0d3d13ee6b579bed93563b",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 3,
+      "schedule_wall_ns": 664167725,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 0,
+          "open_ns": 10114580,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 105287574
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 32397868
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 109082
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 14026896
+        },
+        {
+          "close_ns": 9405892,
+          "open_ns": 0,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 73905368
+        },
+        {
+          "close_ns": 9591686,
+          "open_ns": 11721286,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 35260091
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 311031,
+      "implementation": "reference",
+      "owner_policy": "bounded",
+      "receipt": {
+        "action_id": "7787fc70411d5aab83d5c48e0b594e6e",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "17f5edf5075342da8b42086a19ea2b74",
+        "effect_id": "f821fc5d0764f5c35c6291b69d1813560dc254e832e5cfe33a2edcb76291dab6",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "626c74b01b5d5177b9ae2aaf603c4bb0",
+        "receipt_id": "6c8617f7b36afa2e864276a3a083e4886a5bf36af06536765893f0d3d81e6b3f",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 3,
+      "schedule_wall_ns": 302131354,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 9523346,
+          "open_ns": 9969375,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 94296708
+        },
+        {
+          "close_ns": 15673331,
+          "open_ns": 11996682,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 36326735
+        },
+        {
+          "close_ns": 7784653,
+          "open_ns": 16114324,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 4493591
+        },
+        {
+          "close_ns": 11812741,
+          "open_ns": 14742039,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 17186971
+        },
+        {
+          "close_ns": 12133015,
+          "open_ns": 11998446,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 73044566
+        },
+        {
+          "close_ns": 14132343,
+          "open_ns": 13568823,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 255670797
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 805613,
+      "implementation": "reference",
+      "owner_policy": "per-command",
+      "receipt": {
+        "action_id": "990687984c795155aada855d8a0044ee",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "891bd747c17449599b415a927dde61ff",
+        "effect_id": "d7545cd2c844e8ee81a8572648d786b6221b791f879efd4742eab0a8e0c49627",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "65b272272e80587a9ba8985991983dd4",
+        "receipt_id": "0d140ade2b4273ce8476a05d2bf0688c5ea22f9ee557218e8d33cef7f915dfb0",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 3,
+      "schedule_wall_ns": 631274099,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 9369408,
+          "open_ns": 13168277,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 89529948
+        },
+        {
+          "close_ns": 8163605,
+          "open_ns": 11117563,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 38065760
+        },
+        {
+          "close_ns": 5879616,
+          "open_ns": 11779151,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 197492
+        },
+        {
+          "close_ns": 9313525,
+          "open_ns": 14160203,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 15230226
+        },
+        {
+          "close_ns": 9886723,
+          "open_ns": 13445076,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 73691413
+        },
+        {
+          "close_ns": 8520983,
+          "open_ns": 11138464,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 34381346
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 378200,
+      "implementation": "reference",
+      "owner_policy": "per-command",
+      "receipt": {
+        "action_id": "2941719449845ae8af4f60759f857b4e",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "3037f712aaba4620ade48fd20a638a32",
+        "effect_id": "fdbfb3509dddf32243a1acb81b135cfd40cbf812a79d6747bafddc4afc638ae8",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "daaaa5a4e7ae533fa5e604006fc6cce6",
+        "receipt_id": "d1a89ccfe348e4b770eee27884794628418c5c44b8f1b95c458f460bac3f15b8",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 4,
+      "schedule_wall_ns": 377416979,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 0,
+          "open_ns": 10175005,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 91220929
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 34779100
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 154479
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 13871521
+        },
+        {
+          "close_ns": 10466435,
+          "open_ns": 0,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 70579310
+        },
+        {
+          "close_ns": 10885621,
+          "open_ns": 11520269,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 35123389
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 339941,
+      "implementation": "reference",
+      "owner_policy": "bounded",
+      "receipt": {
+        "action_id": "58a0052360d05a5e978d317868084691",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "681b7c8b8cee4701badc0376f9ce19b1",
+        "effect_id": "474e18afc8627bf42a778c03afd777bced71a60a14446712d5275cda2c804062",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "7349e058911e577188dc500f90b50c66",
+        "receipt_id": "d12318e69a9f840e0c2518854f7fa8dde2ed3bda5baf956bb859fa4a1f185123",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 4,
+      "schedule_wall_ns": 289115999,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 13624877,
+          "open_ns": 10333703,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 86984068
+        },
+        {
+          "close_ns": 11686430,
+          "open_ns": 15242564,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 45528604
+        },
+        {
+          "close_ns": 5766870,
+          "open_ns": 14486782,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 141229
+        },
+        {
+          "close_ns": 12764605,
+          "open_ns": 15011723,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 22443213
+        },
+        {
+          "close_ns": 11930546,
+          "open_ns": 13007293,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 78905915
+        },
+        {
+          "close_ns": 13294764,
+          "open_ns": 12463714,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 50055684
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 427261,
+      "implementation": "candidate",
+      "owner_policy": "per-command",
+      "receipt": {
+        "action_id": "b98bf32983c9546c8a74494fe2c85c63",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "28696edf568a418ab6a38b8ce6797874",
+        "effect_id": "9ab78fb95cc0fa117b99fc651de8d4b47af6a99571281f6790752c8b26bc9bdc",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "cf82b58162af5937a94e340de23ad94f",
+        "receipt_id": "718c5835ffc0e6276e1fe7c975c3f944598eb2617ef2b89c5075baf982d79f8b",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 4,
+      "schedule_wall_ns": 434099845,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 0,
+          "open_ns": 10432480,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 115761746
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 46721742
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 141899
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 16321450
+        },
+        {
+          "close_ns": 11026584,
+          "open_ns": 0,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 80507610
+        },
+        {
+          "close_ns": 9684098,
+          "open_ns": 15221248,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 53929353
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 413273,
+      "implementation": "candidate",
+      "owner_policy": "bounded",
+      "receipt": {
+        "action_id": "8398111a405c576b8afff7b6924d2cc2",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "37eef6f06f024812aeba46323808ee07",
+        "effect_id": "0c5acc582272b095a8c2609d2d333b5d550985dec19fb9c21273d8d7e514b9f9",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "08dfeb45cf55588690a4d089f2c1e66d",
+        "receipt_id": "a9b41296d0bbfc6965a62df9a60147375d8116dee4b7be580ce04b3697e65995",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 4,
+      "schedule_wall_ns": 360161483,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 0,
+          "open_ns": 12955254,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 103653207
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 43448095
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 80008
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 15396785
+        },
+        {
+          "close_ns": 11961574,
+          "open_ns": 0,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 70683172
+        },
+        {
+          "close_ns": 14245232,
+          "open_ns": 11822859,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 44356553
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 327866,
+      "implementation": "candidate",
+      "owner_policy": "bounded",
+      "receipt": {
+        "action_id": "ed4c0bd45c7250269ce9faed01b34a7f",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "b9e3bf1ad98c42e8b713d8a3d7e5dc3d",
+        "effect_id": "12977c540be869bdff045066feb7fb3f17a247ce470ca744e69654232e264348",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "557008b9c5635139a7aeee961295bfff",
+        "receipt_id": "bf2aa3de8a744e971f1dce10594e2c1b5a49b4336970c5ad32fce43a8eb1c125",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 5,
+      "schedule_wall_ns": 328930605,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 8453400,
+          "open_ns": 11295548,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 82433048
+        },
+        {
+          "close_ns": 14280939,
+          "open_ns": 11402842,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 54638058
+        },
+        {
+          "close_ns": 4694525,
+          "open_ns": 11128958,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 137594
+        },
+        {
+          "close_ns": 15842054,
+          "open_ns": 11211144,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 14540814
+        },
+        {
+          "close_ns": 18985453,
+          "open_ns": 11007042,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 95738569
+        },
+        {
+          "close_ns": 11245415,
+          "open_ns": 15008967,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 53805416
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 345730,
+      "implementation": "candidate",
+      "owner_policy": "per-command",
+      "receipt": {
+        "action_id": "ea343d63062a5871ab034dfadc6e5bb0",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "9fd2896b2306434eb70d066991b1aa80",
+        "effect_id": "026943b0524a4262b164a329aef6da959612dbd77a79829560e28eb2e6ba4030",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "56cecbb8d38452499a062c353ce9f82a",
+        "receipt_id": "3023a8f54f8789a2d4143c840320f3d3b9c1fbf72f16ce12f50daa61e1edd153",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 5,
+      "schedule_wall_ns": 446195516,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 0,
+          "open_ns": 13067655,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 124613808
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 48104583
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 185705
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 22916008
+        },
+        {
+          "close_ns": 10811743,
+          "open_ns": 0,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 92812777
+        },
+        {
+          "close_ns": 9573241,
+          "open_ns": 13285993,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 46947862
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 524344,
+      "implementation": "reference",
+      "owner_policy": "bounded",
+      "receipt": {
+        "action_id": "51d6abe7fd205451b5eb469ee4634611",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "52d66996595643a4bb78af52e6b784c2",
+        "effect_id": "42178e854486216cafebedfe6c943d76e633c90755e7a756a67b90482f39a77f",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "ff3658f2daf554259daafdebb1a9e8f7",
+        "receipt_id": "c8982777f7d68cffdde56690f694139f631ca0db60a7d81947cad91f5a92efcf",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 5,
+      "schedule_wall_ns": 382843719,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 10934224,
+          "open_ns": 12186988,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 111466736
+        },
+        {
+          "close_ns": 10777472,
+          "open_ns": 12742489,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 41340477
+        },
+        {
+          "close_ns": 6679290,
+          "open_ns": 12695880,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 126938
+        },
+        {
+          "close_ns": 12083775,
+          "open_ns": 12902396,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 19462640
+        },
+        {
+          "close_ns": 17303465,
+          "open_ns": 14982212,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 109625131
+        },
+        {
+          "close_ns": 14082561,
+          "open_ns": 13503895,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 49593740
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 427192,
+      "implementation": "reference",
+      "owner_policy": "per-command",
+      "receipt": {
+        "action_id": "be18ce2c893450c481ac87c709cb4ee8",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "c161762331754865af0fad8b30209e67",
+        "effect_id": "2c40b659ebf4fd3d8eba9cf7affdafe03788daeb4be3ceed14b30ed7c25b3ce5",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "82b4c5ae54df5a458faf5aa13e18f23a",
+        "receipt_id": "08af28fcd36aaa5a343e9aa73a9994c29cdd5c96cd1e3385809e47e9ef95b1ee",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 5,
+      "schedule_wall_ns": 482917501,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 11585727,
+          "open_ns": 11899471,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 108847241
+        },
+        {
+          "close_ns": 10947404,
+          "open_ns": 12475721,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 41730829
+        },
+        {
+          "close_ns": 6394530,
+          "open_ns": 13029924,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 219135
+        },
+        {
+          "close_ns": 12776173,
+          "open_ns": 11897629,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 25636743
+        },
+        {
+          "close_ns": 13688714,
+          "open_ns": 11671264,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 98814946
+        },
+        {
+          "close_ns": 15415798,
+          "open_ns": 13633687,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 54959904
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 343126,
+      "implementation": "reference",
+      "owner_policy": "per-command",
+      "receipt": {
+        "action_id": "d1674a4df58c5aa094c2cbe35ccf5afa",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "462cf72292b64347b59c00915156b44b",
+        "effect_id": "7cfe899300fc1fe970e18ee31b527a5ec0f76383faaee11b7d68ab6001f1f3b5",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "0ca0a3548a3b5c329460f97db9dbbda3",
+        "receipt_id": "771f40b9d2926f5c4ba8a0f1a9ac3cca2e73593052c804cbf62ce0894a795f0b",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 6,
+      "schedule_wall_ns": 475967966,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 0,
+          "open_ns": 10548724,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 107833045
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 40257465
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 287375
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 15408182
+        },
+        {
+          "close_ns": 12106669,
+          "open_ns": 0,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 80525897
+        },
+        {
+          "close_ns": 10395232,
+          "open_ns": 11981133,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 41108365
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 383697,
+      "implementation": "reference",
+      "owner_policy": "bounded",
+      "receipt": {
+        "action_id": "abe117564baa505382df3a3b13841c3a",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "42e590f1071d4f2e812e6f7956220224",
+        "effect_id": "db112d5f1329d92877b4242651e23e102f439bdf6d99e4b997a0f3bf8894f965",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "3641fed3b1865fafb3657e7e5965298f",
+        "receipt_id": "565dff2417a76dbdcf7ce6f808e64b7e785bf7db3fdafac3d48da9bc7d5455ec",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 6,
+      "schedule_wall_ns": 330835784,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 10479407,
+          "open_ns": 11830301,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 98997367
+        },
+        {
+          "close_ns": 9365860,
+          "open_ns": 10826671,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 44928843
+        },
+        {
+          "close_ns": 5382801,
+          "open_ns": 11761894,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 140658
+        },
+        {
+          "close_ns": 11335083,
+          "open_ns": 11004384,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 15469297
+        },
+        {
+          "close_ns": 13880096,
+          "open_ns": 10843126,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 73568997
+        },
+        {
+          "close_ns": 10097482,
+          "open_ns": 12276495,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 40242893
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 332193,
+      "implementation": "candidate",
+      "owner_policy": "per-command",
+      "receipt": {
+        "action_id": "35774e73cf6d56c99676b942dbeb89f9",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "57a7e648b5034eb79ed8649d737bf47d",
+        "effect_id": "8ea08d073e00e7d609bf36bc28690f249a4ebcece57364339acdcdc86fe73ee7",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "460ce0972d125f51b06fd6fe8165b57b",
+        "receipt_id": "7a2d24962e22cc55f87840b3323503ec3fc0d68ce967d9f9044c3c97b817e594",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 6,
+      "schedule_wall_ns": 402763848,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "close_ns": 0,
+          "open_ns": 11098969,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 81716997
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 49795870
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 190222
+        },
+        {
+          "close_ns": 0,
+          "open_ns": 0,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 19385917
+        },
+        {
+          "close_ns": 10711581,
+          "open_ns": 0,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 83203145
+        },
+        {
+          "close_ns": 11209888,
+          "open_ns": 14759640,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 41984256
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 438657,
+      "implementation": "candidate",
+      "owner_policy": "bounded",
+      "receipt": {
+        "action_id": "f4962cf65f265cb4ac3c2ac5ca867be9",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "502f88c26a9e4e369507a643bd02d5f6",
+        "effect_id": "fb00fad3a09a5eb74326ca2671ef87d06c6ce760c7dc68937a83e5edba5052d3",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "ed76f28cacfb5cb39e044cdaf707c554",
+        "receipt_id": "a6f2ab8133559d8bc0ce172d43f2e2b6687068cd642d931c35d32582d851e146",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 6,
+      "schedule_wall_ns": 324495142,
+      "traced": false
+    },
+    {
+      "commands": [
+        {
+          "calls": {
+            "decision_persistence": 1,
+            "load_event_topology": 2,
+            "lookup_effect": 1,
+            "native_query": 311,
+            "operator_grant": 1,
+            "receipt_creation": 1,
+            "resolve_requirements": 1,
+            "rule_evaluation": 1,
+            "transaction_commit": 1
+          },
+          "close_ns": 0,
+          "inclusive_ns": {
+            "decision_persistence": 37071391,
+            "load_event_topology": 19842191,
+            "lookup_effect": 3107313,
+            "native_query": 79207264,
+            "operator_grant": 15561197,
+            "receipt_creation": 14360965,
+            "resolve_requirements": 2946310,
+            "rule_evaluation": 10977634,
+            "transaction_commit": 2178143
+          },
+          "open_ns": 12985395,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 92104175
+        },
+        {
+          "calls": {
+            "load_event_topology": 1,
+            "lookup_effect": 1,
+            "native_query": 138,
+            "operator_grant": 1,
+            "recover_and_verify_receipt": 1,
+            "transaction_commit": 1
+          },
+          "close_ns": 0,
+          "inclusive_ns": {
+            "load_event_topology": 12489962,
+            "lookup_effect": 4597663,
+            "native_query": 38281944,
+            "operator_grant": 13549750,
+            "recover_and_verify_receipt": 22222874,
+            "transaction_commit": 1092647
+          },
+          "open_ns": 0,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 45989888
+        },
+        {
+          "calls": {},
+          "close_ns": 0,
+          "inclusive_ns": {},
+          "open_ns": 0,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 134989
+        },
+        {
+          "calls": {
+            "load_event_topology": 1,
+            "native_query": 49,
+            "transaction_commit": 1
+          },
+          "close_ns": 0,
+          "inclusive_ns": {
+            "load_event_topology": 12471294,
+            "native_query": 14536402,
+            "transaction_commit": 1078155
+          },
+          "open_ns": 0,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 17403713
+        },
+        {
+          "calls": {
+            "decision_persistence": 1,
+            "load_event_topology": 2,
+            "lookup_effect": 1,
+            "native_query": 263,
+            "operator_grant": 1,
+            "resolve_requirements": 1,
+            "rule_evaluation": 1,
+            "transaction_commit": 1
+          },
+          "close_ns": 11897645,
+          "inclusive_ns": {
+            "decision_persistence": 36977406,
+            "load_event_topology": 21117098,
+            "lookup_effect": 2687077,
+            "native_query": 73207551,
+            "operator_grant": 15742174,
+            "resolve_requirements": 3620564,
+            "rule_evaluation": 17053024,
+            "transaction_commit": 1813994
+          },
+          "open_ns": 0,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 84223339
+        },
+        {
+          "calls": {
+            "load_event_topology": 1,
+            "lookup_effect": 1,
+            "native_query": 138,
+            "operator_grant": 1,
+            "recover_and_verify_receipt": 1,
+            "transaction_commit": 1
+          },
+          "close_ns": 13458676,
+          "inclusive_ns": {
+            "load_event_topology": 13969481,
+            "lookup_effect": 4900061,
+            "native_query": 37511810,
+            "operator_grant": 14748984,
+            "recover_and_verify_receipt": 19424363,
+            "transaction_commit": 935634
+          },
+          "open_ns": 12682522,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 42904333
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 1619416,
+      "implementation": "candidate",
+      "owner_policy": "bounded",
+      "receipt": {
+        "action_id": "e9879514750b567ca4bd7bcc294f0800",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "45cfafabee6d454f95caa7478e2979c8",
+        "effect_id": "561092e529e366d73c7eb94d55f9d81d7e2dc3b0f9ce8da009c0497ac80520d2",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "413551e83a445ad593086ce2320b036f",
+        "receipt_id": "453c62469602821b64d7c9ebeb914a048f426d1a9a1cdb3957b7107c1c0af55d",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 7,
+      "schedule_wall_ns": 335404091,
+      "traced": true
+    },
+    {
+      "commands": [
+        {
+          "calls": {
+            "decision_persistence": 1,
+            "load_event_topology": 2,
+            "lookup_effect": 1,
+            "native_query": 311,
+            "operator_grant": 1,
+            "receipt_creation": 1,
+            "resolve_requirements": 1,
+            "rule_evaluation": 1,
+            "transaction_commit": 1
+          },
+          "close_ns": 11682567,
+          "inclusive_ns": {
+            "decision_persistence": 41259313,
+            "load_event_topology": 25425633,
+            "lookup_effect": 2432409,
+            "native_query": 92457954,
+            "operator_grant": 18964463,
+            "receipt_creation": 14538724,
+            "resolve_requirements": 5274440,
+            "rule_evaluation": 16196842,
+            "transaction_commit": 2685398
+          },
+          "open_ns": 11258280,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 107489707
+        },
+        {
+          "calls": {
+            "load_event_topology": 1,
+            "lookup_effect": 1,
+            "native_query": 138,
+            "operator_grant": 1,
+            "recover_and_verify_receipt": 1,
+            "transaction_commit": 1
+          },
+          "close_ns": 12170650,
+          "inclusive_ns": {
+            "load_event_topology": 13013582,
+            "lookup_effect": 4713164,
+            "native_query": 35970685,
+            "operator_grant": 13694990,
+            "recover_and_verify_receipt": 19780610,
+            "transaction_commit": 1034992
+          },
+          "open_ns": 11967659,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 42620567
+        },
+        {
+          "calls": {},
+          "close_ns": 7009507,
+          "inclusive_ns": {},
+          "open_ns": 13477783,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 194007
+        },
+        {
+          "calls": {
+            "load_event_topology": 1,
+            "native_query": 49,
+            "transaction_commit": 1
+          },
+          "close_ns": 13946933,
+          "inclusive_ns": {
+            "load_event_topology": 13166824,
+            "native_query": 14380424,
+            "transaction_commit": 1066509
+          },
+          "open_ns": 13451364,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 17897975
+        },
+        {
+          "calls": {
+            "decision_persistence": 1,
+            "load_event_topology": 2,
+            "lookup_effect": 1,
+            "native_query": 263,
+            "operator_grant": 1,
+            "resolve_requirements": 1,
+            "rule_evaluation": 1,
+            "transaction_commit": 1
+          },
+          "close_ns": 11855739,
+          "inclusive_ns": {
+            "decision_persistence": 39487952,
+            "load_event_topology": 18063340,
+            "lookup_effect": 2851109,
+            "native_query": 67960454,
+            "operator_grant": 13449457,
+            "resolve_requirements": 3239033,
+            "rule_evaluation": 13093985,
+            "transaction_commit": 2891979
+          },
+          "open_ns": 12386108,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 81304549
+        },
+        {
+          "calls": {
+            "load_event_topology": 1,
+            "lookup_effect": 1,
+            "native_query": 138,
+            "operator_grant": 1,
+            "recover_and_verify_receipt": 1,
+            "transaction_commit": 1
+          },
+          "close_ns": 11415376,
+          "inclusive_ns": {
+            "load_event_topology": 13163729,
+            "lookup_effect": 4808401,
+            "native_query": 38391521,
+            "operator_grant": 13986006,
+            "recover_and_verify_receipt": 22114558,
+            "transaction_commit": 883768
+          },
+          "open_ns": 12785299,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 44443385
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 1511216,
+      "implementation": "candidate",
+      "owner_policy": "per-command",
+      "receipt": {
+        "action_id": "c140a9f051fe5dbb86e7b34f0a9089ee",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "fbf482b21477436bb724c8af7a2ead29",
+        "effect_id": "89693fb2f9d64e85ce384968a0b8df0acbc6a52e9bad0d60976b26a146ca1b89",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "e0bdb803fcba57b0a74f876e16240c34",
+        "receipt_id": "e497c131f0aac776ab6cc34b11e2eaa8f6980be64cd22736475d451341f44d0c",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 7,
+      "schedule_wall_ns": 438868671,
+      "traced": true
+    },
+    {
+      "commands": [
+        {
+          "calls": {
+            "decision_persistence": 1,
+            "load_event_topology": 4,
+            "lookup_effect": 1,
+            "native_query": 357,
+            "operator_grant": 1,
+            "receipt_creation": 1,
+            "resolve_requirements": 1,
+            "rule_evaluation": 1,
+            "transaction_commit": 1
+          },
+          "close_ns": 0,
+          "inclusive_ns": {
+            "decision_persistence": 40360534,
+            "load_event_topology": 34614265,
+            "lookup_effect": 2388144,
+            "native_query": 93360155,
+            "operator_grant": 19147759,
+            "receipt_creation": 12959933,
+            "resolve_requirements": 11248630,
+            "rule_evaluation": 17506856,
+            "transaction_commit": 6352821
+          },
+          "open_ns": 13021439,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 115910522
+        },
+        {
+          "calls": {
+            "load_event_topology": 1,
+            "lookup_effect": 1,
+            "native_query": 138,
+            "operator_grant": 1,
+            "recover_and_verify_receipt": 1,
+            "transaction_commit": 1
+          },
+          "close_ns": 0,
+          "inclusive_ns": {
+            "load_event_topology": 12801758,
+            "lookup_effect": 4556919,
+            "native_query": 37836636,
+            "operator_grant": 13667729,
+            "recover_and_verify_receipt": 22410741,
+            "transaction_commit": 829477
+          },
+          "open_ns": 0,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 44727470
+        },
+        {
+          "calls": {},
+          "close_ns": 0,
+          "inclusive_ns": {},
+          "open_ns": 0,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 116793
+        },
+        {
+          "calls": {
+            "load_event_topology": 1,
+            "native_query": 49,
+            "transaction_commit": 1
+          },
+          "close_ns": 0,
+          "inclusive_ns": {
+            "load_event_topology": 11341703,
+            "native_query": 12489755,
+            "transaction_commit": 997706
+          },
+          "open_ns": 0,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 16356493
+        },
+        {
+          "calls": {
+            "decision_persistence": 1,
+            "load_event_topology": 4,
+            "lookup_effect": 1,
+            "native_query": 311,
+            "operator_grant": 1,
+            "resolve_requirements": 1,
+            "rule_evaluation": 1,
+            "transaction_commit": 1
+          },
+          "close_ns": 11342573,
+          "inclusive_ns": {
+            "decision_persistence": 38855761,
+            "load_event_topology": 33693007,
+            "lookup_effect": 2366522,
+            "native_query": 80995262,
+            "operator_grant": 13406268,
+            "resolve_requirements": 9557468,
+            "rule_evaluation": 22247085,
+            "transaction_commit": 1954898
+          },
+          "open_ns": 0,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 94241788
+        },
+        {
+          "calls": {
+            "load_event_topology": 1,
+            "lookup_effect": 1,
+            "native_query": 138,
+            "operator_grant": 1,
+            "recover_and_verify_receipt": 1,
+            "transaction_commit": 1
+          },
+          "close_ns": 15993937,
+          "inclusive_ns": {
+            "load_event_topology": 14522204,
+            "lookup_effect": 5159805,
+            "native_query": 39802590,
+            "operator_grant": 15360204,
+            "recover_and_verify_receipt": 22042727,
+            "transaction_commit": 1056313
+          },
+          "open_ns": 14295989,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 46919389
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 1199075,
+      "implementation": "reference",
+      "owner_policy": "bounded",
+      "receipt": {
+        "action_id": "b5ce139beb535b07a1cbb2fc8561eee6",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "41663cf298cb423c80eee0156c7252c4",
+        "effect_id": "f3245f66d70a82f7fe7c866d5a7793c8c999311555f2c5f179cfe9eebe519b1a",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "db03ffc16323526693c077c0d30f198e",
+        "receipt_id": "a1d7c17aebea54a2744f80445c2871a581f4a42212d0c2cabd01966f944049bf",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 7,
+      "schedule_wall_ns": 374125468,
+      "traced": true
+    },
+    {
+      "commands": [
+        {
+          "calls": {
+            "decision_persistence": 1,
+            "load_event_topology": 4,
+            "lookup_effect": 1,
+            "native_query": 357,
+            "operator_grant": 1,
+            "receipt_creation": 1,
+            "resolve_requirements": 1,
+            "rule_evaluation": 1,
+            "transaction_commit": 1
+          },
+          "close_ns": 12530812,
+          "inclusive_ns": {
+            "decision_persistence": 32103795,
+            "load_event_topology": 29336360,
+            "lookup_effect": 2080964,
+            "native_query": 82924310,
+            "operator_grant": 12234148,
+            "receipt_creation": 11812630,
+            "resolve_requirements": 8658037,
+            "rule_evaluation": 19776359,
+            "transaction_commit": 1833483
+          },
+          "open_ns": 10301003,
+          "operation": "create",
+          "outcome": "CREATED",
+          "send_ns": 94074646
+        },
+        {
+          "calls": {
+            "load_event_topology": 1,
+            "lookup_effect": 1,
+            "native_query": 138,
+            "operator_grant": 1,
+            "recover_and_verify_receipt": 1,
+            "transaction_commit": 1
+          },
+          "close_ns": 13725025,
+          "inclusive_ns": {
+            "load_event_topology": 13976286,
+            "lookup_effect": 3703640,
+            "native_query": 35306321,
+            "operator_grant": 14756140,
+            "recover_and_verify_receipt": 19315803,
+            "transaction_commit": 1078205
+          },
+          "open_ns": 12966146,
+          "operation": "retry",
+          "outcome": "EXISTING",
+          "send_ns": 42144723
+        },
+        {
+          "calls": {},
+          "close_ns": 6990294,
+          "inclusive_ns": {},
+          "open_ns": 14277787,
+          "operation": "wrong_actor",
+          "outcome": "UNAUTHORIZED",
+          "send_ns": 188378
+        },
+        {
+          "calls": {
+            "load_event_topology": 1,
+            "native_query": 49,
+            "transaction_commit": 1
+          },
+          "close_ns": 9910211,
+          "inclusive_ns": {
+            "load_event_topology": 13783606,
+            "native_query": 16069018,
+            "transaction_commit": 1029703
+          },
+          "open_ns": 12043225,
+          "operation": "revoke",
+          "outcome": "PUBLISHED",
+          "send_ns": 18868620
+        },
+        {
+          "calls": {
+            "decision_persistence": 1,
+            "load_event_topology": 4,
+            "lookup_effect": 1,
+            "native_query": 311,
+            "operator_grant": 1,
+            "resolve_requirements": 1,
+            "rule_evaluation": 1,
+            "transaction_commit": 1
+          },
+          "close_ns": 12912125,
+          "inclusive_ns": {
+            "decision_persistence": 41553699,
+            "load_event_topology": 36162971,
+            "lookup_effect": 2957226,
+            "native_query": 89636907,
+            "operator_grant": 15540796,
+            "resolve_requirements": 11016411,
+            "rule_evaluation": 22456399,
+            "transaction_commit": 2006549
+          },
+          "open_ns": 11831612,
+          "operation": "blocked",
+          "outcome": "NONE",
+          "send_ns": 101658484
+        },
+        {
+          "calls": {
+            "load_event_topology": 1,
+            "lookup_effect": 1,
+            "native_query": 138,
+            "operator_grant": 1,
+            "recover_and_verify_receipt": 1,
+            "transaction_commit": 1
+          },
+          "close_ns": 16466611,
+          "inclusive_ns": {
+            "load_event_topology": 14461188,
+            "lookup_effect": 4803458,
+            "native_query": 39582384,
+            "operator_grant": 15305679,
+            "recover_and_verify_receipt": 22278927,
+            "transaction_commit": 1590423
+          },
+          "open_ns": 12577266,
+          "operation": "reopen",
+          "outcome": "EXISTING",
+          "send_ns": 46489773
+        }
+      ],
+      "effect_count": 1,
+      "harness_ns": 1202012,
+      "implementation": "reference",
+      "owner_policy": "per-command",
+      "receipt": {
+        "action_id": "d4769ccb19dc58bbae59a5fd6b676b74",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "5878ca814b2a48859f5aa8e29d1af5c0",
+        "effect_id": "c7fb4c30e895023e083c49bdfdf314bafc071af0ab45a6c671c4c2bced41df5c",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+        "proposal_id": "c16b969284695a53a4b88c48634925fb",
+        "receipt_id": "d0ab54d0b7c2d08aa5011446eb8aa6df43e66049dc5a75951f4362d99bdeac6d",
+        "recorded_sequence": 25
+      },
+      "receipt_count": 1,
+      "round": 7,
+      "schedule_wall_ns": 451158753,
+      "traced": true
+    }
+  ],
+  "schema": 1
+}

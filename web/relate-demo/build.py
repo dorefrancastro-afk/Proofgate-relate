@@ -7,8 +7,12 @@ import json
 ROOT = Path(__file__).resolve().parent
 FIXTURE = ROOT.parents[1] / "pg03/fixtures"
 PACKAGE = ROOT / "node_modules/@relate/relate-wasm"
-ASSETS = ("index.html", "style.css", "app.js", "rules.js", "graph.js", "worker.js", "jury.js")
+ASSETS = ("index.html", "style.css", "app.js", "rules.js", "graph.js", "worker.js", "jury.js",
+          "domain-lab.js", "domain-worker.js", "domain-graph.js")
 REPORTS = {
+    "final-domain-effects.json": "results/final-domain-effects.json",
+    "equivalent-engines.json": "data/equivalent-engines.json",
+    "native-retry.json": "results/jury-agent.json",
     "purchase-ledger.json": "data/graph-ledger.json",
     "native-cases.json": "results/native-cases.json",
     "architecture-summary.json": "data/architecture-summary.json",
@@ -46,6 +50,47 @@ def project():
     }
 
 
+
+def interactive_inputs(reports):
+    native = json.loads((reports / REPORTS["native-cases.json"]).read_bytes())
+    devops = native["devops"]
+    versions = {}
+    for snapshot in devops["snapshots"]:
+        raw = (reports / "public-data/python-devguide" / snapshot["file"]).read_bytes()
+        if sha256(raw).hexdigest() != snapshot["sha256"]:
+            raise ValueError("Lifecycle snapshot differs from native case")
+        versions[snapshot["label"]] = (json.loads(raw), snapshot["sha256"])
+    deployments = []
+    for action in devops["actions"]:
+        branch = action["python_branch"]
+        raw = (ROOT.parents[1] / f"tests/fixtures/ce_devops/runtime-{branch}.json").read_bytes()
+        artifact = sha256(raw).hexdigest()
+        if artifact != action["artifact_sha256"] or json.loads(raw)["dependency"]["branch"] != branch:
+            raise ValueError("Artifact dependency or digest differs from native case")
+        support = {cut: {"value": snapshot[branch]["status"], "digest": digest}
+                   for cut, (snapshot, digest) in versions.items()}
+        if any(support[cut]["value"] != action[cut]["support_status"] for cut in versions):
+            raise ValueError("Lifecycle decision input differs from native case")
+        deployments.append({"id": action["case_id"], "label": f"Python {branch} · {action['environment']}",
+                            "branch": branch, "artifact": artifact, "support": support})
+    documents = []
+    observed = native["document"]
+    for review in observed["observed_reviews"]:
+        revision = review["revision"]
+        digest = sha256(f"fictional document v{revision}".encode()).hexdigest()
+        payload = {"document_id": "fixture-project-notice", "document_digest": digest,
+                   "review_version_id": review["version"]}
+        envelope = {"action_type": "verify_publication", "schema_id": "fixture.document-action.v1",
+                    "schema_version": 1, "payload": payload}
+        bound = sha256(encode(envelope).encode()).hexdigest()
+        rows = [d for d in observed["decisions"] if d["revision"] == revision]
+        if not rows or any(row["payload_sha256"] != bound for row in rows):
+            raise ValueError("Document revision differs from native proposal")
+        documents.append({"id": f"v{revision}", "label": f"Notice revision {revision}", "digest": digest,
+                          "payload": bound, "review": review["version"]})
+    return {"devops": deployments, "document": documents}
+
+
 def build():
     version = json.loads((PACKAGE / "package.json").read_text())
     if (version["name"], version["version"], version["license"]) != ("@relate/relate-wasm", "1.5.0", "Apache-2.0"):
@@ -61,6 +106,7 @@ def build():
         raise ValueError("Native ledger observations belong to a different graph")
     for name, source in REPORTS.items():
         copy2(reports / source, dist / name)
+    (dist / "case-inputs.json").write_text(encode(interactive_inputs(reports)) + "\n")
     engine = dist / "relate"
     engine.mkdir(exist_ok=True)
     for name in ("relate.js", "relate_bg.wasm"):
@@ -68,7 +114,7 @@ def build():
     copytree(PACKAGE / "snippets", engine / "snippets", dirs_exist_ok=True)
     copy2(ROOT / "RELATE-LICENSE.txt", dist / "RELATE-LICENSE.txt")
     (dist / "inputs.json").write_text(encode(project()) + "\n", encoding="utf-8")
-    names = {*ASSETS, *REPORTS, "inputs.json", "RELATE-LICENSE.txt", "relate/relate.js", "relate/relate_bg.wasm",
+    names = {*ASSETS, *REPORTS, "inputs.json", "case-inputs.json", "RELATE-LICENSE.txt", "relate/relate.js", "relate/relate_bg.wasm",
              "relate/snippets/relate-wasm-a53e75858bb6d8c3/js/opfs.js"}
     actual = {file.relative_to(dist).as_posix() for file in dist.rglob("*") if file.is_file()}
     if actual - names - {"SHA256SUMS"} or names - actual:

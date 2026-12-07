@@ -1,0 +1,230 @@
+{
+  "schema": "proofgate.equivalent-engines.v1",
+  "python": "3.12.14",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "relate": "1.2.0",
+  "sqlite": "3.53.1",
+  "repetitions": 5,
+  "durability": {
+    "relate": "RELATE_DURABILITY_MODE=full",
+    "sqlite": "WAL, synchronous=FULL"
+  },
+  "cells": [
+    {
+      "nodes": 100,
+      "actions": 70,
+      "affected": 9,
+      "parity": true,
+      "engines": {
+        "relate": {
+          "median_ms": {
+            "impact": 0.126087,
+            "history": 0.267686,
+            "selective": 0.275859,
+            "full": 0.503806,
+            "issue": 1.8084275,
+            "journal_full": 1.800817,
+            "journal_selective": 0.787746
+          },
+          "seed_ns": 19070734,
+          "revocation_ns": 843790,
+          "replacement_and_policy_ns": 1017937,
+          "process_peak_rss_kib": 37108,
+          "final_bytes": 106496,
+          "reopen_ns": 2142252
+        },
+        "sqlite": {
+          "median_ms": {
+            "impact": 0.049093,
+            "history": 0.013911,
+            "selective": 0.041932,
+            "full": 0.143142,
+            "issue": 0.4677575,
+            "journal_full": 0.599698,
+            "journal_selective": 0.437658
+          },
+          "seed_ns": 9495610,
+          "revocation_ns": 531376,
+          "replacement_and_policy_ns": 543595,
+          "process_peak_rss_kib": 22576,
+          "final_bytes": 110592,
+          "reopen_ns": 245904
+        }
+      },
+      "sha256": {
+        "input_sha256": "13b359b782bc85f8280a634e0c38d634f89cc26c805ff36c4d6aa6a97ec401be",
+        "selection_sha256": "5da25d9cd751e9b03351ded550237a5bb46fdfb47eb1bd6cbd6cdcd624a31dbb",
+        "decisions_sha256": "bf3502e1db0550933c32f27ec2cd7518177dc5d17a5424dd77ff9c21526bedef",
+        "replacement_decisions_sha256": "ecc979277666ef632206d5999a8ec0f3967b9269fb1dd0e4be25dbd05d980d86",
+        "trace_sha256": "f91226cebe327212d5443dd187e00fdf785eec035b58b6a9603c90e6d9fc2b47",
+        "ledger_sha256": "d53605229785ea3b856d2160dec3be3d26056199fd979d229924ac464a562e1a"
+      },
+      "raw_sha256": {
+        "relate": "6324171485a8961fb37aef55ec75c534e08d8c88d4f9702db9e28698a4fc2957",
+        "sqlite": "f8af1db291f87553a89b79a7937ba6f59a11c2a0adbf29de2f0ad418259bf6a8"
+      }
+    },
+    {
+      "nodes": 1000,
+      "actions": 970,
+      "affected": 122,
+      "parity": true,
+      "engines": {
+        "sqlite": {
+          "median_ms": {
+            "impact": 0.379812,
+            "history": 0.014281,
+            "selective": 0.193617,
+            "full": 1.685416,
+            "issue": 0.4729005,
+            "journal_full": 1.976106,
+            "journal_selective": 0.815077
+          },
+          "seed_ns": 11985697,
+          "revocation_ns": 464148,
+          "replacement_and_policy_ns": 457908,
+          "process_peak_rss_kib": 23600,
+          "final_bytes": 311296,
+          "reopen_ns": 264912
+        },
+        "relate": {
+          "median_ms": {
+            "impact": 0.601491,
+            "history": 0.421033,
+            "selective": 0.951359,
+            "full": 4.639189,
+            "issue": 2.5563705,
+            "journal_full": 20.116327,
+            "journal_selective": 3.432267
+          },
+          "seed_ns": 44319265,
+          "revocation_ns": 1213617,
+          "replacement_and_policy_ns": 1408766,
+          "process_peak_rss_kib": 45224,
+          "final_bytes": 729088,
+          "reopen_ns": 9134286
+        }
+      },
+      "sha256": {
+        "input_sha256": "fa4c0a9f162e71a24aace8727c37618f9d959c35839f9297424c9a82a506c4cb",
+        "selection_sha256": "c55fafedf48627ddece7ec44caac981cbda78265e96fb4c95ede7fe76634df2d",
+        "decisions_sha256": "36a9a6d3ee610e9840668af1c165fa1e785247cf49ae5acb4f77be22e942687b",
+        "replacement_decisions_sha256": "444562c1683d883a6af51a9f4f7777c0882c874150b164ae06fa7292d445d561",
+        "trace_sha256": "f91226cebe327212d5443dd187e00fdf785eec035b58b6a9603c90e6d9fc2b47",
+        "ledger_sha256": "d53605229785ea3b856d2160dec3be3d26056199fd979d229924ac464a562e1a"
+      },
+      "raw_sha256": {
+        "relate": "98cdd79506819f38059f79aa85f9e2ed918e97414b2d36012b1c562a28b04de1",
+        "sqlite": "ecde9748aa6b60ad218416091e417587c89ff0925515d8ec3b50a45e215c5928"
+      }
+    },
+    {
+      "nodes": 10000,
+      "actions": 9970,
+      "affected": 1247,
+      "parity": true,
+      "engines": {
+        "relate": {
+          "median_ms": {
+            "impact": 5.50098,
+            "history": 0.419191,
+            "selective": 7.889241,
+            "full": 64.892478,
+            "issue": 2.875087,
+            "journal_full": 211.148999,
+            "journal_selective": 27.003705
+          },
+          "seed_ns": 282505548,
+          "revocation_ns": 1873514,
+          "replacement_and_policy_ns": 1534652,
+          "process_peak_rss_kib": 99484,
+          "final_bytes": 7032832,
+          "reopen_ns": 90052043
+        },
+        "sqlite": {
+          "median_ms": {
+            "impact": 4.42984,
+            "history": 0.014712,
+            "selective": 1.830811,
+            "full": 18.692108,
+            "issue": 0.592938,
+            "journal_full": 18.739659,
+            "journal_selective": 2.555915
+          },
+          "seed_ns": 65710290,
+          "revocation_ns": 549474,
+          "replacement_and_policy_ns": 354895,
+          "process_peak_rss_kib": 33356,
+          "final_bytes": 2260992,
+          "reopen_ns": 353874
+        }
+      },
+      "sha256": {
+        "input_sha256": "f23fc15c366439ee6c59aedf50468c9029f96ec325c1b56f40be6acdf3ff3443",
+        "selection_sha256": "b156074384b1a2845c84779c4b61559e0edba749f6f8cf531699e6d75f058c79",
+        "decisions_sha256": "a350c25495fef96aea69b12b91873ea1f7a2089616545a124cae04b2fa0e2c61",
+        "replacement_decisions_sha256": "399e3e277ca6bb7a2f208bb6c6e1b73d5e96c56b870238edfb5ec048b2e88bba",
+        "trace_sha256": "f91226cebe327212d5443dd187e00fdf785eec035b58b6a9603c90e6d9fc2b47",
+        "ledger_sha256": "d53605229785ea3b856d2160dec3be3d26056199fd979d229924ac464a562e1a"
+      },
+      "raw_sha256": {
+        "relate": "e4583961e66963633b873d85dd0af85e4490f5c017495d5634c4d4a1aba22693",
+        "sqlite": "6a3f9f0ca498b475c81fa66e45052be71e6fec34ae30f1dc36799ebe481c97d5"
+      }
+    },
+    {
+      "nodes": 100000,
+      "actions": 99970,
+      "affected": 12497,
+      "parity": true,
+      "engines": {
+        "sqlite": {
+          "median_ms": {
+            "impact": 59.450677,
+            "history": 0.015053,
+            "selective": 23.242114,
+            "full": 235.608542,
+            "issue": 0.4020405,
+            "journal_full": 192.545838,
+            "journal_selective": 19.286827
+          },
+          "seed_ns": 668280021,
+          "revocation_ns": 960242,
+          "replacement_and_policy_ns": 226976,
+          "process_peak_rss_kib": 139804,
+          "final_bytes": 22568960,
+          "reopen_ns": 312032
+        },
+        "relate": {
+          "median_ms": {
+            "impact": 121.23221,
+            "history": 0.272662,
+            "selective": 112.666424,
+            "full": 1070.885101,
+            "issue": 4.207894,
+            "journal_full": 2813.149799,
+            "journal_selective": 388.317833
+          },
+          "seed_ns": 4081821005,
+          "revocation_ns": 3103143,
+          "replacement_and_policy_ns": 2229905,
+          "process_peak_rss_kib": 570228,
+          "final_bytes": 70762496,
+          "reopen_ns": 1063704241
+        }
+      },
+      "sha256": {
+        "input_sha256": "5225d6b12b0c07f6fcf5ed9a56a81041319658ac9cc5c22996ae5b6e71213456",
+        "selection_sha256": "2b4f457874f267e77f79f66c03ab0fbebeedd320c2fbdd0906f7b6d85b447b75",
+        "decisions_sha256": "bff11e9dda224da6c0c07bb8da98583d0242c7957eb7d5a8ac6354839d00acbd",
+        "replacement_decisions_sha256": "45e9df2a526a9375ffdb1d7470bf62747784a539a1d1f92ba8d0a8e3d3a35f79",
+        "trace_sha256": "f91226cebe327212d5443dd187e00fdf785eec035b58b6a9603c90e6d9fc2b47",
+        "ledger_sha256": "d53605229785ea3b856d2160dec3be3d26056199fd979d229924ac464a562e1a"
+      },
+      "raw_sha256": {
+        "relate": "7668d6e43ead4638fd6ab54721842c9a64fca5deae7d8e67a85d81e3e3745ed0",
+        "sqlite": "33681028dcd37079d2f5e278bc23080b3e70d55de1ff758574e91d1f3802f608"
+      }
+    }
+  ]
+}

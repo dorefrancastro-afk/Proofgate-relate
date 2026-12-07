@@ -2,20 +2,22 @@
 
 from argparse import ArgumentParser
 from dataclasses import asdict
+from hashlib import sha256
 import json
 from pathlib import Path
 from time import monotonic
 from uuid import uuid4
 
 from proofgate_agent.contracts import ToolContractError, parse_tool
-from proofgate_agent.jury_provider import ChatProvider
+from proofgate_agent.jury_provider import ChatProvider, start_messages
 from proofgate_agent.native import NativeAgentCoordinator, NativeAgentTools
 from proofgate_agent.provider import ProviderError
 from proofgate_agent.runner import binding, starter_tools
+from proofgate_agent.saved import PURCHASE_FIELDS
 from proofgate_approvals import ApprovalCoordinator, Approve
-from proofgate_execution import ExecuteActionCommand, ExecutionCoordinator, RecoverExecution
+from proofgate_execution import ExecuteActionCommand, ExecutionCoordinator, RecoverExecution, RevokeSource
+from proofgate_graph.history import Ref
 
-from .agent import _fixture_payload
 from .cli import _write_report
 from .commands import CommandRejected
 from .replay_inspect import _ledger_counts, _with_owner
@@ -27,9 +29,70 @@ REQUEST = ("Prepare local demo order JURY-102 for supplier-b in OPERACIONES, usi
            "the exact quote-OC102-base-v1. Submit the purchase for verification.")
 
 
+CATALOGUE = {"JURY-102": "OC102", "JURY-104": "OC104"}
+
+
+def _intent(bundle, order):
+    if order not in CATALOGUE:
+        raise CommandRejected("USER_INTENT_UNKNOWN")
+    rows = bundle.scenario("policy-change")["proposals"]
+    payload, = (row["payload"] for row in rows if row["payload"]["order_id"] == CATALOGUE[order])
+    return {name: payload[name] for name in PURCHASE_FIELDS} | {"order_id": order}
+
+
+def _record_read(invoke, report, name, arguments):
+    reading = invoke(name, arguments)
+    if reading["outcome"] != "RETURNED":
+        raise CommandRejected("TOOL_EVIDENCE_UNAVAILABLE")
+    report["reads"].append({"tool": name, "read_id": reading["read_id"],
+                            "source_version_ids": reading["source_version_ids"]})
+    if name == "read_supplier":
+        supplier, = reading["evidence"]
+        report["certificate_source_id"] = supplier["content"]["certificate_source_id"]
+    return reading["evidence"]
+
+
+def _provider_proposal(provider, instruction, intent, invoke, report, deadline):
+    pending = dict(starter_tools(intent))
+    entry = {name: intent[name] for name in ("order_id", "scope_id", "quote_version_id", "supplier_id", "currency")}
+    messages = start_messages(instruction, entry)
+    seen = set()
+    # At least one distinct read per turn, plus one final proposal.
+    for _ in range(len(pending) + 1):
+        names = set(pending) or {"propose_purchase"}
+        report["provider_requests"] += 1
+        response_id, calls = provider.next_turn(messages, names, deadline - monotonic())
+        trace = {"response_id": response_id, "tools": []}
+        report["model_turns"].append(trace)
+        messages.append({"role": "assistant", "tool_calls": calls})
+        claimed = set()
+        for call in calls:
+            name, raw = call["function"]["name"], call["function"]["arguments"]
+            trace["tools"].append({"id": call["id"], "name": name, "arguments_sha256": sha256(raw.encode()).hexdigest()})
+            if name not in names:
+                raise ProviderError("TOOL_FORBIDDEN")
+            if call["id"] in seen or name in claimed:
+                raise ProviderError("DUPLICATE_TOOL_CALL")
+            seen.add(call["id"])
+            claimed.add(name)
+            parsed = parse_tool(name, raw)
+            if name in pending and parsed != parse_tool(name, pending[name]):
+                raise CommandRejected("USER_INTENT_MISMATCH")
+        if not pending:
+            return calls[0]["function"]["arguments"]
+        for call in calls:
+            name = call["function"]["name"]
+            evidence = _record_read(invoke, report, name, call["function"]["arguments"])
+            del pending[name]
+            report["reads"][-1]["model_call_id"] = call["id"]
+            messages.append({"role": "tool", "tool_call_id": call["id"],
+                             "content": json.dumps(evidence, ensure_ascii=False, allow_nan=False)})
+    raise ProviderError("PROVIDER_TURN_LIMIT")
+
+
 def _agent(runtime, intent, provider, instruction, report):
     run_id = report["run_id"]
-    deadline = monotonic() + 65
+    deadline = monotonic() + 180
     with runtime.worker(NativeAgentCoordinator, allowed_scopes=(intent["scope_id"],)) as coordinator:
         tools = NativeAgentTools(coordinator, runtime.session_id, mode="jury-" + report["mode"])
         tools.begin(run_id, intent["scope_id"], deadline)
@@ -38,19 +101,12 @@ def _agent(runtime, intent, provider, instruction, report):
             return tools.invoke(run_id, name, parse_tool(name, arguments), deadline)
 
         try:
-            evidence = {}
-            for name, arguments in starter_tools(intent):
-                reading = invoke(name, arguments)
-                if reading["outcome"] != "RETURNED":
-                    raise CommandRejected("TOOL_EVIDENCE_UNAVAILABLE")
-                evidence[name] = reading["evidence"]
-                report["reads"].append({"tool": name, "read_id": reading["read_id"],
-                                        "source_version_ids": reading["source_version_ids"]})
             if provider is None:
+                for name, arguments in starter_tools(intent):
+                    _record_read(invoke, report, name, arguments)
                 arguments = intent
             else:
-                report["provider_requests"] += 1
-                arguments = provider.propose(instruction, evidence)
+                arguments = _provider_proposal(provider, instruction, intent, invoke, report, deadline)
             proposed = parse_tool("propose_purchase", arguments)
             if proposed != parse_tool("propose_purchase", intent):
                 raise CommandRejected("USER_INTENT_MISMATCH")
@@ -63,7 +119,7 @@ def _agent(runtime, intent, provider, instruction, report):
         tools.finish(run_id, "COMPLETED")
 
 
-def _ledger(runtime, report, fixture_approval):
+def _ledger(runtime, report, fixture_approval, change_certificate, bundle):
     proposal = report["proposal"]
     target = binding(proposal)
     command = ExecuteActionCommand(**target, idempotency_key="jury-" + report["run_id"])
@@ -92,6 +148,23 @@ def _ledger(runtime, report, fixture_approval):
                            target["payload_hash"], None)
         report["fictional_approval"] = runtime.send(owner, approval, actor="approver_a")
     with runtime.worker(ExecutionCoordinator) as owner:
+        if change_certificate:
+            certificates = [row["source_version_id"] for row in bundle.base["sources"]
+                            if row["kind"] == "CERTIFICATE" and row["source_id"] == report["certificate_source_id"]
+                            and row["source_version_id"] in report["initial_decision"]["source_version_ids"]]
+            if len(certificates) != 1:
+                raise CommandRejected("CERTIFICATE_BINDING_UNAVAILABLE")
+            certificate, = certificates
+            runtime.set_time(bundle.base["clock"]["t1"])
+            report["evidence_change"] = runtime.send(owner, RevokeSource(Ref("SourceVersion", certificate)),
+                                                     actor="publisher")
+            report["revoked_version_id"] = certificate
+            held = runtime.send(owner, command)
+            if (held.effect_outcome != "NONE" or held.receipt is not None or held.decision is None
+                    or "CERTIFICATE_REVOKED" not in held.decision.decision.reason_codes):
+                raise ReplayFailure("REVOCATION_NOT_ENFORCED", "Current certificate evidence must prevent the effect")
+            report["execution_decision"] = asdict(held.decision.decision)
+            return
         created = runtime.send(owner, command)
         retry = runtime.send(owner, command)
     with runtime.worker(ExecutionCoordinator) as owner:
@@ -111,21 +184,30 @@ def _counts(history):
     return {"receipt_count": receipts, "effect_count": effects}
 
 
-def run(directory, *, provider=None, fixture_approval=False, instruction=REQUEST):
+def run(directory, *, provider=None, fixture_approval=False, instruction=None, order="JURY-102",
+        change_certificate=False):
     bundle = load_fixture()
+    intent = _intent(bundle, order)
+    if change_certificate and not fixture_approval:
+        raise CommandRejected("CHANGE_REQUIRES_FIXTURE_APPROVAL")
+    if instruction is None:
+        instruction = (f"Prepare local demo order {order} for {intent['supplier_id']} in {intent['scope_id']}, "
+                       f"using USD and the exact {intent['quote_version_id']}. Submit the purchase for verification.")
+    if not isinstance(instruction, str) or not 0 < len(instruction.encode("utf-8")) <= 2048:
+        raise CommandRejected("INVALID_REQUEST")
     with replay_directory(directory, create=True) as root:
         _, session = create_session(root)
         runtime = ReplayRuntime(root, session.session_id, bundle)
         seed_replay(runtime, bundle, "policy-change")
-        intent = _fixture_payload(bundle) | {"order_id": "JURY-102"}
         report = {"mode": "provider" if provider else "offline", "run_id": uuid4().hex,
                   "backend": provider.backend if provider else "deterministic-fixture",
                   "model": provider.model if provider else None, "provider_requests": 0,
-                  "session_id": session.session_id, "reads": [], "status": "error"}
+                  "session_id": session.session_id, "reads": [], "status": "error", "model_turns": [],
+                  "requested_order": order, "user_request_sha256": sha256(instruction.encode()).hexdigest()}
         try:
             _agent(runtime, intent, provider, instruction, report)
-            _ledger(runtime, report, fixture_approval)
-            report["status"] = "executed" if fixture_approval else "held"
+            _ledger(runtime, report, fixture_approval, change_certificate, bundle)
+            report["status"] = "executed" if "recovered_receipt" in report else "held"
         except (CommandRejected, ReplayFailure, ProviderError, ToolContractError) as error:
             report["error"] = error.code
         report["ledger"] = _with_owner(root, session.session_id, _counts)
@@ -144,13 +226,19 @@ def main(argv=None):
     parser.add_argument("--model", help="Exact provider model ID")
     parser.add_argument("--local-port", type=int, help="Chat Completions server listening on 127.0.0.1")
     parser.add_argument("--fixture-approval", action="store_true", help="Exercise the fictional approver and receipt")
+    parser.add_argument("--order", choices=tuple(CATALOGUE), default="JURY-102", help="Authorized catalogue selection")
+    parser.add_argument("--request", help="User wording for the selected fictional order (up to 2 KiB)")
+    parser.add_argument("--change-before-execution", choices=("revoke-certificate",),
+                        help="Publish a native certificate revocation after fixture approval")
     args = parser.parse_args(argv)
     if args.mode == "offline" and (args.model or args.local_port is not None):
         parser.error("provider options require --mode provider")
     try:
         provider = ChatProvider(args.model, args.local_port) if args.mode == "provider" else None
-        report = run(args.data_dir, provider=provider, fixture_approval=args.fixture_approval)
-    except (ReplayFailure, ProviderError) as error:
+        report = run(args.data_dir, provider=provider, fixture_approval=args.fixture_approval,
+                     order=args.order, instruction=args.request,
+                     change_certificate=args.change_before_execution is not None)
+    except (ReplayFailure, ProviderError, CommandRejected) as error:
         report = {"status": "error", "error": error.code}
     print(json.dumps(report, ensure_ascii=False, sort_keys=True))
     return int(report["status"] == "error")

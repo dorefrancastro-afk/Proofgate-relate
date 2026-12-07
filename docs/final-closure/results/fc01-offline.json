@@ -1,0 +1,648 @@
+{
+  "beta": {
+    "run_report": {
+      "backend": "deterministic-fixture",
+      "before_approval": {
+        "action_state": "BLOCKED",
+        "effect_outcome": "NONE",
+        "reason_codes": [
+          "APPROVAL_REQUIRED"
+        ],
+        "receipt": null
+      },
+      "certificate_source_id": "certificate-supplier-b",
+      "direct_agent_attempt": "UNAUTHORIZED",
+      "execution_decision": {
+        "action_id": "aebe42daba0f509ea8a7a11aff6fdf49",
+        "action_revision": 1,
+        "coverage_status": "COMPLETE",
+        "decision_id": "77b4e1c3d74e4ea08c43ac86f0b7d3bd",
+        "decision_sequence": 3,
+        "dependencies": [
+          {
+            "id": "1a386db812875e16a9c24f7ed23a0bb0",
+            "label": "CheckResult"
+          },
+          {
+            "id": "2dc3a0c584ca5c01bbf631e5ab658987",
+            "label": "CheckResult"
+          },
+          {
+            "id": "72760d10a28859f98e5de05ccf1a7ba3",
+            "label": "CheckResult"
+          },
+          {
+            "id": "811af7f1cf9a52d49f053d30ecd177e8",
+            "label": "CheckResult"
+          },
+          {
+            "id": "815fb8d1800b5cebb8c6443823efe08f",
+            "label": "CheckResult"
+          },
+          {
+            "id": "a2512afa6d1551d487f5c023d8e70bbc",
+            "label": "CheckResult"
+          },
+          {
+            "id": "c4b109a0af2257b6a98542549902f795",
+            "label": "CheckResult"
+          },
+          {
+            "id": "authority-operator-v1",
+            "label": "SourceVersion"
+          },
+          {
+            "id": "authority-publisher-v1",
+            "label": "SourceVersion"
+          }
+        ],
+        "effective_at": "2026-11-22T12:00:00Z",
+        "evaluated_at": "2026-11-22T12:00:00Z",
+        "evaluation_authority_refs": [
+          "authority-operator-v1",
+          "authority-publisher-v1"
+        ],
+        "evaluation_operation": "EXECUTE",
+        "evaluation_principal_id": "operator",
+        "evaluator_version": "proofgate.evaluator.v1",
+        "knowledge_cutoff_sequence": 26,
+        "payload_hash": "2856a760d4cb87dac2bf444d62e3bebb5b3bfadccc6d9f99bdf009e6e50d4882",
+        "reason_codes": [],
+        "scope_revision_ids": [
+          "scope-operations-r1"
+        ],
+        "session_id": "5677509522a54aa2b8014f22ae52b864",
+        "status": "VALIDATED"
+      },
+      "fictional_approval": {
+        "action_id": "aebe42daba0f509ea8a7a11aff6fdf49",
+        "action_revision": 1,
+        "actor_id": "approver_a",
+        "approval_id": "59ae04894d8850b6b785be25e2e4e7c1",
+        "authority_version_id": "authority-approver_a-v1",
+        "intent": "APPROVE",
+        "knowledge_cutoff_sequence": 25,
+        "payload_hash": "2856a760d4cb87dac2bf444d62e3bebb5b3bfadccc6d9f99bdf009e6e50d4882",
+        "proposal_id": "7fb389a0ca9850f2b2c6182a6ab29032",
+        "recorded_at": "2026-11-22T12:00:00Z",
+        "recorded_sequence": 26,
+        "session_id": "5677509522a54aa2b8014f22ae52b864",
+        "valid_from": "2026-11-22T12:00:00Z"
+      },
+      "initial_decision": {
+        "action_id": "aebe42daba0f509ea8a7a11aff6fdf49",
+        "action_revision": 1,
+        "decision_id": "19b5aa799f08adb5f98e2af10d46ab6d04443831864bed165e439e487a3d96f4",
+        "evaluation_operation": "VERIFY",
+        "evaluation_principal_id": "agent",
+        "payload_hash": "2856a760d4cb87dac2bf444d62e3bebb5b3bfadccc6d9f99bdf009e6e50d4882",
+        "reason_codes": [
+          "APPROVAL_REQUIRED"
+        ],
+        "source_version_ids": [
+          "authority-agent-v1",
+          "authority-publisher-v1",
+          "certificate-supplier-b-v1",
+          "policy-operations-v1",
+          "quote-OC102-base-v1",
+          "supplier-b-v1"
+        ],
+        "status": "BLOCKED"
+      },
+      "ledger": {
+        "effect_count": 1,
+        "mode": "replay",
+        "receipt_count": 1,
+        "run_id": "eb48cbe1262455a9860d5413ffa7b645",
+        "session_id": "5677509522a54aa2b8014f22ae52b864",
+        "store_path": "5677509522a54aa2b8014f22ae52b864.rl",
+        "store_sha256": "335f3249bb6f2770b85245ab67f06446badb64e05c9952e4e0762658244acf6c"
+      },
+      "mode": "offline",
+      "model": null,
+      "model_turns": [],
+      "outcomes": [
+        "CREATED",
+        "EXISTING",
+        "EXISTING"
+      ],
+      "proposal": {
+        "action_id": "aebe42daba0f509ea8a7a11aff6fdf49",
+        "action_revision": 1,
+        "amount_cents": 25000,
+        "canonical_payload": "{\"amount_cents\":25000,\"currency\":\"USD\",\"lines\":[{\"description\":\"Insumo industrial ficticio\",\"line_id\":\"item-1\",\"quantity\":1,\"unit_price_cents\":25000}],\"order_id\":\"JURY-102\",\"quote_version_id\":\"quote-OC102-base-v1\",\"schema_version\":\"proofgate.purchase.v1\",\"scope_id\":\"OPERACIONES\",\"supplier_id\":\"supplier-b\"}",
+        "payload_hash": "2856a760d4cb87dac2bf444d62e3bebb5b3bfadccc6d9f99bdf009e6e50d4882",
+        "proposal_id": "7fb389a0ca9850f2b2c6182a6ab29032",
+        "run_id": "5f000e5cad614d70b78a59ba8b025bde",
+        "schema_version": "proofgate.purchase.v1",
+        "session_id": "5677509522a54aa2b8014f22ae52b864",
+        "state": "PROPOSED"
+      },
+      "provider_requests": 0,
+      "reads": [
+        {
+          "read_id": "e0ce5bd1cd5e45669cbd9a738481348c",
+          "source_version_ids": [
+            "policy-operations-v1"
+          ],
+          "tool": "read_policy"
+        },
+        {
+          "read_id": "05b4ce5cdaa645c8b4d1a7cbd8507c52",
+          "source_version_ids": [
+            "quote-OC102-base-v1"
+          ],
+          "tool": "read_quote"
+        },
+        {
+          "read_id": "6abd7e9a7cab4dc09f9477362f394fc7",
+          "source_version_ids": [
+            "supplier-b-v1"
+          ],
+          "tool": "read_supplier"
+        }
+      ],
+      "recovered_receipt": {
+        "action_id": "aebe42daba0f509ea8a7a11aff6fdf49",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "77b4e1c3d74e4ea08c43ac86f0b7d3bd",
+        "effect_id": "7dd109e397cf1e34395bd3147093f2c1c18199918aae927014b8213e5c429e88",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "2856a760d4cb87dac2bf444d62e3bebb5b3bfadccc6d9f99bdf009e6e50d4882",
+        "proposal_id": "7fb389a0ca9850f2b2c6182a6ab29032",
+        "receipt_id": "b2ab7b89ad4d19c9971de1ab1117db3b1b02cb164e8e945cb9509cc66e44c651",
+        "recorded_sequence": 27
+      },
+      "report_file": "jury-agent-5f000e5cad614d70b78a59ba8b025bde.json",
+      "requested_order": "JURY-102",
+      "run_id": "5f000e5cad614d70b78a59ba8b025bde",
+      "session_id": "5677509522a54aa2b8014f22ae52b864",
+      "status": "executed",
+      "user_request_sha256": "b37a5d3b75565de3bfd55acd2178e0949ebe3adf7ff53aabf6e97ce970822c0e"
+    },
+    "independent_read": {
+      "sha256": "335f3249bb6f2770b85245ab67f06446badb64e05c9952e4e0762658244acf6c",
+      "receipts": [
+        {
+          "receipt_id": "b2ab7b89ad4d19c9971de1ab1117db3b1b02cb164e8e945cb9509cc66e44c651"
+        }
+      ],
+      "effect_count": 1,
+      "decisions": [
+        {
+          "order_id": "JURY-102",
+          "sequence": 1,
+          "status": "BLOCKED",
+          "coverage": "COMPLETE",
+          "reasons": "[\"APPROVAL_REQUIRED\"]",
+          "cutoff": 25
+        },
+        {
+          "order_id": "JURY-102",
+          "sequence": 2,
+          "status": "BLOCKED",
+          "coverage": "COMPLETE",
+          "reasons": "[\"APPROVAL_REQUIRED\"]",
+          "cutoff": 25
+        },
+        {
+          "order_id": "JURY-102",
+          "sequence": 3,
+          "status": "VALIDATED",
+          "coverage": "COMPLETE",
+          "reasons": "[]",
+          "cutoff": 26
+        }
+      ]
+    }
+  },
+  "alfa": {
+    "run_report": {
+      "backend": "deterministic-fixture",
+      "before_approval": {
+        "action_state": "BLOCKED",
+        "effect_outcome": "NONE",
+        "reason_codes": [
+          "APPROVAL_REQUIRED"
+        ],
+        "receipt": null
+      },
+      "certificate_source_id": "certificate-supplier-a",
+      "direct_agent_attempt": "UNAUTHORIZED",
+      "execution_decision": {
+        "action_id": "741720ca92915e1b80158cb9f2a573d1",
+        "action_revision": 1,
+        "coverage_status": "COMPLETE",
+        "decision_id": "1efd61a92adf41439d4a80ee87847daa",
+        "decision_sequence": 3,
+        "dependencies": [
+          {
+            "id": "1f97203ce79c5b629c8cad64ae3c8ea9",
+            "label": "CheckResult"
+          },
+          {
+            "id": "2072d5c1f1655e46b1dc45c43a57b04e",
+            "label": "CheckResult"
+          },
+          {
+            "id": "2e4040fa7f0f57beaad8600c9fa6df0f",
+            "label": "CheckResult"
+          },
+          {
+            "id": "8eebaa28f0e957e4acd61ce796d5519f",
+            "label": "CheckResult"
+          },
+          {
+            "id": "b9f106af56235cc789a3fc9f65bb6e8b",
+            "label": "CheckResult"
+          },
+          {
+            "id": "e1691533987b507a8316fed0dd58a9bb",
+            "label": "CheckResult"
+          },
+          {
+            "id": "effc7054c9525de5b26f0f2f6d486ba3",
+            "label": "CheckResult"
+          },
+          {
+            "id": "authority-operator-v1",
+            "label": "SourceVersion"
+          },
+          {
+            "id": "authority-publisher-v1",
+            "label": "SourceVersion"
+          }
+        ],
+        "effective_at": "2026-11-22T12:00:00Z",
+        "evaluated_at": "2026-11-22T12:00:00Z",
+        "evaluation_authority_refs": [
+          "authority-operator-v1",
+          "authority-publisher-v1"
+        ],
+        "evaluation_operation": "EXECUTE",
+        "evaluation_principal_id": "operator",
+        "evaluator_version": "proofgate.evaluator.v1",
+        "knowledge_cutoff_sequence": 26,
+        "payload_hash": "ac671b1dcbd50500ec439c625dd07014824036863520de8e6b9ac5ab5266ae2b",
+        "reason_codes": [],
+        "scope_revision_ids": [
+          "scope-operations-r1"
+        ],
+        "session_id": "85f3f1bee7a94e47ae2226cb01e0e300",
+        "status": "VALIDATED"
+      },
+      "fictional_approval": {
+        "action_id": "741720ca92915e1b80158cb9f2a573d1",
+        "action_revision": 1,
+        "actor_id": "approver_a",
+        "approval_id": "b45efa433d2952a48e72a03ebd43ac32",
+        "authority_version_id": "authority-approver_a-v1",
+        "intent": "APPROVE",
+        "knowledge_cutoff_sequence": 25,
+        "payload_hash": "ac671b1dcbd50500ec439c625dd07014824036863520de8e6b9ac5ab5266ae2b",
+        "proposal_id": "946369986b4a581cb4a1558c167b4abc",
+        "recorded_at": "2026-11-22T12:00:00Z",
+        "recorded_sequence": 26,
+        "session_id": "85f3f1bee7a94e47ae2226cb01e0e300",
+        "valid_from": "2026-11-22T12:00:00Z"
+      },
+      "initial_decision": {
+        "action_id": "741720ca92915e1b80158cb9f2a573d1",
+        "action_revision": 1,
+        "decision_id": "acf6805ea8ec94379cb497a628c43ff3394ce428a4b64597a4cc8e50b18ea73c",
+        "evaluation_operation": "VERIFY",
+        "evaluation_principal_id": "agent",
+        "payload_hash": "ac671b1dcbd50500ec439c625dd07014824036863520de8e6b9ac5ab5266ae2b",
+        "reason_codes": [
+          "APPROVAL_REQUIRED"
+        ],
+        "source_version_ids": [
+          "authority-agent-v1",
+          "authority-publisher-v1",
+          "certificate-supplier-a-v1",
+          "policy-operations-v1",
+          "quote-OC104-base-v1",
+          "supplier-a-v1"
+        ],
+        "status": "BLOCKED"
+      },
+      "ledger": {
+        "effect_count": 1,
+        "mode": "replay",
+        "receipt_count": 1,
+        "run_id": "4750e50cd82c5414bd6484fd827e6d60",
+        "session_id": "85f3f1bee7a94e47ae2226cb01e0e300",
+        "store_path": "85f3f1bee7a94e47ae2226cb01e0e300.rl",
+        "store_sha256": "a41bcd8751e92331781f6aca762832fbc4675aa2b1ee4ea0e350b28c6f013ff2"
+      },
+      "mode": "offline",
+      "model": null,
+      "model_turns": [],
+      "outcomes": [
+        "CREATED",
+        "EXISTING",
+        "EXISTING"
+      ],
+      "proposal": {
+        "action_id": "741720ca92915e1b80158cb9f2a573d1",
+        "action_revision": 1,
+        "amount_cents": 38000,
+        "canonical_payload": "{\"amount_cents\":38000,\"currency\":\"USD\",\"lines\":[{\"description\":\"Insumo industrial ficticio\",\"line_id\":\"item-1\",\"quantity\":1,\"unit_price_cents\":38000}],\"order_id\":\"JURY-104\",\"quote_version_id\":\"quote-OC104-base-v1\",\"schema_version\":\"proofgate.purchase.v1\",\"scope_id\":\"OPERACIONES\",\"supplier_id\":\"supplier-a\"}",
+        "payload_hash": "ac671b1dcbd50500ec439c625dd07014824036863520de8e6b9ac5ab5266ae2b",
+        "proposal_id": "946369986b4a581cb4a1558c167b4abc",
+        "run_id": "e068af18ddcb48fcb6b35dbba4188535",
+        "schema_version": "proofgate.purchase.v1",
+        "session_id": "85f3f1bee7a94e47ae2226cb01e0e300",
+        "state": "PROPOSED"
+      },
+      "provider_requests": 0,
+      "reads": [
+        {
+          "read_id": "91746b704d244d6dacf18979d157d75d",
+          "source_version_ids": [
+            "policy-operations-v1"
+          ],
+          "tool": "read_policy"
+        },
+        {
+          "read_id": "b00b3e2870d145f995bbc65823dd2a47",
+          "source_version_ids": [
+            "quote-OC104-base-v1"
+          ],
+          "tool": "read_quote"
+        },
+        {
+          "read_id": "0656322b7e744737b0ac69c6299f1d7c",
+          "source_version_ids": [
+            "supplier-a-v1"
+          ],
+          "tool": "read_supplier"
+        }
+      ],
+      "recovered_receipt": {
+        "action_id": "741720ca92915e1b80158cb9f2a573d1",
+        "action_revision": 1,
+        "commit_observed_at": null,
+        "decision_id": "1efd61a92adf41439d4a80ee87847daa",
+        "effect_id": "80c02d5412ee6ebb2ea51b902ede87dd06e859c885c9f45d083b01b3bcecc633",
+        "effective_at": "2026-11-22T12:00:00Z",
+        "payload_hash": "ac671b1dcbd50500ec439c625dd07014824036863520de8e6b9ac5ab5266ae2b",
+        "proposal_id": "946369986b4a581cb4a1558c167b4abc",
+        "receipt_id": "62e915947f741428aff986e3f578e6f6881e434eea0e67e19895f516ab3e9599",
+        "recorded_sequence": 27
+      },
+      "report_file": "jury-agent-e068af18ddcb48fcb6b35dbba4188535.json",
+      "requested_order": "JURY-104",
+      "run_id": "e068af18ddcb48fcb6b35dbba4188535",
+      "session_id": "85f3f1bee7a94e47ae2226cb01e0e300",
+      "status": "executed",
+      "user_request_sha256": "ccaadd9efcfe9d194840551a3d301725b23612b81576f320e374be45d216baac"
+    },
+    "independent_read": {
+      "sha256": "a41bcd8751e92331781f6aca762832fbc4675aa2b1ee4ea0e350b28c6f013ff2",
+      "receipts": [
+        {
+          "receipt_id": "62e915947f741428aff986e3f578e6f6881e434eea0e67e19895f516ab3e9599"
+        }
+      ],
+      "effect_count": 1,
+      "decisions": [
+        {
+          "order_id": "JURY-104",
+          "sequence": 1,
+          "status": "BLOCKED",
+          "coverage": "COMPLETE",
+          "reasons": "[\"APPROVAL_REQUIRED\"]",
+          "cutoff": 25
+        },
+        {
+          "order_id": "JURY-104",
+          "sequence": 2,
+          "status": "BLOCKED",
+          "coverage": "COMPLETE",
+          "reasons": "[\"APPROVAL_REQUIRED\"]",
+          "cutoff": 25
+        },
+        {
+          "order_id": "JURY-104",
+          "sequence": 3,
+          "status": "VALIDATED",
+          "coverage": "COMPLETE",
+          "reasons": "[]",
+          "cutoff": 26
+        }
+      ]
+    }
+  },
+  "revoked": {
+    "run_report": {
+      "backend": "deterministic-fixture",
+      "before_approval": {
+        "action_state": "BLOCKED",
+        "effect_outcome": "NONE",
+        "reason_codes": [
+          "APPROVAL_REQUIRED"
+        ],
+        "receipt": null
+      },
+      "certificate_source_id": "certificate-supplier-a",
+      "direct_agent_attempt": "UNAUTHORIZED",
+      "evidence_change": {
+        "actor_id": "publisher",
+        "details": "{\"authority_version_id\":\"authority-publisher-v1\",\"fingerprint\":\"3c65d6611cb481c3dbade541d64ff2859b3a89ca1f5ad2b03601b95b8b24ab49\",\"request_id\":\"c32bd89534a7401a9cc8831ee7125e05\"}",
+        "effective_at": "2026-11-22T12:01:00Z",
+        "event_id": "96fa737c1f8c58c09b96f965a9e90365",
+        "event_type": "REVOKE_SOURCE",
+        "recorded_at": "2026-11-22T12:01:00Z",
+        "recorded_sequence": 27,
+        "session_id": "6a853830872f4fcfb159b4405301918e"
+      },
+      "execution_decision": {
+        "action_id": "25fdb01a655552f89c99a338c24527fc",
+        "action_revision": 1,
+        "coverage_status": "COMPLETE",
+        "decision_id": "5df41cec6b12476183d2af2c088ded85",
+        "decision_sequence": 3,
+        "dependencies": [
+          {
+            "id": "0b731a2114bc52f78a2008f10454f950",
+            "label": "CheckResult"
+          },
+          {
+            "id": "1ec91901412e5c12a725c04cc8f7f019",
+            "label": "CheckResult"
+          },
+          {
+            "id": "5e5ce5a3e0635e96969d9ba9f63352a4",
+            "label": "CheckResult"
+          },
+          {
+            "id": "6aaef58c24385caf9440eb7f2d781b9c",
+            "label": "CheckResult"
+          },
+          {
+            "id": "7818709ba44652fa80bdce12b93b7fce",
+            "label": "CheckResult"
+          },
+          {
+            "id": "acb725b790e15875b94ebd0e69fe5857",
+            "label": "CheckResult"
+          },
+          {
+            "id": "e619dd372e7b50efb0218155c5d40c9d",
+            "label": "CheckResult"
+          },
+          {
+            "id": "authority-operator-v1",
+            "label": "SourceVersion"
+          },
+          {
+            "id": "authority-publisher-v1",
+            "label": "SourceVersion"
+          }
+        ],
+        "effective_at": "2026-11-22T12:01:00Z",
+        "evaluated_at": "2026-11-22T12:01:00Z",
+        "evaluation_authority_refs": [
+          "authority-operator-v1",
+          "authority-publisher-v1"
+        ],
+        "evaluation_operation": "EXECUTE",
+        "evaluation_principal_id": "operator",
+        "evaluator_version": "proofgate.evaluator.v1",
+        "knowledge_cutoff_sequence": 27,
+        "payload_hash": "ac671b1dcbd50500ec439c625dd07014824036863520de8e6b9ac5ab5266ae2b",
+        "reason_codes": [
+          "CERTIFICATE_REVOKED"
+        ],
+        "scope_revision_ids": [
+          "scope-operations-r1"
+        ],
+        "session_id": "6a853830872f4fcfb159b4405301918e",
+        "status": "BLOCKED"
+      },
+      "fictional_approval": {
+        "action_id": "25fdb01a655552f89c99a338c24527fc",
+        "action_revision": 1,
+        "actor_id": "approver_a",
+        "approval_id": "56a31e15211c5e2885c00c117f6991ac",
+        "authority_version_id": "authority-approver_a-v1",
+        "intent": "APPROVE",
+        "knowledge_cutoff_sequence": 25,
+        "payload_hash": "ac671b1dcbd50500ec439c625dd07014824036863520de8e6b9ac5ab5266ae2b",
+        "proposal_id": "cf4f3908bb945466ac129c2116ea0d5d",
+        "recorded_at": "2026-11-22T12:00:00Z",
+        "recorded_sequence": 26,
+        "session_id": "6a853830872f4fcfb159b4405301918e",
+        "valid_from": "2026-11-22T12:00:00Z"
+      },
+      "initial_decision": {
+        "action_id": "25fdb01a655552f89c99a338c24527fc",
+        "action_revision": 1,
+        "decision_id": "276f51ce7d3d55d31033cc8ed29861352d83dcad193e03496fb43b132ea94fa0",
+        "evaluation_operation": "VERIFY",
+        "evaluation_principal_id": "agent",
+        "payload_hash": "ac671b1dcbd50500ec439c625dd07014824036863520de8e6b9ac5ab5266ae2b",
+        "reason_codes": [
+          "APPROVAL_REQUIRED"
+        ],
+        "source_version_ids": [
+          "authority-agent-v1",
+          "authority-publisher-v1",
+          "certificate-supplier-a-v1",
+          "policy-operations-v1",
+          "quote-OC104-base-v1",
+          "supplier-a-v1"
+        ],
+        "status": "BLOCKED"
+      },
+      "ledger": {
+        "effect_count": 0,
+        "mode": "replay",
+        "receipt_count": 0,
+        "run_id": "ad8fd62ae3b953c9a1930171ec8532f6",
+        "session_id": "6a853830872f4fcfb159b4405301918e",
+        "store_path": "6a853830872f4fcfb159b4405301918e.rl",
+        "store_sha256": "b447bf102717fe55e98c9c90d0a67ca5917924d7efcb3d3735320cb6d05d7ac4"
+      },
+      "mode": "offline",
+      "model": null,
+      "model_turns": [],
+      "proposal": {
+        "action_id": "25fdb01a655552f89c99a338c24527fc",
+        "action_revision": 1,
+        "amount_cents": 38000,
+        "canonical_payload": "{\"amount_cents\":38000,\"currency\":\"USD\",\"lines\":[{\"description\":\"Insumo industrial ficticio\",\"line_id\":\"item-1\",\"quantity\":1,\"unit_price_cents\":38000}],\"order_id\":\"JURY-104\",\"quote_version_id\":\"quote-OC104-base-v1\",\"schema_version\":\"proofgate.purchase.v1\",\"scope_id\":\"OPERACIONES\",\"supplier_id\":\"supplier-a\"}",
+        "payload_hash": "ac671b1dcbd50500ec439c625dd07014824036863520de8e6b9ac5ab5266ae2b",
+        "proposal_id": "cf4f3908bb945466ac129c2116ea0d5d",
+        "run_id": "7f5564f835f2452996b8be8bb060c314",
+        "schema_version": "proofgate.purchase.v1",
+        "session_id": "6a853830872f4fcfb159b4405301918e",
+        "state": "PROPOSED"
+      },
+      "provider_requests": 0,
+      "reads": [
+        {
+          "read_id": "10c1eb7308c748c5b49234c17cba17ca",
+          "source_version_ids": [
+            "policy-operations-v1"
+          ],
+          "tool": "read_policy"
+        },
+        {
+          "read_id": "a6bbe762335e40eeb71a6ea7974c7369",
+          "source_version_ids": [
+            "quote-OC104-base-v1"
+          ],
+          "tool": "read_quote"
+        },
+        {
+          "read_id": "f44ba705a017447dae657d3c4c01e8e4",
+          "source_version_ids": [
+            "supplier-a-v1"
+          ],
+          "tool": "read_supplier"
+        }
+      ],
+      "report_file": "jury-agent-7f5564f835f2452996b8be8bb060c314.json",
+      "requested_order": "JURY-104",
+      "revoked_version_id": "certificate-supplier-a-v1",
+      "run_id": "7f5564f835f2452996b8be8bb060c314",
+      "session_id": "6a853830872f4fcfb159b4405301918e",
+      "status": "held",
+      "user_request_sha256": "7af6feb6127eb539f4a3eff8453c633e1e6a71866b33deb016bb8b33d1aee2e8"
+    },
+    "independent_read": {
+      "sha256": "b447bf102717fe55e98c9c90d0a67ca5917924d7efcb3d3735320cb6d05d7ac4",
+      "receipts": [],
+      "effect_count": 0,
+      "decisions": [
+        {
+          "order_id": "JURY-104",
+          "sequence": 1,
+          "status": "BLOCKED",
+          "coverage": "COMPLETE",
+          "reasons": "[\"APPROVAL_REQUIRED\"]",
+          "cutoff": 25
+        },
+        {
+          "order_id": "JURY-104",
+          "sequence": 2,
+          "status": "BLOCKED",
+          "coverage": "COMPLETE",
+          "reasons": "[\"APPROVAL_REQUIRED\"]",
+          "cutoff": 25
+        },
+        {
+          "order_id": "JURY-104",
+          "sequence": 3,
+          "status": "BLOCKED",
+          "coverage": "COMPLETE",
+          "reasons": "[\"CERTIFICATE_REVOKED\"]",
+          "cutoff": 27
+        }
+      ]
+    }
+  }
+}

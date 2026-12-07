@@ -1,6 +1,8 @@
 # Agent integration
 
-The jury agent prepares fictional order JURY-102 for $250.00 from the published Beta quote. It reads policy, supplier and quote through scoped native tools and submits a proposed purchase to Relate. A model has one callable function, `propose_purchase`. ProofGate owns verification, approvals, execution and receipt recovery.
+This file records the CE baseline. The current FC-01 agent lets the model choose and call scoped evidence tools before proposing either catalogue order. Use the current [agent contract and run instructions](../final-closure/FC01_AGENT.md) for provider configuration, turn limits and validation status.
+
+The CE witness prepares fictional order JURY-102 for $250.00 from the published Beta quote. It reads policy, supplier and quote through scoped native tools and submits a proposed purchase to Relate. A model has one callable function, `propose_purchase`. ProofGate owns verification, approvals, execution and receipt recovery.
 
 | Mode | Proposal source | Evidence obtained here |
 | --- | --- | --- |
@@ -22,7 +24,7 @@ export PYTHONPATH="$PWD/app/src"
 "$PY" docs/jury/inspect.py docs/competitive/results/jury-agent.rl
 ```
 
-For hosted inference, provision an authorized `OPENAI_API_KEY` through your shell's secret manager. Set `MODEL_ID` to a tool-capable model in that account. The client connects directly to the TLS endpoint at api.openai.com and submits the fictional fixture. It sends one request with a 600-token output cap. Provider usage may incur a charge.
+For hosted inference, provision an authorized `OPENAI_API_KEY` through your shell's secret manager. Set `MODEL_ID` to a tool-capable model in that account. The current client connects directly to the TLS endpoint at api.openai.com. It submits the fictional request and scoped tool results in up to four requests, each with an 800-token output cap. Provider usage may incur a charge.
 
 ```bash
 "$PY" -m proofgate.jury_agent --mode provider --model "$MODEL_ID" --data-dir "$RUN/provider"

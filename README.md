@@ -2,17 +2,17 @@
 
 **AI proposes. ProofGate verifies. Only authorized actions proceed.**
 
-A graph-connected agent can retrieve evidence and propose a purchase. ProofGate verifies the exact action revision against current policy, authority and approvals before the local gateway can record an effect. When evidence changes, Cypher traces the decisions it supports, so affected orders can be rechecked while independent orders continue. The native simulation recovers the same durable receipt on retry.
+A stale approval can let an agent act on revoked evidence. ProofGate checks the exact proposal, current authority, policy and supporting evidence before its local gateway records a purchase or publishes a demo file. Relate traces a changed source to the decisions that need review. The gateway retains an affected action while an independent action can proceed and recover its original receipt after a retry or restart.
 
-[Try the browser lab](#run-the-browser-lab) · [Run the local execution replay](#run-the-native-reference) · [Explore the saved Relate graphs](docs/jury/README.md) · [Reproduce the competition evidence](docs/competitive/REPRODUCIBILITY_REPORT.md)
+[Try the browser lab](#run-the-browser-lab) · [Run the three native cases](#run-the-native-reference) · [Explore the saved Relate graphs](docs/jury/README.md) · [Inspect the candidate evidence](docs/final-closure/README.md)
 
-[Watch the R3.1 purchasing walkthrough](https://youtu.be/lCtSYDWLaCM)
+[Watch the original R3.1 purchasing walkthrough](https://youtu.be/lCtSYDWLaCM). The Final Closure video in the private candidate package covers the interactive DevOps and Documents labs, native receipt recovery and the paired benchmark.
 
 ## What Relate does
 
 The R3.1 browser lab runs **Relate WebAssembly 1.5.0** in a worker. It stores decisions and evidence relationships in the browser's Origin Private File System (OPFS). Parameterized Cypher follows dependencies from an exact evidence version back to affected checks, decisions, and actions. The worker corroborates those paths before advancing the active cut. Hypotheses use a separate, in-memory Relate graph.
 
-Python uses **Relate 1.2.0** as an embedded, persistent single-file database. Its transaction owner binds a decision to an action revision, current authority, evidence and scope. The simulated execution path records a decision and one effect and receipt. A retry recovers the existing receipt once the durable outcome is corroborated. A graph alone can answer what is connected. The application uses those relationships and an explicit execution contract to decide whether an action may proceed.
+Python uses **Relate 1.2.0** as an embedded, persistent single-file database. Its transaction owner verifies the revision, authority, evidence and scope. Purchases record one fictional ledger effect. DevOps and Documents publish the exact authorized bytes into private local directories. A retry corroborates the stored authorization and recovers the existing receipt. In the paired benchmark, SQLite returned the same results and had lower latency. The Relate query expresses the typed path from a changed source to eligible actions directly in Cypher. [Equivalent-engine benchmark](docs/competitive/EQUIVALENT_ENGINE_BENCHMARK.md)
 
 ```mermaid
 flowchart LR
@@ -22,9 +22,10 @@ flowchart LR
     G --> D[Decision with a recorded evidence cut]
     S --> Q[Inverse Cypher impact lookup]
     Q --> G
-    D --> V[Browser review and isolated hypotheses]
-    D --> E[Native execution gate]
-    E --> L[Simulated effect and durable receipt]
+    D --> V[WASM review and isolated hypotheses]
+    D --> E[Native gate revalidates before effect]
+    E --> L[Local ledger entry or file publication]
+    L --> P[Durable receipt and restart recovery]
 ```
 
 [Graph model and Cypher](docs/r3/GRAPH_MODEL.md) · [Browser behavior](docs/r3/UI_QUALITY.md)
@@ -50,7 +51,7 @@ Open `http://127.0.0.1:8000/` in Chromium. The build fetches the integrity-pinne
 
 [Step-by-step scenario](docs/r3/USE_CASE.md)
 
-Choose **Purchasing** for a live WASM decision. The **DevOps** and **Documents** selections show repeatable native runs with their source paths and revision history. **Compare architectures** shows the observed cost and outcomes of four local execution designs. **Inspect a receipt** opens the saved native ledger's OC102 receipt. [Jury lab guide](docs/competitive/JURY_LAB.md)
+Choose **Purchasing**, **DevOps** or **Documents** to create a proposal, change evidence and inspect the resulting causal path. DevOps and Documents use isolated, in-memory Relate WASM graphs. Their separate native records show file publication and receipt recovery. **Compare equivalent engines** presents the paired indexed SQLite and Relate benchmark. **Inspect a receipt** opens the saved native ledger's OC102 receipt. [Jury lab guide](docs/competitive/JURY_LAB.md) · [Interactive checks](docs/final-closure/INTERACTIVE_DEMO.md)
 
 ## Saved purchasing evidence
 
@@ -89,7 +90,16 @@ PYTHONPATH="$PWD/app/src" "$RUN_ROOT/native/venv/bin/python" -B -m proofgate.jur
   --mode offline --fixture-approval --data-dir "$RUN_ROOT/approved"
 ```
 
-These examples use a deterministic proposer and require no credentials. See the implementation and verification status of configured model providers in the [agent integration report](docs/competitive/AGENT_INTEGRATION_REPORT.md).
+These examples use a deterministic proposer and require no credentials. To run all three native domains and inspect fresh persistent outcomes:
+
+```bash
+export PYTHONPATH="$PWD:$PWD/app/src:$PWD/tests"
+"$RUN_ROOT/native/venv/bin/python" -B scripts/fc_domain_capture.py "$RUN_ROOT/domains"
+"$RUN_ROOT/native/venv/bin/python" -B scripts/fc_dependency_evidence.py \
+  --with-gateway "$RUN_ROOT/transitive"
+```
+
+The report `final-domain-effects.json` records each outcome and recovered receipt. `transitive.json` identifies the affected upstream lockfile and gives its causal path and persistent native outcome. [Public dependency evidence](docs/final-closure/FC06_TRANSITIVE_EVIDENCE.md) · [Agent verification status](docs/final-closure/FC01_AGENT.md)
 
 ## Verify the result
 
@@ -102,24 +112,24 @@ VERIFY_ROOT=$(mktemp -d)
 python3.12 -m venv "$VERIFY_ROOT/venv"
 "$VERIFY_ROOT/venv/bin/python" -m pip install playwright==1.58.0
 PATH="$VERIFY_ROOT/venv/bin:$PATH" CHROMIUM="$(command -v chromium)" \
-  bash scripts/ce-verify.sh "$VERIFY_ROOT/evidence"
+  bash scripts/fc-verify.sh "$VERIFY_ROOT/evidence"
 ```
 
-The script records the Git SHA, native replay, browser observations, parity results, regression logs, screenshots and distribution checksums in the evidence directory. Some historical tests require independently retained fixtures or the enforced Linux sandbox and report explicit skips. The candidate includes the tests that exercise its offline runtime and public reproduction paths.
+The script records the Git SHA, native replays, browser observations, parity results, regression logs, screenshots and distribution checksums. Historical tests that require independently retained fixtures or the enforced Linux sandbox report explicit skips when those prerequisites are unavailable. [Individual test classification](docs/final-closure/FC05_OMISSIONS.tsv)
 
 ## Implemented use cases
 
 | Use case | Decision and evidence | Try it |
 | --- | --- | --- |
 | Purchasing | The browser shows how a revoked supplier certificate affects only its dependent orders. A replacement lets OC104 proceed while OC101 still needs an approval. The separate native replay demonstrates blocking, one simulated effect, and receipt recovery. | [Browser scenario](docs/r3/USE_CASE.md) · [Native graph](docs/jury/README.md) |
-| DevOps verification | The local replay uses CPython's published lifecycle data. The same experimental policy reevaluates the exact simulated deployment revision when Python 3.9 reaches end of life. A production action with independent Python 3.13 evidence can continue. | [Source provenance and replay](docs/competitive/REAL_DATA_PROVENANCE.md) |
-| Documentary verification | The native record preserves the document version, exact proposal revision and checks behind each decision. A replacement review can change the current outcome while the historical decision stays inspectable. The documentary pack reports verification outcomes. | [Historical selector tests](tests/test_pg16_historical_selector_routes.py) · [Publication tests](tests/test_pg16_document_publication_report.py) |
+| DevOps | The CPython replay rechecks a deployment proposal when its runtime reaches end of life. A separate dependency case follows an official advisory through a locked transitive dependency. The native local promoter publishes approved bytes and retains a stale proposal with invalid evidence. | [CPython replay](docs/competitive/REAL_DATA_PROVENANCE.md) · [Transitive case](docs/final-closure/FC06_TRANSITIVE_EVIDENCE.md) |
+| Documents | Replacing a document revision invalidates the earlier approval. A current review and approval authorize a local copy of the exact document bytes. The decision and recovered receipt remain inspectable in Relate. | [Interactive trace](docs/final-closure/INTERACTIVE_DEMO.md) · [Native replay](#run-the-native-reference) |
 
 **Future examples.** Access provisioning and compliance review could apply the same evidence and policy pattern. The candidate implements the three scenarios above as fictional browser or native fixtures.
 
 ## Scope and credits
 
-The browser runs a deterministic replay with fictional data. Its eligibility results do not create purchases, effects or receipts. The native fixture and protected simulation use local Relate stores and simulated effects. External procurement, payment, ERP and identity systems are outside the demo. The model adapter is configurable. Live model inference has not been demonstrated for this release. A lost browser profile may remove its local OPFS state.
+The static browser runs fictional proposals and shows decisions and links. Native local effects come from a separate Python command and private workspace. The demo covers no external procurement, production deployment, payment or identity system. Live model inference remains unverified because the qualification environment lacked an authorized provider or a local tool-capable model. A lost browser profile may remove the purchasing case's OPFS state.
 
 ProofGate was created by DoreCastro. Relate by Neo4j supplies both embedded graph engines. OpenAI Codex assisted implementation, documentation and verification.
 

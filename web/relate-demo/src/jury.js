@@ -1,4 +1,4 @@
-// Read-only views use bundled outputs of the native runs. The WASM worker owns the live lab.
+import {resetDomainLab} from './domain-lab.js';
 const byId = id => document.getElementById(id);
 
 function node(tag, value, className) {
@@ -89,6 +89,39 @@ function loadOnOpen(id, file, output, render) {
   }
 }
 
+loadOnOpen('equivalent-engines', 'equivalent-engines.json', 'equivalent-results', data => {
+  const label = node('label', 'Generated graph size');
+  label.htmlFor = 'engine-size';
+  const select = node('select');
+  select.id = label.htmlFor;
+  const output = node('div');
+  for (const cell of data.cells) {
+    const option = node('option', cell.nodes.toLocaleString('en-US') + ' nodes');
+    option.value = cell.nodes;
+    select.append(option);
+  }
+  function draw() {
+    const cell = data.cells.find(row => String(row.nodes) === select.value);
+    const rows = Object.entries(cell.engines).map(([name, record]) => [
+      name === 'relate' ? 'Relate' : 'SQLite', record.median_ms.impact.toFixed(3),
+      record.median_ms.selective.toFixed(3), record.median_ms.full.toFixed(3),
+    ]);
+    output.replaceChildren(node('p', cell.affected + ' of ' + cell.actions + ' actions affected · '
+      + (cell.parity ? 'Outputs match' : 'Outputs differ')),
+      table(['Engine', 'Impact', 'Selective', 'Full'], rows, 'Median milliseconds per operation'),
+      node('p', 'Selection SHA-256'), node('code', cell.sha256.selection_sha256));
+  }
+  select.onchange = draw;
+  draw();
+  return [label, select, output];
+});
+
+loadOnOpen('native-retry', 'native-retry.json', 'native-retry-result', data => [
+  node('p', 'Initial decision: ' + data.initial_decision.status + ' · Execution decision: ' + data.execution_decision.status),
+  node('p', data.outcomes.map((outcome, i) => ['First execution', 'Retry', 'Reopened gateway'][i] + ': ' + outcome).join(' · ')),
+  node('p', 'Recovered receipt ID'), node('code', data.recovered_receipt.receipt_id),
+  node('p', 'Simulated effects: ' + data.ledger.effect_count + ' · Receipts: ' + data.ledger.receipt_count),
+]);
 loadOnOpen('native-ledger', 'purchase-ledger.json', 'receipt-result', showReceipt);
 loadOnOpen('comparison', 'architecture-summary.json', 'architecture-results', showArchitectures);
 
@@ -100,6 +133,7 @@ const introductions = {
 
 async function selectCase() {
   const selected = byId('case-picker').value;
+  resetDomainLab(selected);
   const purchase = selected === 'purchase';
   byId('purchasing').hidden = !purchase;
   byId('native-case').hidden = purchase;

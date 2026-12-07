@@ -124,3 +124,15 @@ a { color: var(--mint); text-underline-offset: .2em; }
   .case-bar label { font-size: .9rem; }
   .case-bar select { font-size: .9rem; }
 }
+.domain-lab { margin: 1rem 0 1.4rem; border: 1px solid #4c695a; border-radius: .75rem; padding: clamp(.8rem, 2vw, 1.5rem); background: #14271f; }
+.domain-inputs { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.1rem; }
+.domain-inputs form { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: center; gap: .5rem; }
+.domain-inputs label { width: 100%; }
+#domain-status { margin-block: .55rem; color: var(--mint); }
+#domain-history, #domain-effect-output, #native-retry-result { overflow-wrap: anywhere; }
+.domain-verdict { margin-top: .5rem; padding: .55rem .65rem; border-inline-start: 3px solid var(--mint); background: #101d19; }
+.domain-verdict.held { border-color: var(--amber); }
+.domain-verdict p { margin: 0; }
+@media(max-width: 620px) { .domain-inputs { grid-template-columns: 1fr; } }
+
+#equivalent-results { overflow-wrap: anywhere; }

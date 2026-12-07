@@ -1,0 +1,13 @@
+test_crash_before_publication_cannot_resume_stale_decision (test_fc_domain_publication.LocalPublicationTests.test_crash_before_publication_cannot_resume_stale_decision) ... ok
+test_direct_writer_rejects_unproven_decision_and_input_tampering (test_fc_domain_publication.LocalPublicationTests.test_direct_writer_rejects_unproven_decision_and_input_tampering) ... ok
+test_expired_scoped_authority_and_changed_key_bindings_fail_closed (test_fc_domain_publication.LocalPublicationTests.test_expired_scoped_authority_and_changed_key_bindings_fail_closed) ... ok
+test_noncanonical_receipt_bytes_and_orphan_graph_index_are_rejected (test_fc_domain_publication.LocalPublicationTests.test_noncanonical_receipt_bytes_and_orphan_graph_index_are_rejected) ... ok
+test_pinned_transitive_snapshots_govern_actual_local_lockfile (test_fc_domain_publication.LocalPublicationTests.test_pinned_transitive_snapshots_govern_actual_local_lockfile) ... ok
+test_relocated_or_duplicated_release_is_not_a_canonical_effect (test_fc_domain_publication.LocalPublicationTests.test_relocated_or_duplicated_release_is_not_a_canonical_effect) ... ok
+test_response_loss_after_atomic_effect_recovers_graph_index (test_fc_domain_publication.LocalPublicationTests.test_response_loss_after_atomic_effect_recovers_graph_index) ... ok
+test_two_domains_revalidate_and_recover_after_reopening (test_fc_domain_publication.LocalPublicationTests.test_two_domains_revalidate_and_recover_after_reopening) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 15.915s
+
+OK

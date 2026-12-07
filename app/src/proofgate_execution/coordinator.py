@@ -58,6 +58,19 @@ def _settings(config, clock, anchors, authority_sources, operators, max_nodes, m
     return _Settings(admission, actors)
 
 
+class _ExecutionEvidenceReader(EvidenceReader):
+    """Reuse validated event topology only within one owner's execution transaction."""
+
+    def __init__(self, store):
+        super().__init__(store)
+        self._events_by_cutoff = {}
+
+    def events(self, cutoff):
+        if cutoff not in self._events_by_cutoff:
+            self._events_by_cutoff[cutoff] = super().events(cutoff)
+        return self._events_by_cutoff[cutoff]
+
+
 class ExecutionCoordinator(GraphCoordinator):
     def __init__(self, settings, store_factory):
         super().__init__(settings.evaluation.admission.config, store_factory)
@@ -111,7 +124,7 @@ class ExecutionCoordinator(GraphCoordinator):
 
     def _run_transaction(self, store, work, request_id, options, evaluation, source):
         admission = options.admission
-        reader = EvidenceReader(store)
+        reader = _ExecutionEvidenceReader(store) if evaluation else EvidenceReader(store)
         reader.history = EvaluationHistory(store)
         with History(store).transaction():
             cut = owner_cut(reader, admission.clock)

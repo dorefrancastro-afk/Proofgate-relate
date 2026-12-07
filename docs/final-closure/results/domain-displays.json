@@ -1,0 +1,18 @@
+{
+  "native_domain_receipts": {
+    "devops": "8b48af6be8a3afc95286476764bd04eb9c93892412bb7be60cff53c4e1a8afb9",
+    "document": "a561cc9528cf3a7dd58dab523e8f1009d96e18a126f2b01a80c04606efec17b6"
+  },
+  "matched_scales": [
+    100,
+    1000,
+    10000,
+    100000
+  ],
+  "native_purchase_outcomes": [
+    "CREATED",
+    "EXISTING",
+    "EXISTING"
+  ],
+  "native_purchase_receipt": "0757b633fa1cc613038f54b7f75fa7a0f03580926a263f958682a4ba69fc9039"
+}
