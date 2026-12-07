@@ -1,0 +1,71 @@
+"""Build the static browser distribution from the versioned fictional inputs."""
+from hashlib import sha256
+from pathlib import Path
+from shutil import copy2, copytree
+import json
+
+ROOT = Path(__file__).resolve().parent
+FIXTURE = ROOT.parents[1] / "pg03/fixtures"
+PACKAGE = ROOT / "node_modules/@relate/relate-wasm"
+ASSETS = ("index.html", "style.css", "app.js", "rules.js", "graph.js", "worker.js")
+
+
+def encode(value):
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
+def project():
+    path = "base/taller-norte.json"
+    raw = (FIXTURE / path).read_bytes()
+    manifest = json.loads((FIXTURE / "manifest.json").read_text())
+    record = next(row for row in manifest["files"] if row["path"] == path)
+    if record["sha256"] != sha256(raw).hexdigest():
+        raise ValueError("Fictional fixture digest changed")
+    base = json.loads(raw)
+    if base["fictional"] is not True:
+        raise ValueError("The browser demo accepts only fictional inputs")
+    scenario = next(row for row in base["sessions"] if row["session_id"] == "certificate-revocation")
+    policies = next(row for row in base["sessions"] if row["session_id"] == "policy-change")
+    (policy_event,) = policies["events"]
+    source_ids = {*scenario["initial_source_version_ids"], policy_event["source_version_id"]}
+    sources = [row for row in base["sources"] if row["source_version_id"] in source_ids
+               and (row["kind"] != "AUTHORITY" or row["data"]["actor_id"] in
+                    {"agent", "approver_a", "approver_b"})]
+    initial = source_ids.intersection(scenario["initial_source_version_ids"])
+    initial = [row["source_version_id"] for row in sources if row["source_version_id"] in initial]
+    return {
+        "version": "r3-1", "fictional": True, "fixture_sha256": record["sha256"],
+        "time": base["clock"]["t0"], "proposals": scenario["proposals"],
+        "approvals": scenario["approvals"], "sources": sources, "policy_v2": policy_event["source_version_id"],
+        "initial_source_versions": initial, "checks": base["required_checks"],
+    }
+
+
+def build():
+    version = json.loads((PACKAGE / "package.json").read_text())
+    if (version["name"], version["version"], version["license"]) != ("@relate/relate-wasm", "1.5.0", "Apache-2.0"):
+        raise ValueError("Unexpected Relate WebAssembly package")
+    dist = ROOT / "dist"
+    dist.mkdir(exist_ok=True)
+    for name in ASSETS:
+        copy2(ROOT / "src" / name, dist / name)
+    engine = dist / "relate"
+    engine.mkdir(exist_ok=True)
+    for name in ("relate.js", "relate_bg.wasm"):
+        copy2(PACKAGE / name, engine / name)
+    copytree(PACKAGE / "snippets", engine / "snippets", dirs_exist_ok=True)
+    copy2(ROOT / "RELATE-LICENSE.txt", dist / "RELATE-LICENSE.txt")
+    (dist / "inputs.json").write_text(encode(project()) + "\n", encoding="utf-8")
+    names = {*ASSETS, "inputs.json", "RELATE-LICENSE.txt", "relate/relate.js", "relate/relate_bg.wasm",
+             "relate/snippets/relate-wasm-a53e75858bb6d8c3/js/opfs.js"}
+    actual = {file.relative_to(dist).as_posix() for file in dist.rglob("*") if file.is_file()}
+    if actual - names - {"SHA256SUMS"} or names - actual:
+        raise ValueError("Distribution paths differ from the allowlist")
+    (dist / "SHA256SUMS").write_text("".join(
+        f"{sha256((dist / name).read_bytes()).hexdigest()}  {name}\n" for name in sorted(names)
+    ))
+    print(f"Built {len(names)} static resources with Relate WebAssembly 1.5.0")
+
+
+if __name__ == "__main__":
+    build()

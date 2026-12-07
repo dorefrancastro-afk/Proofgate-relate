@@ -1,0 +1,1 @@
+{"inputs":{"approvals":{"source":"native_approvals"}},"operator":{"id":"distinct_approvals","version":1},"params":{"minimum":2,"roles":["engineering","security"]},"requires":[],"rule_id":"production_approvals","selector":{"action_type":"deploy_application","environment":"production","scopes":["OPERACIONES"]},"version":1}

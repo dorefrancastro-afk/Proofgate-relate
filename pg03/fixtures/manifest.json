@@ -1,0 +1,24 @@
+{
+  "schema_version": "proofgate.fixture.manifest.v1",
+  "fixture_version": "1.0.0",
+  "source_archive_sha256": "9efe7c3571a303bd0b7d319bbbaa06df6a29a6e05dd2d7a577707534a85f2c04",
+  "bundle_canonicalization": "Concatenación por orden lexicográfico de la ruta relativa UTF-8, byte NUL y bytes exactos de cada archivo enumerado",
+  "bundle_sha256": "ec90b56a676ccff37aea34cc945a2f04a45de61f9bea60bc13eb9c4dc95a2ddd",
+  "files": [
+    {
+      "path": "base/taller-norte.json",
+      "bytes": 24725,
+      "sha256": "f1cd1aa68873d5840587601d9542da0c60ece476a94837125c3a6d69906e91ca"
+    },
+    {
+      "path": "cases/protocols.json",
+      "bytes": 30429,
+      "sha256": "6a13a12d7b3cadc06e682f7e77cab67ab445b45f97b628aa3b4f23953a191f71"
+    },
+    {
+      "path": "expected/results.json",
+      "bytes": 6096,
+      "sha256": "aceb2e4c6d895e5bc3cd13fe366ad299b178a2af1fba86e40e7d75b311677b09"
+    }
+  ]
+}

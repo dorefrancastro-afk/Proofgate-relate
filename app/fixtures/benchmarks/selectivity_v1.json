@@ -1,0 +1,13 @@
+{
+  "schema_version": "proofgate.benchmark.config.v1",
+  "protocol_version": "1.0.0",
+  "fictional": true,
+  "seed": 20261122,
+  "sizes": {"10": [1, 5, 10], "100": [5, 50, 100]},
+  "requested_selectivity_pct": [5, 50, 100],
+  "protocol_default": {"warmup": 3, "repetitions": 30},
+  "execution_profile": {"warmup": 1, "repetitions": 3},
+  "reduction_reason": "Perfil local acotado de ejecución serial en Relate full. Tres repeticiones medidas conservan una rotación completa por combinación. Percentiles exclusivamente descriptivos.",
+  "strategies": ["B1", "B2", "P"],
+  "order": "rotate_left"
+}

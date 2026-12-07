@@ -1,0 +1,1 @@
+{"inputs":{"observed":{"field":"environment","source":"evidence","type":"security_review"},"required":{"field":"environment","source":"action"}},"operator":{"id":"binding_matches","version":1},"params":{},"requires":[],"rule_id":"security_environment","selector":{"action_type":"deploy_application","scopes":["OPERACIONES"]},"version":1}

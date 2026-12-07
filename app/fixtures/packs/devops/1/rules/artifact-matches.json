@@ -1,0 +1,1 @@
+{"inputs":{"observed":{"field":"artifact_digest","source":"evidence","type":"test_report"},"required":{"field":"artifact_digest","source":"action"}},"operator":{"id":"binding_matches","version":1},"params":{},"requires":[{"id":"test_report_present","version":1}],"rule_id":"artifact_matches","selector":{"action_type":"deploy_application","scopes":["OPERACIONES"]},"version":1}

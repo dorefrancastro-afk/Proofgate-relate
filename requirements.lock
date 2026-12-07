@@ -1,0 +1,15 @@
+# ProofGate PG-18, Python 3.12, Linux x86_64. Uvicorn uses the h11 + asyncio runtime.
+annotated-doc==0.0.5
+annotated-types==0.8.0
+anyio==4.14.2
+click==8.4.2
+fastapi==0.141.1
+h11==0.16.0
+idna==3.18
+pydantic==2.13.4
+pydantic-core==2.46.4
+relate-db==1.2.0
+starlette==1.6.0
+typing-extensions==4.16.0
+typing-inspection==0.4.3
+uvicorn==0.52.1

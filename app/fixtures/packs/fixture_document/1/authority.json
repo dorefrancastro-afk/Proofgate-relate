@@ -1,0 +1,1 @@
+{"roles":{"approver":{"operations":["APPROVE","REVOKE_APPROVAL"],"scopes":["DOCUMENTS"]},"operator":{"operations":["PROPOSE","VERIFY"],"scopes":["DOCUMENTS"]},"publisher":{"operations":["PUBLISH_PACK","PUBLISH_SOURCE","REVOKE_SOURCE"],"scopes":["DOCUMENTS"]}},"scopes":["DOCUMENTS"]}

@@ -1,0 +1,1 @@
+{"inputs":{"valid_from":{"field":"valid_from","source":"evidence","type":"security_review"},"valid_to":{"field":"valid_to","source":"evidence","type":"security_review"}},"operator":{"id":"valid_at","version":1},"params":{},"requires":[],"rule_id":"security_validity","selector":{"action_type":"deploy_application","scopes":["OPERACIONES"]},"version":1}

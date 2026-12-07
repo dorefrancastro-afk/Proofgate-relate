@@ -1,0 +1,11 @@
+{
+  "name": "proofgate-relate-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "python3 -B build.py",
+    "test": "node --test tests/engine.test.mjs"
+  },
+  "dependencies": { "@relate/relate-wasm": "1.5.0" }
+}

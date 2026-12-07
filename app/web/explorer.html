@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Decision Center · ProofGate</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <link rel="stylesheet" href="/assets/explorer.css">
+  <script type="module" src="/assets/explorer.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span>ProofGate</div>
+      <p>Decision Center</p>
+      <div class="context"><span class="replay">Fictional demo</span></div>
+    </div>
+  </header>
+
+  <main class="workspace explorer" id="main" tabindex="-1">
+    <div class="page-heading">
+      <div>
+        <h1>Taller Norte</h1>
+        <p>Trace purchase orders to the evidence behind their decisions.</p>
+      </div>
+      <button class="secondary" id="new-session" type="button" hidden>New demo session</button>
+    </div>
+
+    <div class="mode-bar" id="session-summary" hidden>
+      <p><span class="connection-dot" aria-hidden="true"></span><strong id="session-mode"></strong></p>
+      <p id="execution-status"></p>
+    </div>
+    <div class="session-notice">
+      <p class="notice" id="session-status" role="status">Opening the fictional purchase-order scenario…</p>
+      <button class="secondary compact" id="retry-session" type="button" hidden>Retry session read</button>
+    </div>
+
+    <div id="workspace" hidden>
+      <div class="board-grid">
+        <div class="inventory">
+          <section class="panel" aria-labelledby="source-heading">
+            <div class="panel-heading">
+              <div>
+                <h2 id="source-heading">Explore sources</h2>
+                <p>Find orders that depend on a certificate or policy version.</p>
+              </div>
+            </div>
+
+            <form id="source-form" class="change-controls source-controls">
+              <div>
+                <label for="source-picker">Source</label>
+                <select id="source-picker" required></select>
+              </div>
+              <div>
+                <label for="version-picker">Source version</label>
+                <select id="version-picker" required></select>
+              </div>
+              <button id="explore-source" type="submit">Explore dependencies</button>
+            </form>
+
+            <div id="source-result" class="source-result">
+              <p id="impact-status" class="notice" role="status"></p>
+              <div id="impact-result" class="impact-summary"></div>
+            </div>
+
+            <div id="change-area" class="change-area" hidden>
+              <button class="secondary" id="open-change" type="button"></button>
+              <p id="change-notice" class="notice" role="status"></p>
+            </div>
+            <div id="renewal-area" class="change-area" hidden>
+              <button class="secondary" id="replace-certificate" type="button">Renew Alfa and review affected orders</button>
+              <p id="replacement-status" class="notice" role="status"></p>
+            </div>
+            <details id="event-history" class="source-record" hidden>
+              <summary>Evidence change history</summary>
+              <div id="event-list"></div>
+              <p id="event-status" class="notice" role="status"></p>
+              <div id="event-detail"></div>
+            </details>
+          </section>
+
+          <section class="panel orders" aria-labelledby="orders-heading">
+            <div class="panel-heading">
+              <div>
+                <h2 id="orders-heading" tabindex="-1">Purchase orders</h2>
+                <p id="orders-note">Open an order to inspect its recorded decision.</p>
+              </div>
+              <span class="order-count" id="order-count"></span>
+            </div>
+            <div class="table-wrap">
+              <table aria-labelledby="orders-heading" role="table">
+                <thead role="rowgroup"><tr role="row">
+                  <th scope="col" role="columnheader">Order</th>
+                  <th scope="col" role="columnheader">Scope</th>
+                  <th scope="col" role="columnheader" class="money">Amount (USD)</th>
+                  <th scope="col" role="columnheader">Initial decision</th>
+                  <th scope="col" role="columnheader" id="current-column" hidden>Recorded now</th>
+                </tr></thead>
+                <tbody id="orders" role="rowgroup"></tbody>
+              </table>
+            </div>
+            <ul id="order-totals" class="order-totals" aria-label="Recorded order totals" hidden></ul>
+            <details id="business-comparison" class="source-record" hidden>
+              <summary>Compare fictional strategies</summary>
+              <div id="comparison-result"></div>
+            </details>
+          </section>
+        </div>
+
+        <section class="panel decision explorer-inspector" aria-labelledby="detail-heading">
+          <div class="panel-heading">
+            <div>
+              <h2 id="detail-heading" tabindex="-1">Decision detail</h2>
+              <p id="detail-subtitle">Select a purchase order to inspect its evidence.</p>
+            </div>
+            <button class="order-link back-to-orders" id="back-to-orders" type="button" hidden>Back to orders</button>
+          </div>
+          <p id="detail-status" class="notice detail-status" role="status" hidden></p>
+          <div id="order-summary" class="decision-body"></div>
+          <div id="order-dependencies" class="path-area"></div>
+          <div id="order-history" class="decision-body"></div>
+        </section>
+      </div>
+
+      <details id="session-provenance" class="session-provenance">
+        <summary>Session and record provenance</summary>
+        <div id="session-record"></div>
+      </details>
+    </div>
+
+    <dialog id="change-dialog" aria-labelledby="change-heading" aria-describedby="change-description">
+      <h2 id="change-heading"></h2>
+      <p id="change-description"></p>
+      <form method="dialog">
+        <button class="secondary" value="cancel" autofocus>Cancel</button>
+        <button id="confirm-change" value="apply">Apply change</button>
+      </form>
+    </dialog>
+
+    <noscript><p class="notice">Enable JavaScript to open the Decision Center.</p></noscript>
+  </main>
+</body>
+</html>

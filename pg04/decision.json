@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "stage": "PG-04",
+  "checked_on_utc": "2026-11-23",
+  "recommended": {
+    "status": "PROPOSED",
+    "provider": "Anthropic",
+    "model": "claude-haiku-5-5",
+    "api_version": "2026-10-21",
+    "standard_usd_per_million": {"input": "0.10", "output": "0.50"},
+    "long_context_usd_per_million": {"input": "0.50", "output": "2.50"},
+    "standard_max_input_tokens": 100000,
+    "source": "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
+  },
+  "alternative": {
+    "status": "PROPOSED",
+    "provider": "OpenAI",
+    "model": "gpt-6-luna",
+    "standard_usd_per_million": {"input": "0.10", "output": "0.50", "cache_write": "0.125"},
+    "source": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+  },
+  "replay": {"status": "CONFIRMED", "inference_calls": 0, "inference_usd": "0.00", "evidence": "../pg15-16/README.md"},
+  "limits": {
+    "max_runs": 8,
+    "max_active_runs": 1,
+    "max_generations_per_run": 3,
+    "max_tools_per_run": 12,
+    "max_seconds_per_run": 60,
+    "max_token_counts_per_generation": 1,
+    "max_estimated_input_tokens": 12000,
+    "reserved_input_tokens": 16000,
+    "max_output_tokens_including_reasoning": 4096,
+    "max_automatic_retries": 0,
+    "fallback_enabled": false,
+    "max_generations_total": 24
+  },
+  "budget": {
+    "status": "BLOCKED",
+    "standard_usd_per_generation": "0.003648",
+    "standard_usd_per_run": "0.010944",
+    "standard_usd_total": "0.087552",
+    "conservative_usd_total": "0.437760",
+    "alternative_usd_total_with_cache_writes": "0.097152",
+    "proposed_usd_ceiling_total": "1.00",
+    "authorized_usd_ceiling": null,
+    "observed_pg04_usd": "0.00"
+  },
+  "access": {"status": "BLOCKED", "credential_received": false, "account_access_verified": false, "observed_inference_calls": 0},
+  "consumers_blocked": ["PG-17 connected", "AT31"]
+}

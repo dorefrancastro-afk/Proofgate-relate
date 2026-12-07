@@ -1,0 +1,1 @@
+{"inputs":{"observed":{"field":"approved","source":"evidence","type":"security_review"}},"operator":{"id":"state_in","version":1},"params":{"allowed":[true]},"requires":[],"rule_id":"security_approved","selector":{"action_type":"deploy_application","scopes":["OPERACIONES"]},"version":1}

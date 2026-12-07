@@ -1,0 +1,8 @@
+# Preserve the recorded bytes of sealed fixture, runtime and packaging sources.
+/app/** -text
+/pg03/** -text
+/pg04/** -text
+/provenance/** -text
+/packaging/** -text
+/requirements.lock -text
+/vendor/** -text

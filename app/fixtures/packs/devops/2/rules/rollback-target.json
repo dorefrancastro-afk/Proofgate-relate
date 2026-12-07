@@ -1,0 +1,1 @@
+{"inputs":{"observed":{"field":"target","source":"evidence","type":"rollback_plan"},"required":{"field":"target","source":"action"}},"operator":{"id":"binding_matches","version":1},"params":{},"requires":[],"rule_id":"rollback_target","selector":{"action_type":"deploy_application","scopes":["OPERACIONES"]},"version":1}

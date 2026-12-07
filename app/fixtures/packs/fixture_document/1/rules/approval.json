@@ -1,0 +1,1 @@
+{"inputs":{"approvals":{"source":"native_approvals"}},"operator":{"id":"distinct_approvals","version":1},"params":{"minimum":1,"roles":["approver"]},"requires":[],"rule_id":"reviewer_intent","selector":{"action_type":"verify_publication","scopes":["DOCUMENTS"]},"version":1}

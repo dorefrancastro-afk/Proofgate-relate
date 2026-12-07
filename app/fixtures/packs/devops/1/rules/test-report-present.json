@@ -1,0 +1,1 @@
+{"inputs":{"value":{"field":"report_id","source":"evidence","type":"test_report"}},"operator":{"id":"exists","version":1},"params":{},"requires":[],"rule_id":"test_report_present","selector":{"action_type":"deploy_application","scopes":["OPERACIONES"]},"version":1}

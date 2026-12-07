@@ -1,0 +1,232 @@
+{
+  "schema_version": "proofgate.fixture.expected.v1",
+  "fixture_version": "1.0.0",
+  "observations": {
+    "baseline": {
+      "session_id": "policy-change",
+      "at": "t0",
+      "statuses": {
+        "OC101": "VALIDATED",
+        "OC102": "VALIDATED",
+        "OC103": "VALIDATED",
+        "OC104": "VALIDATED"
+      },
+      "explanation": "V1 y SERVICIOS requieren una aprobación en los cuatro importes, con evidencia vigente y completa."
+    },
+    "v2-pending": {
+      "session_id": "policy-change",
+      "at": "t1",
+      "impacted_order_ids": [
+        "OC101",
+        "OC102",
+        "OC104"
+      ],
+      "coverage": "COMPLETE",
+      "statuses": {
+        "OC101": "REVIEW_REQUIRED",
+        "OC102": "REVIEW_REQUIRED",
+        "OC103": "VALIDATED",
+        "OC104": "REVIEW_REQUIRED"
+      },
+      "explanation": "Cambió el registro de OPERACIONES y las tres acciones se vuelven candidatas; SERVICIOS conserva su decisión."
+    },
+    "v2-revalidated": {
+      "session_id": "policy-change",
+      "at": "t1",
+      "statuses": {
+        "OC101": "BLOCKED",
+        "OC102": "VALIDATED",
+        "OC103": "VALIDATED",
+        "OC104": "VALIDATED"
+      },
+      "approval_counts_required": {
+        "OC101": 2,
+        "OC102": 1,
+        "OC103": 1,
+        "OC104": 1
+      },
+      "reason_codes_required": {
+        "OC101": [
+          "APPROVAL_REQUIRED"
+        ]
+      },
+      "explanation": "45000 supera 40000 y solo hay una identidad válida; 25000 y 38000 no lo superan. OC103 queda fuera de la revalidación selectiva."
+    },
+    "alfa-pending": {
+      "session_id": "certificate-revocation",
+      "at": "t2",
+      "coverage": "COMPLETE",
+      "impacted_order_ids": [
+        "OC101",
+        "OC104"
+      ],
+      "required_dependency_path": [
+        "Action",
+        "VERIFIED_BY",
+        "Decision",
+        "DEPENDS_ON",
+        "CheckResult:quote",
+        "DEPENDS_ON",
+        "CheckResult:supplier_eligibility",
+        "DEPENDS_ON",
+        "CERT ALFA"
+      ],
+      "statuses": {
+        "OC101": "REVIEW_REQUIRED",
+        "OC102": "VALIDATED",
+        "OC103": "VALIDATED",
+        "OC104": "REVIEW_REQUIRED"
+      },
+      "explanation": "Las dos cotizaciones de Alfa usan la misma elegibilidad y certificado; Beta y Gamma tienen otras fuentes."
+    },
+    "alfa-revalidated": {
+      "session_id": "certificate-revocation",
+      "at": "t2",
+      "statuses": {
+        "OC101": "BLOCKED",
+        "OC102": "VALIDATED",
+        "OC103": "VALIDATED",
+        "OC104": "BLOCKED"
+      },
+      "reason_codes_required": {
+        "OC101": [
+          "CERTIFICATE_REVOKED"
+        ],
+        "OC104": [
+          "CERTIFICATE_REVOKED"
+        ]
+      },
+      "explanation": "Ambas acciones de Alfa siguen pendientes y la revocación aplicable invalida un requisito obligatorio."
+    },
+    "multi-line": {
+      "session_id": "multi-line",
+      "at": "t0",
+      "statuses": {
+        "OC102": "VALIDATED"
+      },
+      "explanation": "2 × 10000 + 5000 = 25000. Su cotización y aprobación corresponden a la revisión propia; el hash difiere de una sola partida."
+    }
+  },
+  "thresholds": [
+    {
+      "policy_version_id": "policy-operations-v2",
+      "amount_cents": 40000,
+      "approvals_required": 1,
+      "outcome_with_one": "VALIDATED",
+      "justification": "Igual a 40000."
+    },
+    {
+      "policy_version_id": "policy-operations-v2",
+      "amount_cents": 40001,
+      "approvals_required": 2,
+      "outcome_with_one": "BLOCKED",
+      "justification": "Supera 40000 por un centavo."
+    },
+    {
+      "policy_version_id": "policy-operations-v1",
+      "amount_cents": 50000,
+      "approvals_required": 1,
+      "outcome_with_one": "VALIDATED",
+      "justification": "Igual a 50000."
+    },
+    {
+      "policy_version_id": "policy-operations-v1",
+      "amount_cents": 50001,
+      "approvals_required": 2,
+      "outcome_with_one": "BLOCKED",
+      "justification": "Supera 50000 por un centavo."
+    }
+  ],
+  "aggregation": [
+    {
+      "id": "all-pass",
+      "checks": [
+        "PASS"
+      ],
+      "pending_change": false,
+      "coverage_complete": true,
+      "status": "VALIDATED"
+    },
+    {
+      "id": "approval-shortfall",
+      "checks": [
+        "PASS",
+        "FAIL"
+      ],
+      "pending_change": false,
+      "coverage_complete": true,
+      "status": "BLOCKED"
+    },
+    {
+      "id": "approval-unreadable",
+      "checks": [
+        "PASS",
+        "UNKNOWN"
+      ],
+      "pending_change": false,
+      "coverage_complete": false,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "pending-change",
+      "checks": [
+        "PASS"
+      ],
+      "pending_change": true,
+      "coverage_complete": true,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "incomplete-coverage",
+      "checks": [
+        "PASS"
+      ],
+      "pending_change": false,
+      "coverage_complete": false,
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "id": "revoked-cert-unreadable-quote",
+      "checks": [
+        "FAIL",
+        "UNKNOWN"
+      ],
+      "pending_change": false,
+      "coverage_complete": false,
+      "status": "BLOCKED",
+      "required_reasons": [
+        "CERTIFICATE_REVOKED",
+        "EVIDENCE_MISSING"
+      ]
+    }
+  ],
+  "stable_equality": {
+    "same_inputs": [
+      "fixture_version",
+      "session-relative order and action revision",
+      "payload_hash",
+      "effective_at",
+      "knowledge_cutoff_sequence",
+      "evaluation principal/operation/authority",
+      "evaluator/rule contract version"
+    ],
+    "same_results": [
+      "status",
+      "check outcomes and required/observed values",
+      "reason codes",
+      "coverage",
+      "policy and scope revisions",
+      "evidence version identities",
+      "authorization dependencies by typed path",
+      "historical and receipt invariants"
+    ],
+    "normalize": [
+      "runtime IDs to fixture or historical counterparts",
+      "unordered sets to consistent order"
+    ],
+    "operational_metrics": [
+      "check reuse provenance/counts",
+      "latency"
+    ]
+  }
+}

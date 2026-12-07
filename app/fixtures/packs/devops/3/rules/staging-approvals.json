@@ -1,0 +1,1 @@
+{"inputs":{"approvals":{"source":"native_approvals"}},"operator":{"id":"distinct_approvals","version":1},"params":{"minimum":1,"roles":["engineering"]},"requires":[],"rule_id":"staging_approvals","selector":{"action_type":"deploy_application","environment":"staging","scopes":["OPERACIONES"]},"version":1}

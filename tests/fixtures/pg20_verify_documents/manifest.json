@@ -1,0 +1,1 @@
+{"files":[{"path":"verification.json","sha256":"90a84fa0e979751d148800a88b26dc671eb54fb8b87e232c5e62f8ea0183905f","size_bytes":492},{"path":"verify-header.json","sha256":"3ff4cbe5e6e212f8da0f6bc9bfd4527a7c90155121af37826eb59d4865e43cd9","size_bytes":1111}],"record_kind":"HISTORICAL_VERIFY_DOCUMENTS","schema_version":"proofgate.evidence.v2.verify-documents.1"}

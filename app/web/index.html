@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>ProofGate · Decision review</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script type="module" src="/assets/ui.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to orders</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand"><span class="brand-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>ProofGate</span></div>
+      <p>Decision review</p>
+      <div class="context"><span class="replay">Replay</span><span>Fictional purchasing</span></div>
+    </div>
+  </header>
+  <main id="main" tabindex="-1" class="workspace">
+    <section class="page-heading" aria-labelledby="page-title">
+      <div><h1 id="page-title">Taller Norte</h1><p>Purchase orders and their underlying evidence.</p></div>
+      <form id="identity-form" class="identity">
+        <div><label for="demo-identity">Demo identity</label>
+          <select id="demo-identity" disabled>
+            <option value="reviewer">Reviewer</option><option value="operator">Operator</option>
+            <option value="publisher">Publisher</option><option value="approver_a">Approver A</option>
+            <option value="approver_b">Approver B</option><option value="agent">Agent</option>
+          </select>
+        </div>
+        <button id="apply-identity" class="secondary" type="submit" disabled>Switch</button>
+      </form>
+    </section>
+    <div class="mode-bar">
+      <p><span class="connection-dot" aria-hidden="true"></span><span id="session-label">Opening local session…</span></p>
+      <p id="connected-status">Connected agent · Unavailable</p>
+    </div>
+    <div class="notice" id="status-message" role="status" aria-live="polite">Loading the decision board…</div>
+    <div class="board-grid">
+      <div class="inventory">
+        <section class="panel orders" aria-labelledby="orders-heading">
+          <div class="panel-heading"><div><h2 id="orders-heading">Orders</h2><p id="order-notes">Waiting for the local API.</p></div><button id="refresh-orders" class="secondary compact" type="button" disabled>Refresh</button></div>
+          <div id="scenario-buttons" class="toolbar">
+            <button id="review-baseline" type="button" hidden>Verify baseline</button>
+            <button id="publish-policy" type="button" hidden>Publish policy V2</button>
+            <button id="revalidate-affected" type="button" hidden>Verify impacted orders</button>
+            <button id="revoke-certificate" type="button" class="secondary" hidden>Revoke CERT ALFA</button>
+            <details class="scenario-options" id="scenario-controls" hidden>
+              <summary>Scenario controls</summary>
+              <div class="scenario-list">
+                <p>New agent runs are unavailable through the local API.</p>
+                <p>Preparing a sample adds a fifth order. Reset to return to the four-order comparison.</p>
+                <button id="reset-policy" class="secondary" type="button">Reset to policy scenario</button>
+                <button id="reset-certificate" class="secondary" type="button">Reset to certificate scenario</button>
+                <button id="prepare-proposal" class="secondary" type="button" hidden>Prepare sample proposal</button>
+              </div>
+            </details>
+          </div>
+          <div class="table-wrap">
+            <table aria-label="Fictional purchase orders">
+              <thead><tr><th scope="col">Order</th><th scope="col">Scope</th><th scope="col" class="money">Amount (USD)</th><th scope="col">Decision</th></tr></thead>
+              <tbody id="order-list"></tbody>
+            </table>
+          </div>
+        </section>
+        <section class="panel changes" aria-labelledby="changes-heading">
+          <div class="panel-heading"><div><h2 id="changes-heading">Changes and impact</h2><p id="impact-hint">Choose a recorded change to inspect its impact.</p></div></div>
+          <div class="change-controls"><label for="change-picker">Recorded change</label><select id="change-picker" disabled><option value="">Select a change</option></select>
+            <button id="older-changes" type="button" aria-describedby="change-page-status" disabled>Older changes</button></div>
+          <p id="change-page-status" role="status"></p>
+          <div id="impact-summary" class="impact-summary" aria-live="polite"></div>
+          <div id="impact-paths" class="path-area"></div>
+        </section>
+      </div>
+      <aside class="inspector" aria-label="Selected order and experiment">
+        <section class="panel decision" id="decision-detail" aria-labelledby="detail-heading">
+          <div class="panel-heading"><div><h2 id="detail-heading">Decision detail</h2><p id="detail-meta">Select an order to review its decision.</p></div></div>
+          <div id="decision-body" class="decision-body"></div>
+          <div id="decision-actions" class="toolbar">
+            <button id="verify-order" type="button" hidden>Verify order</button>
+            <button id="approve-order" type="button" hidden>Add demo approval</button>
+            <button id="execute-order" type="button" hidden>Execute simulation</button>
+            <button id="cancel-order" class="secondary" type="button" hidden>Cancel action</button>
+            <button id="acknowledge-revision" class="secondary" type="button" hidden>Review current revision</button>
+            <button id="reconcile-execution" class="secondary" type="button" hidden>Check recorded result</button>
+            <button id="retry-execution" type="button" hidden>Retry same attempt</button>
+          </div>
+          <div id="evidence-paths" class="path-area"></div>
+        </section>
+        <section class="panel experiment" aria-labelledby="experiments-heading">
+          <div class="panel-heading"><div><h2 id="experiments-heading">Experiment</h2><p id="experiments">Loading measurement status…</p></div></div>
+        </section>
+      </aside>
+    </div>
+  </main>
+  <noscript><p class="notice">Enable JavaScript to load the local decision board.</p></noscript>
+</body>
+</html>

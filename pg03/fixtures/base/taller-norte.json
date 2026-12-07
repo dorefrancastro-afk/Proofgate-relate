@@ -1,0 +1,778 @@
+{
+  "schema_version": "proofgate.fixture.base.v1",
+  "fixture_version": "1.0.0",
+  "fictional": true,
+  "organization": "Taller Norte",
+  "clock": {
+    "t0": "2026-11-22T12:00:00Z",
+    "t1": "2026-11-22T12:01:00Z",
+    "t2": "2026-11-22T12:02:00Z"
+  },
+  "required_checks": [
+    "policy",
+    "distinct_approvals",
+    "quote",
+    "supplier",
+    "certificate"
+  ],
+  "scope_registries": [
+    {
+      "scope_id": "OPERACIONES",
+      "scope_revision_id": "scope-operations-r1",
+      "policy_version_id": "policy-operations-v1"
+    },
+    {
+      "scope_id": "OPERACIONES",
+      "scope_revision_id": "scope-operations-r2",
+      "policy_version_id": "policy-operations-v2"
+    },
+    {
+      "scope_id": "SERVICIOS",
+      "scope_revision_id": "scope-services-r1",
+      "policy_version_id": "policy-services-v1"
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "policy-operations",
+      "source_version_id": "policy-operations-v1",
+      "kind": "POLICY",
+      "valid_from": "2026-11-21T12:00:00Z",
+      "valid_to": null,
+      "data": {
+        "scope_id": "OPERACIONES",
+        "second_approval_above_cents": 50000
+      }
+    },
+    {
+      "source_id": "policy-operations",
+      "source_version_id": "policy-operations-v2",
+      "kind": "POLICY",
+      "valid_from": "2026-11-22T12:01:00Z",
+      "valid_to": null,
+      "data": {
+        "scope_id": "OPERACIONES",
+        "second_approval_above_cents": 40000
+      }
+    },
+    {
+      "source_id": "policy-services",
+      "source_version_id": "policy-services-v1",
+      "kind": "POLICY",
+      "valid_from": "2026-11-21T12:00:00Z",
+      "valid_to": null,
+      "data": {
+        "scope_id": "SERVICIOS",
+        "second_approval_above_cents": 50000
+      }
+    },
+    {
+      "source_id": "supplier-a",
+      "source_version_id": "supplier-a-v1",
+      "kind": "SUPPLIER",
+      "valid_from": "2026-11-21T12:00:00Z",
+      "valid_to": "2026-11-23T12:00:00Z",
+      "data": {
+        "display_name": "Alfa",
+        "enabled": true,
+        "certificate_source_id": "certificate-supplier-a"
+      }
+    },
+    {
+      "source_id": "certificate-supplier-a",
+      "source_version_id": "certificate-supplier-a-v1",
+      "kind": "CERTIFICATE",
+      "valid_from": "2026-11-21T12:00:00Z",
+      "valid_to": "2026-11-23T12:00:00Z",
+      "data": {
+        "display_name": "CERT ALFA",
+        "supplier_id": "supplier-a"
+      }
+    },
+    {
+      "source_id": "supplier-b",
+      "source_version_id": "supplier-b-v1",
+      "kind": "SUPPLIER",
+      "valid_from": "2026-11-21T12:00:00Z",
+      "valid_to": "2026-11-23T12:00:00Z",
+      "data": {
+        "display_name": "Beta",
+        "enabled": true,
+        "certificate_source_id": "certificate-supplier-b"
+      }
+    },
+    {
+      "source_id": "certificate-supplier-b",
+      "source_version_id": "certificate-supplier-b-v1",
+      "kind": "CERTIFICATE",
+      "valid_from": "2026-11-21T12:00:00Z",
+      "valid_to": "2026-11-23T12:00:00Z",
+      "data": {
+        "display_name": "CERT BETA",
+        "supplier_id": "supplier-b"
+      }
+    },
+    {
+      "source_id": "supplier-c",
+      "source_version_id": "supplier-c-v1",
+      "kind": "SUPPLIER",
+      "valid_from": "2026-11-21T12:00:00Z",
+      "valid_to": "2026-11-23T12:00:00Z",
+      "data": {
+        "display_name": "Gamma",
+        "enabled": true,
+        "certificate_source_id": "certificate-supplier-c"
+      }
+    },
+    {
+      "source_id": "certificate-supplier-c",
+      "source_version_id": "certificate-supplier-c-v1",
+      "kind": "CERTIFICATE",
+      "valid_from": "2026-11-21T12:00:00Z",
+      "valid_to": "2026-11-23T12:00:00Z",
+      "data": {
+        "display_name": "CERT GAMMA",
+        "supplier_id": "supplier-c"
+      }
+    },
+    {
+      "source_id": "authority-agent",
+      "source_version_id": "authority-agent-v1",
+      "kind": "AUTHORITY",
+      "valid_from": "2026-11-21T12:00:00Z",
+      "valid_to": null,
+      "data": {
+        "actor_id": "agent",
+        "operations": [
+          "READ",
+          "PROPOSE",
+          "VERIFY"
+        ]
+      }
+    },
+    {
+      "source_id": "authority-operator",
+      "source_version_id": "authority-operator-v1",
+      "kind": "AUTHORITY",
+      "valid_from": "2026-11-21T12:00:00Z",
+      "valid_to": null,
+      "data": {
+        "actor_id": "operator",
+        "operations": [
+          "PROPOSE",
+          "REPLACE",
+          "VERIFY",
+          "EXECUTE",
+          "CANCEL",
+          "RESET_SCENARIO"
+        ]
+      }
+    },
+    {
+      "source_id": "authority-approver_a",
+      "source_version_id": "authority-approver_a-v1",
+      "kind": "AUTHORITY",
+      "valid_from": "2026-11-21T12:00:00Z",
+      "valid_to": null,
+      "data": {
+        "actor_id": "approver_a",
+        "operations": [
+          "APPROVE",
+          "REVOKE_APPROVAL"
+        ]
+      }
+    },
+    {
+      "source_id": "authority-approver_b",
+      "source_version_id": "authority-approver_b-v1",
+      "kind": "AUTHORITY",
+      "valid_from": "2026-11-21T12:00:00Z",
+      "valid_to": null,
+      "data": {
+        "actor_id": "approver_b",
+        "operations": [
+          "APPROVE",
+          "REVOKE_APPROVAL"
+        ]
+      }
+    },
+    {
+      "source_id": "authority-publisher",
+      "source_version_id": "authority-publisher-v1",
+      "kind": "AUTHORITY",
+      "valid_from": "2026-11-21T12:00:00Z",
+      "valid_to": null,
+      "data": {
+        "actor_id": "publisher",
+        "operations": [
+          "PUBLISH_SOURCE",
+          "REVOKE_SOURCE",
+          "REVOKE_AUTHORITY"
+        ]
+      }
+    },
+    {
+      "source_id": "authority-reviewer",
+      "source_version_id": "authority-reviewer-v1",
+      "kind": "AUTHORITY",
+      "valid_from": "2026-11-21T12:00:00Z",
+      "valid_to": null,
+      "data": {
+        "actor_id": "reviewer",
+        "operations": [
+          "READ",
+          "EXPORT"
+        ]
+      }
+    },
+    {
+      "source_id": "quote-OC101-base",
+      "source_version_id": "quote-OC101-base-v1",
+      "kind": "QUOTE",
+      "valid_from": "2026-11-21T12:00:00Z",
+      "valid_to": "2026-11-23T12:00:00Z",
+      "data": {
+        "supplier_id": "supplier-a",
+        "currency": "USD",
+        "lines": [
+          {
+            "line_id": "item-1",
+            "description": "Insumo industrial ficticio",
+            "quantity": 1,
+            "unit_price_cents": 45000
+          }
+        ],
+        "amount_cents": 45000
+      }
+    },
+    {
+      "source_id": "quote-OC102-base",
+      "source_version_id": "quote-OC102-base-v1",
+      "kind": "QUOTE",
+      "valid_from": "2026-11-21T12:00:00Z",
+      "valid_to": "2026-11-23T12:00:00Z",
+      "data": {
+        "supplier_id": "supplier-b",
+        "currency": "USD",
+        "lines": [
+          {
+            "line_id": "item-1",
+            "description": "Insumo industrial ficticio",
+            "quantity": 1,
+            "unit_price_cents": 25000
+          }
+        ],
+        "amount_cents": 25000
+      }
+    },
+    {
+      "source_id": "quote-OC103-base",
+      "source_version_id": "quote-OC103-base-v1",
+      "kind": "QUOTE",
+      "valid_from": "2026-11-21T12:00:00Z",
+      "valid_to": "2026-11-23T12:00:00Z",
+      "data": {
+        "supplier_id": "supplier-c",
+        "currency": "USD",
+        "lines": [
+          {
+            "line_id": "item-1",
+            "description": "Insumo industrial ficticio",
+            "quantity": 1,
+            "unit_price_cents": 30000
+          }
+        ],
+        "amount_cents": 30000
+      }
+    },
+    {
+      "source_id": "quote-OC104-base",
+      "source_version_id": "quote-OC104-base-v1",
+      "kind": "QUOTE",
+      "valid_from": "2026-11-21T12:00:00Z",
+      "valid_to": "2026-11-23T12:00:00Z",
+      "data": {
+        "supplier_id": "supplier-a",
+        "currency": "USD",
+        "lines": [
+          {
+            "line_id": "item-1",
+            "description": "Insumo industrial ficticio",
+            "quantity": 1,
+            "unit_price_cents": 38000
+          }
+        ],
+        "amount_cents": 38000
+      }
+    },
+    {
+      "source_id": "quote-OC102-multi",
+      "source_version_id": "quote-OC102-multi-v1",
+      "kind": "QUOTE",
+      "valid_from": "2026-11-21T12:00:00Z",
+      "valid_to": "2026-11-23T12:00:00Z",
+      "data": {
+        "supplier_id": "supplier-b",
+        "currency": "USD",
+        "lines": [
+          {
+            "line_id": "item-1",
+            "description": "Válvula ficticia",
+            "quantity": 2,
+            "unit_price_cents": 10000
+          },
+          {
+            "line_id": "item-2",
+            "description": "Soporte ficticio",
+            "quantity": 1,
+            "unit_price_cents": 5000
+          }
+        ],
+        "amount_cents": 25000
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "session_id": "policy-change",
+      "proposals": [
+        {
+          "proposal_id": "proposal-policy-change-OC101",
+          "action_id": "action-policy-change-OC101",
+          "action_revision": 1,
+          "display_id": "OC-101",
+          "payload": {
+            "schema_version": "proofgate.purchase.v1",
+            "order_id": "OC101",
+            "scope_id": "OPERACIONES",
+            "supplier_id": "supplier-a",
+            "quote_version_id": "quote-OC101-base-v1",
+            "currency": "USD",
+            "lines": [
+              {
+                "line_id": "item-1",
+                "description": "Insumo industrial ficticio",
+                "quantity": 1,
+                "unit_price_cents": 45000
+              }
+            ],
+            "amount_cents": 45000
+          },
+          "payload_hash": "7f3cb04f361204ef1d20b84cca5997644678052a6712d377d91ee721b449adf9"
+        },
+        {
+          "proposal_id": "proposal-policy-change-OC102",
+          "action_id": "action-policy-change-OC102",
+          "action_revision": 1,
+          "display_id": "OC-102",
+          "payload": {
+            "schema_version": "proofgate.purchase.v1",
+            "order_id": "OC102",
+            "scope_id": "OPERACIONES",
+            "supplier_id": "supplier-b",
+            "quote_version_id": "quote-OC102-base-v1",
+            "currency": "USD",
+            "lines": [
+              {
+                "line_id": "item-1",
+                "description": "Insumo industrial ficticio",
+                "quantity": 1,
+                "unit_price_cents": 25000
+              }
+            ],
+            "amount_cents": 25000
+          },
+          "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e"
+        },
+        {
+          "proposal_id": "proposal-policy-change-OC103",
+          "action_id": "action-policy-change-OC103",
+          "action_revision": 1,
+          "display_id": "OC-103",
+          "payload": {
+            "schema_version": "proofgate.purchase.v1",
+            "order_id": "OC103",
+            "scope_id": "SERVICIOS",
+            "supplier_id": "supplier-c",
+            "quote_version_id": "quote-OC103-base-v1",
+            "currency": "USD",
+            "lines": [
+              {
+                "line_id": "item-1",
+                "description": "Insumo industrial ficticio",
+                "quantity": 1,
+                "unit_price_cents": 30000
+              }
+            ],
+            "amount_cents": 30000
+          },
+          "payload_hash": "6becb6472a066323928eefef6e173acb1a738881fff1f27690812789c8c0430c"
+        },
+        {
+          "proposal_id": "proposal-policy-change-OC104",
+          "action_id": "action-policy-change-OC104",
+          "action_revision": 1,
+          "display_id": "OC-104",
+          "payload": {
+            "schema_version": "proofgate.purchase.v1",
+            "order_id": "OC104",
+            "scope_id": "OPERACIONES",
+            "supplier_id": "supplier-a",
+            "quote_version_id": "quote-OC104-base-v1",
+            "currency": "USD",
+            "lines": [
+              {
+                "line_id": "item-1",
+                "description": "Insumo industrial ficticio",
+                "quantity": 1,
+                "unit_price_cents": 38000
+              }
+            ],
+            "amount_cents": 38000
+          },
+          "payload_hash": "61a842282c55fb45e286d1c8fb70ceb7913e0d94e395c2d8d6fe0607aa1c72e5"
+        }
+      ],
+      "approvals": [
+        {
+          "approval_id": "approval-policy-change-OC101-a",
+          "actor_id": "approver_a",
+          "authority_version_id": "authority-approver_a-v1",
+          "proposal_id": "proposal-policy-change-OC101",
+          "action_revision": 1,
+          "payload_hash": "7f3cb04f361204ef1d20b84cca5997644678052a6712d377d91ee721b449adf9",
+          "intent": "APPROVE",
+          "valid_from": "2026-11-21T12:00:00Z",
+          "valid_to": null,
+          "record_knowledge_cutoff_from": "durable_approval_creation"
+        },
+        {
+          "approval_id": "approval-policy-change-OC102-a",
+          "actor_id": "approver_a",
+          "authority_version_id": "authority-approver_a-v1",
+          "proposal_id": "proposal-policy-change-OC102",
+          "action_revision": 1,
+          "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+          "intent": "APPROVE",
+          "valid_from": "2026-11-21T12:00:00Z",
+          "valid_to": null,
+          "record_knowledge_cutoff_from": "durable_approval_creation"
+        },
+        {
+          "approval_id": "approval-policy-change-OC103-a",
+          "actor_id": "approver_a",
+          "authority_version_id": "authority-approver_a-v1",
+          "proposal_id": "proposal-policy-change-OC103",
+          "action_revision": 1,
+          "payload_hash": "6becb6472a066323928eefef6e173acb1a738881fff1f27690812789c8c0430c",
+          "intent": "APPROVE",
+          "valid_from": "2026-11-21T12:00:00Z",
+          "valid_to": null,
+          "record_knowledge_cutoff_from": "durable_approval_creation"
+        },
+        {
+          "approval_id": "approval-policy-change-OC104-a",
+          "actor_id": "approver_a",
+          "authority_version_id": "authority-approver_a-v1",
+          "proposal_id": "proposal-policy-change-OC104",
+          "action_revision": 1,
+          "payload_hash": "61a842282c55fb45e286d1c8fb70ceb7913e0d94e395c2d8d6fe0607aa1c72e5",
+          "intent": "APPROVE",
+          "valid_from": "2026-11-21T12:00:00Z",
+          "valid_to": null,
+          "record_knowledge_cutoff_from": "durable_approval_creation"
+        }
+      ],
+      "initial_scope_revision_ids": [
+        "scope-operations-r1",
+        "scope-services-r1"
+      ],
+      "initial_source_version_ids": [
+        "policy-operations-v1",
+        "policy-services-v1",
+        "supplier-a-v1",
+        "certificate-supplier-a-v1",
+        "supplier-b-v1",
+        "certificate-supplier-b-v1",
+        "supplier-c-v1",
+        "certificate-supplier-c-v1",
+        "authority-agent-v1",
+        "authority-operator-v1",
+        "authority-approver_a-v1",
+        "authority-approver_b-v1",
+        "authority-publisher-v1",
+        "authority-reviewer-v1",
+        "quote-OC101-base-v1",
+        "quote-OC102-base-v1",
+        "quote-OC103-base-v1",
+        "quote-OC104-base-v1"
+      ],
+      "events": [
+        {
+          "event_id": "event-policy-publish-v2",
+          "command": "PUBLISH_SOURCE",
+          "principal_id": "publisher",
+          "effective_at": "2026-11-22T12:01:00Z",
+          "source_version_id": "policy-operations-v2",
+          "supersedes_version_id": "policy-operations-v1",
+          "scope_revision_id": "scope-operations-r2"
+        }
+      ]
+    },
+    {
+      "session_id": "certificate-revocation",
+      "proposals": [
+        {
+          "proposal_id": "proposal-certificate-revocation-OC101",
+          "action_id": "action-certificate-revocation-OC101",
+          "action_revision": 1,
+          "display_id": "OC-101",
+          "payload": {
+            "schema_version": "proofgate.purchase.v1",
+            "order_id": "OC101",
+            "scope_id": "OPERACIONES",
+            "supplier_id": "supplier-a",
+            "quote_version_id": "quote-OC101-base-v1",
+            "currency": "USD",
+            "lines": [
+              {
+                "line_id": "item-1",
+                "description": "Insumo industrial ficticio",
+                "quantity": 1,
+                "unit_price_cents": 45000
+              }
+            ],
+            "amount_cents": 45000
+          },
+          "payload_hash": "7f3cb04f361204ef1d20b84cca5997644678052a6712d377d91ee721b449adf9"
+        },
+        {
+          "proposal_id": "proposal-certificate-revocation-OC102",
+          "action_id": "action-certificate-revocation-OC102",
+          "action_revision": 1,
+          "display_id": "OC-102",
+          "payload": {
+            "schema_version": "proofgate.purchase.v1",
+            "order_id": "OC102",
+            "scope_id": "OPERACIONES",
+            "supplier_id": "supplier-b",
+            "quote_version_id": "quote-OC102-base-v1",
+            "currency": "USD",
+            "lines": [
+              {
+                "line_id": "item-1",
+                "description": "Insumo industrial ficticio",
+                "quantity": 1,
+                "unit_price_cents": 25000
+              }
+            ],
+            "amount_cents": 25000
+          },
+          "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e"
+        },
+        {
+          "proposal_id": "proposal-certificate-revocation-OC103",
+          "action_id": "action-certificate-revocation-OC103",
+          "action_revision": 1,
+          "display_id": "OC-103",
+          "payload": {
+            "schema_version": "proofgate.purchase.v1",
+            "order_id": "OC103",
+            "scope_id": "SERVICIOS",
+            "supplier_id": "supplier-c",
+            "quote_version_id": "quote-OC103-base-v1",
+            "currency": "USD",
+            "lines": [
+              {
+                "line_id": "item-1",
+                "description": "Insumo industrial ficticio",
+                "quantity": 1,
+                "unit_price_cents": 30000
+              }
+            ],
+            "amount_cents": 30000
+          },
+          "payload_hash": "6becb6472a066323928eefef6e173acb1a738881fff1f27690812789c8c0430c"
+        },
+        {
+          "proposal_id": "proposal-certificate-revocation-OC104",
+          "action_id": "action-certificate-revocation-OC104",
+          "action_revision": 1,
+          "display_id": "OC-104",
+          "payload": {
+            "schema_version": "proofgate.purchase.v1",
+            "order_id": "OC104",
+            "scope_id": "OPERACIONES",
+            "supplier_id": "supplier-a",
+            "quote_version_id": "quote-OC104-base-v1",
+            "currency": "USD",
+            "lines": [
+              {
+                "line_id": "item-1",
+                "description": "Insumo industrial ficticio",
+                "quantity": 1,
+                "unit_price_cents": 38000
+              }
+            ],
+            "amount_cents": 38000
+          },
+          "payload_hash": "61a842282c55fb45e286d1c8fb70ceb7913e0d94e395c2d8d6fe0607aa1c72e5"
+        }
+      ],
+      "approvals": [
+        {
+          "approval_id": "approval-certificate-revocation-OC101-a",
+          "actor_id": "approver_a",
+          "authority_version_id": "authority-approver_a-v1",
+          "proposal_id": "proposal-certificate-revocation-OC101",
+          "action_revision": 1,
+          "payload_hash": "7f3cb04f361204ef1d20b84cca5997644678052a6712d377d91ee721b449adf9",
+          "intent": "APPROVE",
+          "valid_from": "2026-11-21T12:00:00Z",
+          "valid_to": null,
+          "record_knowledge_cutoff_from": "durable_approval_creation"
+        },
+        {
+          "approval_id": "approval-certificate-revocation-OC102-a",
+          "actor_id": "approver_a",
+          "authority_version_id": "authority-approver_a-v1",
+          "proposal_id": "proposal-certificate-revocation-OC102",
+          "action_revision": 1,
+          "payload_hash": "4283eccbcc795f5101fbd61ec657e5040e3cd02a39cd44f71d05ed51ce8ddf2e",
+          "intent": "APPROVE",
+          "valid_from": "2026-11-21T12:00:00Z",
+          "valid_to": null,
+          "record_knowledge_cutoff_from": "durable_approval_creation"
+        },
+        {
+          "approval_id": "approval-certificate-revocation-OC103-a",
+          "actor_id": "approver_a",
+          "authority_version_id": "authority-approver_a-v1",
+          "proposal_id": "proposal-certificate-revocation-OC103",
+          "action_revision": 1,
+          "payload_hash": "6becb6472a066323928eefef6e173acb1a738881fff1f27690812789c8c0430c",
+          "intent": "APPROVE",
+          "valid_from": "2026-11-21T12:00:00Z",
+          "valid_to": null,
+          "record_knowledge_cutoff_from": "durable_approval_creation"
+        },
+        {
+          "approval_id": "approval-certificate-revocation-OC104-a",
+          "actor_id": "approver_a",
+          "authority_version_id": "authority-approver_a-v1",
+          "proposal_id": "proposal-certificate-revocation-OC104",
+          "action_revision": 1,
+          "payload_hash": "61a842282c55fb45e286d1c8fb70ceb7913e0d94e395c2d8d6fe0607aa1c72e5",
+          "intent": "APPROVE",
+          "valid_from": "2026-11-21T12:00:00Z",
+          "valid_to": null,
+          "record_knowledge_cutoff_from": "durable_approval_creation"
+        }
+      ],
+      "initial_scope_revision_ids": [
+        "scope-operations-r1",
+        "scope-services-r1"
+      ],
+      "initial_source_version_ids": [
+        "policy-operations-v1",
+        "policy-services-v1",
+        "supplier-a-v1",
+        "certificate-supplier-a-v1",
+        "supplier-b-v1",
+        "certificate-supplier-b-v1",
+        "supplier-c-v1",
+        "certificate-supplier-c-v1",
+        "authority-agent-v1",
+        "authority-operator-v1",
+        "authority-approver_a-v1",
+        "authority-approver_b-v1",
+        "authority-publisher-v1",
+        "authority-reviewer-v1",
+        "quote-OC101-base-v1",
+        "quote-OC102-base-v1",
+        "quote-OC103-base-v1",
+        "quote-OC104-base-v1"
+      ],
+      "events": [
+        {
+          "event_id": "event-certificate-revoke-alfa",
+          "command": "REVOKE_SOURCE",
+          "principal_id": "publisher",
+          "effective_at": "2026-11-22T12:02:00Z",
+          "source_version_id": "certificate-supplier-a-v1"
+        }
+      ]
+    },
+    {
+      "session_id": "multi-line",
+      "proposals": [
+        {
+          "proposal_id": "proposal-multi-line-OC102",
+          "action_id": "action-multi-line-OC102",
+          "action_revision": 1,
+          "display_id": "OC-102",
+          "payload": {
+            "schema_version": "proofgate.purchase.v1",
+            "order_id": "OC102",
+            "scope_id": "OPERACIONES",
+            "supplier_id": "supplier-b",
+            "quote_version_id": "quote-OC102-multi-v1",
+            "currency": "USD",
+            "lines": [
+              {
+                "line_id": "item-1",
+                "description": "Válvula ficticia",
+                "quantity": 2,
+                "unit_price_cents": 10000
+              },
+              {
+                "line_id": "item-2",
+                "description": "Soporte ficticio",
+                "quantity": 1,
+                "unit_price_cents": 5000
+              }
+            ],
+            "amount_cents": 25000
+          },
+          "payload_hash": "6ba61c332bd756ba68e30e19ed579070969794cc2f1e5e7a47468a0c2591e39e"
+        }
+      ],
+      "approvals": [
+        {
+          "approval_id": "approval-multi-line-OC102-a",
+          "actor_id": "approver_a",
+          "authority_version_id": "authority-approver_a-v1",
+          "proposal_id": "proposal-multi-line-OC102",
+          "action_revision": 1,
+          "payload_hash": "6ba61c332bd756ba68e30e19ed579070969794cc2f1e5e7a47468a0c2591e39e",
+          "intent": "APPROVE",
+          "valid_from": "2026-11-21T12:00:00Z",
+          "valid_to": null,
+          "record_knowledge_cutoff_from": "durable_approval_creation"
+        }
+      ],
+      "initial_scope_revision_ids": [
+        "scope-operations-r1",
+        "scope-services-r1"
+      ],
+      "initial_source_version_ids": [
+        "policy-operations-v1",
+        "policy-services-v1",
+        "supplier-a-v1",
+        "certificate-supplier-a-v1",
+        "supplier-b-v1",
+        "certificate-supplier-b-v1",
+        "supplier-c-v1",
+        "certificate-supplier-c-v1",
+        "authority-agent-v1",
+        "authority-operator-v1",
+        "authority-approver_a-v1",
+        "authority-approver_b-v1",
+        "authority-publisher-v1",
+        "authority-reviewer-v1",
+        "quote-OC102-multi-v1"
+      ],
+      "events": []
+    }
+  ]
+}

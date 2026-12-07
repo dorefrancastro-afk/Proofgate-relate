@@ -1,0 +1,1 @@
+{"inputs":{"observed":{"field":"coverage_pct","source":"evidence","type":"test_report"}},"operator":{"id":"gte_int","version":1},"params":{"minimum":90,"unit":"percent"},"requires":[{"id":"artifact_matches","version":1}],"rule_id":"coverage_min","selector":{"action_type":"deploy_application","environment":"production","scopes":["OPERACIONES"]},"version":2}

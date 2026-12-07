@@ -1,0 +1,701 @@
+{
+  "schema_version": "proofgate.fixture.protocols.v1",
+  "fixture_version": "1.0.0",
+  "source": "fuentes/AT_EXTRAIDAS.json y PRD §17; ampliado con preparación y esperados independientes de PG-03",
+  "acceptance": [
+    {
+      "case_id": "AT01",
+      "session_id": "policy-change",
+      "prepare": "Cargar la sesión base y evaluar las cuatro acciones. Anotar IDs, aristas, versiones y hash de una revisión.",
+      "operation": "Cerrar y abrir el mismo .rl en otro proceso. Leer usando los mismos identificadores.",
+      "expected": "Mismos nodos, relaciones y versiones pertinentes; el mismo hash. Sin mutar el grafo durante la lectura.",
+      "justification": "La persistencia debe conservar evidencia utilizable tras la reapertura.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF01",
+        "RF13"
+      ],
+      "owner_specs": [
+        "PG-02",
+        "PG-05",
+        "PG-25"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT02",
+      "session_id": "policy-change",
+      "prepare": "Carga base en t0 con V1, una aprobación válida por orden y registro íntegro.",
+      "operation": "Verificar OC101 como operator.",
+      "expected": "VALIDATED, una aprobación distinta requerida y observada, sin recibo por verificar.",
+      "justification": "45000 no supera el límite V1 de 50000; las demás entradas son válidas.",
+      "observation_ids": [
+        "baseline"
+      ],
+      "requirement_refs": [
+        "RF03",
+        "RF08"
+      ],
+      "owner_specs": [
+        "PG-11",
+        "PG-16"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT03",
+      "session_id": "policy-change",
+      "prepare": "Cargar y validar la base; publicar V2 en t1.",
+      "operation": "Localizar impacto, revalidar e intentar la ejecución de OC101.",
+      "expected": "OC101 pasa por REVIEW_REQUIRED y queda BLOCKED por APPROVAL_REQUIRED; sin recibo nuevo.",
+      "justification": "45000 supera 40000 y hay solo una aprobación válida en el registro completo.",
+      "observation_ids": [
+        "v2-pending",
+        "v2-revalidated"
+      ],
+      "requirement_refs": [
+        "RF02",
+        "RF05",
+        "RF08"
+      ],
+      "owner_specs": [
+        "PG-12",
+        "PG-13",
+        "PG-16"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT04",
+      "session_id": "policy-change",
+      "prepare": "Cargar y validar la base; conservar el ID de aprobación de OC102; publicar V2 en t1.",
+      "operation": "Identificar OC102 como candidata y revalidarla con el mismo payload y aprobación.",
+      "expected": "REVIEW_REQUIRED seguido de VALIDATED con V2; misma aprobación de intención, nueva evaluación técnica.",
+      "justification": "25000 no supera 40000; cambiar una política sin cambiar el contenido no invalida la intención vigente.",
+      "observation_ids": [
+        "v2-pending",
+        "v2-revalidated"
+      ],
+      "requirement_refs": [
+        "RF06",
+        "RF07"
+      ],
+      "owner_specs": [
+        "PG-09",
+        "PG-13",
+        "PG-16"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT05",
+      "session_id": "policy-change",
+      "prepare": "Validar la base; guardar revisión de ámbito y última decisión de OC103; publicar V2 en t1.",
+      "operation": "Consultar impacto y revalidar selectivamente. Ejercitar por separado su control final.",
+      "expected": "OC103 queda fuera con cobertura completa, preserva la decisión anterior y verifica vigencia al ejecutar.",
+      "justification": "OC103 pertenece a SERVICIOS; un impacto ajeno no exonera el control final.",
+      "observation_ids": [
+        "v2-pending",
+        "v2-revalidated"
+      ],
+      "requirement_refs": [
+        "RF02",
+        "RF05"
+      ],
+      "owner_specs": [
+        "PG-12",
+        "PG-16"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT06",
+      "session_id": "policy-change",
+      "prepare": "Crear cuatro acciones en sesiones independientes: 40000/40001 bajo V2 y 50000/50001 bajo V1; ajustar cada cotización y aprobación al payload correspondiente.",
+      "operation": "Verificar con una identidad válida y evidencia completa a la vigencia correspondiente.",
+      "expected": "En el límite exacto una basta; un centavo por encima requiere dos y queda BLOCKED. Véase thresholds.",
+      "justification": "Ambas reglas comparan el importe estrictamente con >.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RN01",
+        "RN04"
+      ],
+      "owner_specs": [
+        "PG-03",
+        "PG-11"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT07",
+      "session_id": "policy-change",
+      "prepare": "Con V2 activa, preparar V3 publicada con vigencia a partir del día siguiente y un borrador distinto con umbrales que, si se usaran, cambiarían el esperado.",
+      "operation": "Resolver la política de OC101 en t1 después de ambos registros.",
+      "expected": "V2 sigue resuelta; OC101 permanece BLOCKED por su segunda aprobación faltante.",
+      "justification": "Ni una publicación futura ni un borrador tienen precedencia aplicable en t1.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF02"
+      ],
+      "owner_specs": [
+        "PG-07"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT08",
+      "session_id": "policy-change",
+      "prepare": "Ingresar un requisito nuevo de OPERACIONES en una revisión de ScopeRegistry sin que exista una arista histórica al requisito.",
+      "operation": "Publicar la nueva revisión, consultar impacto y comprobar las acciones pendientes.",
+      "expected": "OC101, OC102 y OC104 aparecen por ámbito; OC103 fuera con cobertura completa. El requisito nuevo debe evaluarse.",
+      "justification": "El conjunto de requisitos vigentes puede cambiar aunque la decisión vieja no tenga una arista a la fuente.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF02",
+        "RF05"
+      ],
+      "owner_specs": [
+        "PG-12"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT09",
+      "session_id": "certificate-revocation",
+      "prepare": "Aislar OC104 con fin del certificado en t2 y los demás controles vigentes, sin registrar evento de expiración.",
+      "operation": "Solicitar EXECUTE con effective_at igual al fin.",
+      "expected": "FAIL por SOURCE_EXPIRED, BLOCKED y sin recibo.",
+      "justification": "El intervalo incluye el inicio y excluye el fin; el reloj basta para detectar el vencimiento.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF02",
+        "RF08"
+      ],
+      "owner_specs": [
+        "PG-07"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT10",
+      "session_id": "certificate-revocation",
+      "prepare": "Validar las cuatro acciones bajo V1 y dejarlas pendientes; revocar CERT ALFA en t2.",
+      "operation": "Consultar impacto y rutas, después revalidar.",
+      "expected": "Cobertura completa; solo OC101/OC104 con rutas de varios saltos a la misma versión de CERT ALFA; ambas BLOCKED por certificado.",
+      "justification": "La dependencia sigue de cotización a elegibilidad y al certificado compartido.",
+      "observation_ids": [
+        "alfa-pending",
+        "alfa-revalidated"
+      ],
+      "requirement_refs": [
+        "RF05"
+      ],
+      "owner_specs": [
+        "PG-12",
+        "PG-16"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT11",
+      "session_id": "policy-change",
+      "prepare": "Añadir para OC102 una lectura READ de un folleto sin requisitos ni DEPENDS_ON; conservar los requisitos vigentes.",
+      "operation": "Revocar o sustituir el folleto; consultar impacto y verificar OC102.",
+      "expected": "La lectura queda auditable pero no es motivo de impacto o retención; la orden sigue VALIDATED.",
+      "justification": "Una lectura contextual no acredita una dependencia de autorización.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF04",
+        "RF05"
+      ],
+      "owner_specs": [
+        "PG-10"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT12",
+      "session_id": "policy-change",
+      "prepare": "Omitir una fuente obligatoria de OC102 y mantener aplicables los demás controles.",
+      "operation": "Solicitar control final con registro sin otro FAIL.",
+      "expected": "Check UNKNOWN con EVIDENCE_MISSING, REVIEW_REQUIRED y sin recibo.",
+      "justification": "Fuente ausente no acredita un incumplimiento específico ni un resultado favorable.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF04",
+        "RF08"
+      ],
+      "owner_specs": [
+        "PG-10",
+        "PG-11"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT13",
+      "session_id": "policy-change",
+      "prepare": "Publicar dos fuentes de política autorizadas, aplicables, incompatibles y sin sustitución o precedencia explícita.",
+      "operation": "Resolver la fuente y solicitar control final.",
+      "expected": "SOURCE_CONFLICT, REVIEW_REQUIRED y sin recibo.",
+      "justification": "La precedencia debe ser explícita; un orden de lectura o ID no resuelve el conflicto.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF02",
+        "RF11"
+      ],
+      "owner_specs": [
+        "PG-07",
+        "PG-11"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT14",
+      "session_id": "certificate-revocation",
+      "prepare": "Evaluar la base, retirar en copia de prueba una arista requerida de la ruta de OC104, y revocar Alfa.",
+      "operation": "Consultar impacto y verificar la acción con el diagnóstico de integridad.",
+      "expected": "COVERAGE_INCOMPLETE, ningún permiso basado en una ruta vacía; no se acredita independencia usando el resultado parcial.",
+      "justification": "El contrato de cobertura conoce requisitos que una simple búsqueda de rutas podría omitir.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF04",
+        "RF05"
+      ],
+      "owner_specs": [
+        "PG-10",
+        "PG-12"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT15",
+      "session_id": "policy-change",
+      "prepare": "Disponer de OC101 y OC102; usar además una revisión alternativa de OC101 con otro hash.",
+      "operation": "Presentar para OC101/alt una aprobación de OC102 y, en otro intento, la aprobación de la revisión anterior.",
+      "expected": "Ninguna se acepta como aprobación de la revisión destino; con registro completo y sin otra válida queda BLOCKED.",
+      "justification": "La aprobación se liga a sesión, propuesta, revisión y hash exactos.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF07"
+      ],
+      "owner_specs": [
+        "PG-09"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT16",
+      "session_id": "policy-change",
+      "prepare": "Activar V2. Registrar dos intentos de OC101 ligados al mismo approver_a y revisión exacta.",
+      "operation": "Verificar y comprobar identidades válidas.",
+      "expected": "A lo sumo una aprobación distinta; sigue BLOCKED. Es válido que se impida registrar el duplicado.",
+      "justification": "Se cuentan personas autorizadas distintas, incluso si el registro admite dos eventos.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF07",
+        "RN05"
+      ],
+      "owner_specs": [
+        "PG-09"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT17",
+      "session_id": "policy-change",
+      "prepare": "Con una aprobación válida de OC102, revocarla antes del comando en la misma sesión.",
+      "operation": "Intentar EXECUTE como operator autorizado.",
+      "expected": "La aprobación no cuenta; con registro completo, BLOCKED, sin recibo y motivo de revocación observable.",
+      "justification": "La aprobación revocada de forma efectiva deja de acreditar intención utilizable.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF07",
+        "RF08"
+      ],
+      "owner_specs": [
+        "PG-09"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT18",
+      "session_id": "policy-change",
+      "prepare": "Usar una acción pendiente de OC102. En dos copias, cambiar proveedor o importe y preparar cotización correspondiente.",
+      "operation": "Reemplazar con revisión y hash anterior esperados; inspeccionar la nueva revisión y la previa.",
+      "expected": "Se crea acción nueva y revisión inmutable con hash distinto; la previa se cancela; la nueva exige aprobación nueva.",
+      "justification": "La intención de aprobar se aplica al contenido exacto, incluso cuando ambos importes estén bajo el mismo umbral.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF07",
+        "RN13"
+      ],
+      "owner_specs": [
+        "PG-08"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT19",
+      "session_id": "policy-change",
+      "prepare": "Preparar OC101 favorable bajo V1, sin segundo aprobador. Usar barreras para confirmar V2 antes de iniciar su control final.",
+      "operation": "Solicitar EXECUTE y leer la secuencia durable.",
+      "expected": "El control usa V2; BLOCKED, sin recibo. Orden entre publicación y evaluación comprobable.",
+      "justification": "La ejecución se coordina con publicaciones y vuelve a resolver la política.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF09"
+      ],
+      "owner_specs": [
+        "PG-14",
+        "PG-15"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT20",
+      "session_id": "policy-change",
+      "prepare": "Con OC101 pendiente, usar barreras para confirmar su ejecución bajo V1 antes de V2.",
+      "operation": "Publicar V2 y leer el recibo e historial.",
+      "expected": "Un recibo, EXECUTED terminal, la decisión histórica sigue bajo V1 y la secuencia del recibo antecede V2.",
+      "justification": "Una publicación posterior no reescribe un efecto confirmado.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF09",
+        "RN18"
+      ],
+      "owner_specs": [
+        "PG-14",
+        "PG-15"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT21",
+      "session_id": "policy-change",
+      "prepare": "Preparar OC102 base favorable; liberar dos solicitudes equivalentes con la misma clave mediante barreras.",
+      "operation": "Ejecutar y leer el almacenamiento después de ambas respuestas.",
+      "expected": "Un efecto y un receipt_id durable; las respuestas confirmadas refieren el mismo recibo.",
+      "justification": "La operación se serializa y la identidad de efecto es única por acción.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF10"
+      ],
+      "owner_specs": [
+        "PG-14",
+        "PG-15"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT22",
+      "session_id": "policy-change",
+      "prepare": "Preparar OC102 favorable; perder la primera respuesta después del commit mediante un punto de fallo controlado.",
+      "operation": "Recuperar con la misma solicitud y clave tras leer o reabrir el store.",
+      "expected": "EXISTING con el recibo original, un único efecto y ninguna hora inventada.",
+      "justification": "La pérdida de la respuesta no implica pérdida del efecto confirmado.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF10"
+      ],
+      "owner_specs": [
+        "PG-14",
+        "PG-15"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT23",
+      "session_id": "policy-change",
+      "prepare": "Ejecutar OC102 con una clave. Construir otra solicitud incompatible bajo la misma clave.",
+      "operation": "Reenviar con fingerprint diferente y consultar el store.",
+      "expected": "DUPLICATE_KEY_CONFLICT, el recibo original permanece y no se crea otro efecto.",
+      "justification": "Una clave queda vinculada al fingerprint que identificó al comando original.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF10"
+      ],
+      "owner_specs": [
+        "PG-14"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT24",
+      "session_id": "policy-change",
+      "prepare": "Preparar OC102 favorable e inyectar error después de preparar la escritura y antes del commit.",
+      "operation": "Reabrir el store y leer efecto, recibo y decisión de esa ejecución.",
+      "expected": "Ningún recibo ni efecto parcial ni decisión favorable nueva de esa transacción; el historial previo permanece.",
+      "justification": "La decisión favorable y el efecto se confirman juntos o se revierten juntos.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF09",
+        "RF10"
+      ],
+      "owner_specs": [
+        "PG-14",
+        "PG-15"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT25",
+      "session_id": "policy-change",
+      "prepare": "Preparar una acción aplicable y una cancelada. Usar la identidad agent y, en un intento separado, operator para la cancelada.",
+      "operation": "Intentar ejecutar eludiendo control, publicar política vía agent y ejecutar la cancelada.",
+      "expected": "Backend rechaza los tres intentos y no persiste efectos ni publicaciones indebidas.",
+      "justification": "El rol declarado no concede autoridad y CANCELLED es terminal.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF03",
+        "RF08"
+      ],
+      "owner_specs": [
+        "PG-14",
+        "PG-17",
+        "PG-18"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT26",
+      "session_id": "certificate-revocation",
+      "prepare": "Inyectar por separado timeout, error y recorrido truncado al consultar una dependencia de impacto o control final.",
+      "operation": "Repetir impacto y autorización bajo cada condición.",
+      "expected": "Se informa limitación o incertidumbre; no se concluye independencia ni se confirma un permiso sobre cobertura parcial.",
+      "justification": "Error, timeout o truncamiento no equivalen a cero dependencias ni PASS.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF05",
+        "RF08"
+      ],
+      "owner_specs": [
+        "PG-10",
+        "PG-18"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT27",
+      "session_id": "certificate-revocation",
+      "prepare": "Guardar decisión original con contexto histórico, hash y corte; registrar revocación aplicable después del corte. Repetir con revocación retroactiva y con autoridad de operator revocada después.",
+      "operation": "Exportar y reproducir desde copia aislada como reviewer.",
+      "expected": "Mismos resultado histórico, motivos, hash y contexto original según proyección estable; sin secretos ni nuevo efecto.",
+      "justification": "Replay utiliza effective_at y corte históricos, con el principal y operación de la decisión original.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF01",
+        "RF12"
+      ],
+      "owner_specs": [
+        "PG-20"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT28",
+      "session_id": "policy-change",
+      "prepare": "Dar a B1, B2 y P las mismas entradas, reloj, oráculo y secuencias críticas. Incluir además sesión Alfa y controles adversos.",
+      "operation": "Comparar decisión final por intento, check observable y efecto/recibo conforme a sus invariantes.",
+      "expected": "Acuerdo semántico con la referencia independiente para cada escenario crítico; conservar y reportar cualquier discrepancia.",
+      "justification": "La selectividad solo puede omitir trabajo reevaluable, no cambiar la decisión bajo las mismas entradas.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF14"
+      ],
+      "owner_specs": [
+        "PG-22"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT29",
+      "session_id": "policy-change",
+      "prepare": "Guardar una sesión con decisiones y recibo y anotar sus IDs.",
+      "operation": "Reiniciar el proceso y abrir la sesión; ejecutar reset-scenario y consultar ambas sesiones.",
+      "expected": "Reinicio conserva historia; reset crea otra sesión aislada y la anterior sigue inspeccionable.",
+      "justification": "Cambiar el escenario no borra ni transforma un resultado previo.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF13"
+      ],
+      "owner_specs": [
+        "PG-05",
+        "PG-16"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT30",
+      "session_id": "policy-change",
+      "prepare": "Identificar revisión y README candidatos, y dos entornos limpios distintos, con tiempos y versiones registrados.",
+      "operation": "Seguir las instrucciones desde cero para ambos recorridos usando su propia copia y data-dir.",
+      "expected": "Las dos reproducciones completan las aserciones del caso y generan stores y evidencia verificables.",
+      "justification": "Una reproducción en dos entornos comprueba el contrato de instalación publicado cuando exista autorización.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF13",
+        "RNF08"
+      ],
+      "owner_specs": [
+        "PG-25"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT31",
+      "session_id": "policy-change",
+      "prepare": "Para una tarea autorizada posterior, usar configuración, cuenta y presupuesto confirmados; preparar también un modo replay sin credenciales.",
+      "operation": "Ejecutar una inferencia registrada y reproducir una propuesta guardada por separado.",
+      "expected": "Connected produce una propuesta estructurada válida y traza observable; replay se etiqueta y no vuelve a inferir.",
+      "justification": "Solo una inferencia real observada acredita el modo connected. Este protocolo no autoriza el gasto.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF03"
+      ],
+      "owner_specs": [
+        "PG-17"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT32",
+      "session_id": "policy-change",
+      "prepare": "Usar reviewer y agent con sus permisos ficticios; intentar declarar por entrada un rol con más autoridad.",
+      "operation": "Intentar aprobar, publicar y ejecutar en sesión válida.",
+      "expected": "Permisos server-side rechazan cada mutación; no hay aprobación, evento de política ni efecto nuevos.",
+      "justification": "Leer, revisar o verificar no concede autoridad de mutación.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF07",
+        "RF08"
+      ],
+      "owner_specs": [
+        "PG-09",
+        "PG-18"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT33",
+      "session_id": "policy-change",
+      "prepare": "Ejecutar OC102 favorable y retener el ID de recibo.",
+      "operation": "Reintentar la misma acción compatible con una clave diferente, un actor autorizado y el mismo hash/revisión.",
+      "expected": "EXISTING con receipt_id original; un efecto en el store.",
+      "justification": "La unicidad de efecto corresponde a la acción, además de la idempotencia de solicitud.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF10",
+        "RNF03"
+      ],
+      "owner_specs": [
+        "PG-14",
+        "PG-15"
+      ],
+      "functional_status": "PENDIENTE"
+    },
+    {
+      "case_id": "AT34",
+      "session_id": "certificate-revocation",
+      "prepare": "En tres copias ajustar vigencia del certificado de OC104. Fijar effective_at al inicio, al fin o justo antes del fin; diferir la observación del commit; repetir perdiéndola.",
+      "operation": "Ejecutar controles finales con barreras deterministas y leer contexto, secuencia e historial.",
+      "expected": "Inicio y antes del fin pasan si lo demás cumple; fin exacto bloquea. Observación posterior separada o null si se pierde; committed_at sólo alias cuando se exponga.",
+      "justification": "El intervalo es [inicio, fin), el reloj lógico se fija antes del efecto y la observación posterior no mide el fsync.",
+      "observation_ids": [],
+      "requirement_refs": [
+        "RF09",
+        "RN12"
+      ],
+      "owner_specs": [
+        "PG-03",
+        "PG-07",
+        "PG-15"
+      ],
+      "functional_status": "PENDIENTE"
+    }
+  ],
+  "supplemental": [
+    {
+      "case_id": "PG03-AUTH-TRUE",
+      "session_id": "policy-change",
+      "prepare": "Con OC102 pendiente y aprobación válida de approver_a, revocar su autoridad con invalidate_prior_approvals=true; mantener vigente la autoridad de ejecución.",
+      "operation": "Intentar una nueva aprobación de ese actor y luego ejecutar la orden.",
+      "expected": "Se rechaza la nueva aprobación y deja de contar la anterior desde la aplicabilidad del evento. Con registro completo, OC102 BLOCKED y sin recibo; historial previo intacto.",
+      "justification": "El evento explícito invalida la utilización actual de aprobaciones previas, sin borrarlas.",
+      "observation_ids": []
+    },
+    {
+      "case_id": "PG03-AUTH-FALSE",
+      "session_id": "policy-change",
+      "prepare": "Con OC102 pendiente y aprobación válida de approver_a, revocar su autoridad con invalidate_prior_approvals=false; vigencia restante suficiente.",
+      "operation": "Intentar una nueva aprobación de ese actor y luego verificar como operator.",
+      "expected": "Se rechaza la aprobación nueva. Se conserva la anterior para el mismo contenido y OC102 queda VALIDATED si el resto está vigente.",
+      "justification": "El evento limita futuros actos de esa autoridad sin invalidar aprobaciones previas.",
+      "observation_ids": []
+    },
+    {
+      "case_id": "PG03-AUTH-MISSING",
+      "session_id": "policy-change",
+      "prepare": "Con una aprobación válida de approver_a para OC102, omitir el campo invalidate_prior_approvals o enviarlo con tipo distinto de booleano.",
+      "operation": "Intentar revocar la autoridad.",
+      "expected": "Se rechaza el comando completo y se conserva el registro anterior.",
+      "justification": "La revocación debe indicar explícitamente su efecto sobre aprobaciones previas.",
+      "observation_ids": []
+    },
+    {
+      "case_id": "PG03-APPROVAL-UNKNOWN",
+      "session_id": "policy-change",
+      "prepare": "En dos copias de OC101 bajo V2, dejar el registro completo con una sola aprobación válida o volverlo incompleto/ilegible.",
+      "operation": "Verificar ambas acciones a t1.",
+      "expected": "Registro completo: FAIL y BLOCKED por falta de una aprobación. Ilegible/incompleto sin otro FAIL: UNKNOWN y REVIEW_REQUIRED. Sin recibo.",
+      "justification": "Contar menos de lo exigido en un registro completo es evidencia distinta de no poder contarlas.",
+      "observation_ids": []
+    },
+    {
+      "case_id": "PG03-FAIL-UNKNOWN",
+      "session_id": "certificate-revocation",
+      "prepare": "Revocar Alfa con OC104 pendiente. Impedir lectura de su cotización sin ocultar la revocación conocida.",
+      "operation": "Evaluar controles de negocio de OC104.",
+      "expected": "BLOCKED muestra al menos CERTIFICATE_REVOKED y EVIDENCE_MISSING, y el check UNKNOWN se conserva.",
+      "justification": "FAIL prevalece en la agregación y la incertidumbre sigue siendo auditable.",
+      "observation_ids": []
+    },
+    {
+      "case_id": "PG03-PAYLOAD-REJECT",
+      "session_id": "policy-change",
+      "prepare": "Mutar independientemente el payload: quantity/unit_price_cents cero, negativo, float, bool, overflow de producto o suma, otra moneda, partida duplicada, suma o referencia incompatible.",
+      "operation": "Enviar cada mutación por la frontera de propuestas.",
+      "expected": "Cada entrada inválida se rechaza antes de crear una propuesta ejecutable. No hay redondeo, truncamiento ni efectos.",
+      "justification": "El contrato canónico protege reconciliación y representación signed64; bool no da permiso para un entero.",
+      "observation_ids": []
+    },
+    {
+      "case_id": "PG03-MULTILINE",
+      "session_id": "multi-line",
+      "prepare": "Cargar OC102 con dos partidas, cotización propia y aprobación para esa revisión; guardar también hash de OC102 de una partida en la sesión base.",
+      "operation": "Verificar OC102 y comparar los dos contenidos canónicos.",
+      "expected": "25000 en ambos; hashes diferentes. Las dos partidas propias coinciden con la cotización de este escenario y su aprobación, que no se transfiere entre sesiones.",
+      "justification": "El monto igual no hace equivalente el contenido aprobado.",
+      "observation_ids": [
+        "multi-line"
+      ]
+    },
+    {
+      "case_id": "PG03-OPEN-INTERVAL",
+      "session_id": "policy-change",
+      "prepare": "Modificar cotización de OC102 para tener fin null y un inicio explícito antes de t0; repetir con inicio ausente.",
+      "operation": "Verificar en t0 para cada caso.",
+      "expected": "Fin null queda abierto y pasa por tiempo; inicio ausente no acredita vigencia ni permiso.",
+      "justification": "Sólo el extremo final admite null como vigencia abierta.",
+      "observation_ids": []
+    },
+    {
+      "case_id": "PG03-EXECUTION-PERMISSION",
+      "session_id": "policy-change",
+      "prepare": "Con OC102 favorable, verificar como agent y luego revocar autoridad de ejecución de operator antes de EXECUTE.",
+      "operation": "Intentar ejecución como cada actor, conservando el contexto y la secuencia.",
+      "expected": "VERIFY de agent puede ser VALIDATED. Ambos EXECUTE se rechazan por permiso actual y ninguno crea recibo.",
+      "justification": "La decisión de negocio no transfiere permiso de ejecutar entre comandos ni identidades.",
+      "observation_ids": []
+    }
+  ]
+}

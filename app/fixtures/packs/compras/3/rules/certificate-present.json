@@ -1,0 +1,1 @@
+{"inputs":{"value":{"field":"supplier_id","source":"evidence","type":"certificate"}},"operator":{"id":"exists","version":1},"params":{},"requires":[{"id":"supplier_present","version":1}],"rule_id":"certificate_present","selector":{"action_type":"purchase_order","scopes":["OPERACIONES","SERVICIOS"]},"version":1}

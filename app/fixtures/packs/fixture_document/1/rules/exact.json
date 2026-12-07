@@ -1,0 +1,1 @@
+{"inputs":{"observed":{"field":"reviewed_digest","source":"evidence","type":"document_review"},"required":{"field":"document_digest","source":"action"}},"operator":{"id":"binding_matches","version":1},"params":{},"requires":[],"rule_id":"exact_document_review","selector":{"action_type":"verify_publication","scopes":["DOCUMENTS"]},"version":1}

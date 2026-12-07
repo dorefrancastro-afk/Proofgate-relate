@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+
+# Generated code maps and verification output
+/graphify-out/
+/.metrics/
+/coverage/
+/.coverage
+
+# Local runs and dependency artifacts
+.venv/
+.venv-*/
+.env
+.env.*
+*.rl
+*.rl.*
+*.whl
+*.zip
+*.tar.gz
+*.log
+/dist/
+/demo-output/
+/audit-output/

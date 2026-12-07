@@ -1,0 +1,1 @@
+{"inputs":{"observed":{"field":"scope_id","source":"evidence","type":"policy"},"required":{"field":"scope_id","source":"action"}},"operator":{"id":"binding_matches","version":1},"params":{},"requires":[],"rule_id":"policy_scope","selector":{"action_type":"purchase_order","scopes":["OPERACIONES","SERVICIOS"]},"version":1}
