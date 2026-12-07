@@ -19,7 +19,7 @@ from proofgate_graph.versioned import VersionedStore
 
 
 ROOT = Path(__file__).resolve().parents[1]
-LOCK = "f062c7880026d8e21036110cfd3f3b6115bd64b5f3bac2ccfab160f633e24484"
+LOCK = "19f6b463a3d92c055060e57c9b2f4841d5c890f61e5ab07d8ec9e48a910a7d37"
 DOCUMENT_V1 = sha256(b"fictional document v1").hexdigest()
 DOCUMENT_V2 = sha256(b"fictional document v2").hexdigest()
 

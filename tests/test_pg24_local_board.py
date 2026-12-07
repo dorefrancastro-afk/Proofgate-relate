@@ -19,7 +19,7 @@ from proofgate import demo_v2, demo_v2_run
 
 ROOT = Path(__file__).resolve().parents[1]
 LAUNCHER = ROOT / "packaging/local/v2_launch.py"
-LOCK = "f062c7880026d8e21036110cfd3f3b6115bd64b5f3bac2ccfab160f633e24484"
+LOCK = "19f6b463a3d92c055060e57c9b2f4841d5c890f61e5ab07d8ec9e48a910a7d37"
 SEALED = "2955350ddad6c46923c7b6adc30b32ce1ec0fdb8a8770a9de789499971c43c76"
 SEALED_PATH = os.environ.get("PROOFGATE_PG24_SEALED_VIEW")
 
