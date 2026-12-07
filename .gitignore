@@ -14,6 +14,7 @@ __pycache__/
 .env.*
 *.rl
 !/docs/jury/taller-norte.rl
+!/docs/jury/taller-norte-web.rl
 *.rl.*
 *.whl
 *.zip

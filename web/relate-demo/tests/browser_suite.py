@@ -148,11 +148,13 @@ def persistence(playwright, base, out, report, requests):
         report["initial_load_ms"] = (monotonic() - started) * 1000
         expect(first.locator("#challenge-title")).to_contain_text("$830.00")
         expect(first.locator("#storage")).to_contain_text("OPFS")
+        before = order_rows(first, "#orders [data-order]", "A", 2, "POLICY_V2")
         first.screenshot(path=out / "challenge.png", full_page=True, animations="disabled")
         first.locator('[name=prediction][value="38000"]').check()
         first.locator("#reveal").click()
         wait_step(first, 3)
         expect(first.locator("#challenge-copy")).to_contain_text("$380.00 became eligible. $450.00 remains on hold.")
+        after = order_rows(first, "#orders [data-order]", "A", 3, "RENEW_ALFA_SHARED")
         result = first.locator("#workspace").get_attribute("data-revision")
         first.get_by_role("button", name="OC104 Alfa $380.00 Eligible").click()
         first.locator("#routes summary", has_text="certificate").click()
@@ -177,8 +179,16 @@ def persistence(playwright, base, out, report, requests):
             page.goto(target)
         wait_step(page, 3)
         assert page.locator("#workspace").get_attribute("data-revision") == result
+        expect(page.locator("#storage")).to_contain_text("OPFS")
+        assert order_rows(page, "#orders [data-order]", "A", 3, "RENEW_ALFA_SHARED") == after
+        page.locator("[data-order=OC101]").click()
+        expect(page.locator("#causes")).to_contain_text("Second approval required")
+        page.locator("#routes summary", has_text="certificate").click()
+        expect(page.locator("#routes")).to_contain_text("certificate-supplier-a-v2")
+        page.screenshot(path=out / "oc101-reopened.png", full_page=True, animations="disabled")
         page.locator("#history").select_option("2")
         wait_step(page, 2)
+        assert order_rows(page, "#orders [data-order]", "A", 2, "POLICY_V2") == before
         expect(page.locator("[data-order=OC104]")).to_have_attribute("data-state", "BLOCKED")
         page.locator("[data-order=OC104]").click()
         page.locator("#routes summary", has_text="certificate").click()
@@ -192,6 +202,7 @@ def persistence(playwright, base, out, report, requests):
         expect(page.locator("#routes")).to_contain_text("certificate-supplier-a-v2")
         ctx.close()
         report["reopened_revision"] = result
+        report["reopened_cuts"] = before + after
 
 
 def browser_checks(browser, base, out, requests):
@@ -265,6 +276,9 @@ def main():
         browser.close()
         persistence(playwright, base, out, report, requests)
         report["alternate_engines"] = engines_available(playwright, base)
+    with (out / "wasm.csv").open(encoding="utf-8", newline="") as stream:
+        reference = [row for row in csv.DictReader(stream) if row["sequence"] == "A" and row["step"] in {"2", "3"}]
+    assert [{key: str(value) for key, value in row.items()} for row in report["reopened_cuts"]] == reference
     assert requests and all(row["url"].startswith(base + "/") for row in requests)
     wasm = [row for row in requests if row["url"].endswith(".wasm")]
     assert any(row["content_type"] == "application/wasm" and row["status"] == 200 for row in wasm)

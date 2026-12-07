@@ -2,7 +2,9 @@
 
 A graph-connected agent can find relevant facts and decide what to do. ProofGate adds an independent execution gate. The agent proposes an action, and ProofGate checks its exact revision against current evidence, policy and approvals. When evidence changes, Cypher traces which decisions depend on it. Missing or contradictory evidence stops execution for review. In the native simulation, retries recover one durable receipt for the same effect.
 
-[Try the browser walkthrough](#run-the-browser-lab) · [Open the saved Relate graph](docs/jury/README.md)
+[![Watch the official ProofGate demo on YouTube](https://i.ytimg.com/vi/lCtSYDWLaCM/hqdefault.jpg)](https://youtu.be/lCtSYDWLaCM)
+
+[Watch on YouTube](https://youtu.be/lCtSYDWLaCM) · [Try the browser walkthrough](#run-the-browser-lab) · [Inspect the saved Relate graphs](docs/jury/README.md)
 
 ## What Relate does
 
@@ -46,6 +48,17 @@ Open `http://127.0.0.1:8000/` in Chromium. The build fetches the integrity-pinne
 
 [Step-by-step scenario](docs/r3/USE_CASE.md)
 
+## Saved purchasing evidence
+
+The web challenge publishes Operations policy V2 and renews Alfa for both affected orders. V2 requires two independent approvals above $400.00. At the final cut, OC101 has a valid certificate and one of the two approvals required for its $450.00 purchase. OC104 becomes eligible at $380.00. The ledger replay keeps policy V1 and revalidates only OC104 after publishing Alfa V2. OC101's recorded decision still refers to revoked Alfa V1. The native ledger replay tests one simulated effect, idempotent retry and recovery of the same OC102 receipt.
+
+| Saved scenario | OC101 final decision | OC104 final decision | Simulated effects | Receipts |
+| --- | --- | --- | --- | --- |
+| [Web challenge](docs/jury/taller-norte-web.rl) | `BLOCKED · APPROVAL_REQUIRED` | `VALIDATED` | 0 | 0 |
+| [Ledger replay](docs/jury/taller-norte.rl) | `BLOCKED · CERTIFICATE_REVOKED` | `VALIDATED` | 1 | 1 |
+
+[Open, query and reproduce both graphs](docs/jury/README.md)
+
 ## Run the native reference
 
 Use Linux x86-64, CPython 3.12 with `venv`, Git, Bash and GNU coreutils. From the repository root:
@@ -55,7 +68,7 @@ RUN_ROOT=$(mktemp -d)
 bash scripts/a1-purchases.sh "$RUN_ROOT/native"
 ```
 
-The command installs 14 SHA‑256-pinned wheels from PyPI and replays the fictional purchase scenario. Inspect `native/milestone.json`, `native/SHA256SUMS` and the persistent `native/data/*.rl` file. The [jury graph guide](docs/jury/README.md) includes a saved graph from that replay, read-only Cypher queries and a restart check. The optional native Decision Center serves interactive and frozen read views on loopback:
+The command installs 14 SHA‑256-pinned wheels from PyPI and runs the ledger replay. Inspect `native/milestone.json`, `native/SHA256SUMS` and the persistent `native/data/*.rl` file. The [jury graph guide](docs/jury/README.md) includes both scenarios, read-only Cypher queries and restart checks. The optional native Decision Center serves interactive and frozen read views on loopback:
 
 ```bash
 bash scripts/a1-decision-center.sh "$RUN_ROOT/decision-center"
@@ -92,7 +105,5 @@ The script records the Git SHA, native replay, browser observations, parity resu
 ## Scope and credits
 
 The browser runs a deterministic replay with fictional data. Its eligibility results do not create purchases, effects or receipts. The native fixture and protected simulation use local Relate stores and simulated effects. This candidate has no procurement, payment, ERP, identity provider or live LLM integration. A lost browser profile may remove its local OPFS state.
-
-The reproducible browser walkthrough above is available now. The final narrated video is pending integration and review.
 
 ProofGate was created by DoreCastro. Relate by Neo4j supplies both embedded graph engines. OpenAI Codex assisted implementation, documentation and verification. [Licenses and notices](NOTICE.md)
