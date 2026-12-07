@@ -106,4 +106,10 @@ The script records the Git SHA, native replay, browser observations, parity resu
 
 The browser runs a deterministic replay with fictional data. Its eligibility results do not create purchases, effects or receipts. The native fixture and protected simulation use local Relate stores and simulated effects. This candidate has no procurement, payment, ERP, identity provider or live LLM integration. A lost browser profile may remove its local OPFS state.
 
-ProofGate was created by DoreCastro. Relate by Neo4j supplies both embedded graph engines. OpenAI Codex assisted implementation, documentation and verification. [Licenses and notices](NOTICE.md)
+ProofGate was created by DoreCastro. Relate by Neo4j supplies both embedded graph engines. OpenAI Codex assisted implementation, documentation and verification.
+
+## License
+
+Copyright (c) 2026 DoreCastro. ProofGate's first-party code, documentation, and fictional demonstration data are available under `MIT OR Apache-2.0`. You may choose either license. [MIT License](LICENSE-MIT) · [Apache License 2.0](LICENSE-APACHE)
+
+Third-party components retain their respective licenses and notices. Externally hosted audiovisual material is outside the scope of the grant. [License scope](LICENSE) · [Third-party notices](NOTICE.md)
