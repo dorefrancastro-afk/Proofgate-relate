@@ -1,10 +1,12 @@
 # ProofGate — Verify the evidence before an AI agent acts.
 
-A graph-connected agent can find relevant facts and decide what to do. ProofGate adds an independent execution gate. The agent proposes an action, and ProofGate checks its exact revision against current evidence, policy and approvals. When evidence changes, Cypher traces which decisions depend on it. Missing or contradictory evidence stops execution for review. In the native simulation, retries recover one durable receipt for the same effect.
+**AI proposes. ProofGate verifies. Only authorized actions proceed.**
 
-[![Watch the official ProofGate demo on YouTube](https://i.ytimg.com/vi/lCtSYDWLaCM/hqdefault.jpg)](https://youtu.be/lCtSYDWLaCM)
+A graph-connected agent can retrieve evidence and propose a purchase. ProofGate verifies the exact action revision against current policy, authority and approvals before the local gateway can record an effect. When evidence changes, Cypher traces the decisions it supports, so affected orders can be rechecked while independent orders continue. The native simulation recovers the same durable receipt on retry.
 
-[Watch on YouTube](https://youtu.be/lCtSYDWLaCM) · [Try the browser walkthrough](#run-the-browser-lab) · [Inspect the saved Relate graphs](docs/jury/README.md)
+[Try the browser lab](#run-the-browser-lab) · [Run the local execution replay](#run-the-native-reference) · [Explore the saved Relate graphs](docs/jury/README.md) · [Reproduce the competition evidence](docs/competitive/REPRODUCIBILITY_REPORT.md)
+
+[Watch the R3.1 purchasing walkthrough](https://youtu.be/lCtSYDWLaCM)
 
 ## What Relate does
 
@@ -48,6 +50,8 @@ Open `http://127.0.0.1:8000/` in Chromium. The build fetches the integrity-pinne
 
 [Step-by-step scenario](docs/r3/USE_CASE.md)
 
+Choose **Purchasing** for a live WASM decision. The **DevOps** and **Documents** selections show repeatable native runs with their source paths and revision history. **Compare architectures** shows the observed cost and outcomes of four local execution designs. **Inspect a receipt** opens the saved native ledger's OC102 receipt. [Jury lab guide](docs/competitive/JURY_LAB.md)
+
 ## Saved purchasing evidence
 
 The web challenge publishes Operations policy V2 and renews Alfa for both affected orders. V2 requires two independent approvals above $400.00. At the final cut, OC101 has a valid certificate and one of the two approvals required for its $450.00 purchase. OC104 becomes eligible at $380.00. The ledger replay keeps policy V1 and revalidates only OC104 after publishing Alfa V2. OC101's recorded decision still refers to revoked Alfa V1. The native ledger replay tests one simulated effect, idempotent retry and recovery of the same OC102 receipt.
@@ -76,9 +80,20 @@ bash scripts/a1-decision-center.sh "$RUN_ROOT/decision-center"
 
 The separate protected execution demonstration uses the same fictional purchase domain. It requires an unprivileged Ubuntu 24.04 x86-64 environment with Bubblewrap and its AppArmor profile in enforce mode. Its existing time-bound release ends on December 18, 2026 at 08:00 UTC. The browser lab and native replay remain available independently.
 
+The jury agent exercise creates a new fictional proposal. Its default run stops while approval is missing and a direct call with the agent role is denied. The separately configured fixture approver lets the controlled gateway record one effect and recover that receipt on retry.
+
+```bash
+PYTHONPATH="$PWD/app/src" "$RUN_ROOT/native/venv/bin/python" -B -m proofgate.jury_agent \
+  --mode offline --data-dir "$RUN_ROOT/proposed"
+PYTHONPATH="$PWD/app/src" "$RUN_ROOT/native/venv/bin/python" -B -m proofgate.jury_agent \
+  --mode offline --fixture-approval --data-dir "$RUN_ROOT/approved"
+```
+
+These examples use a deterministic proposer and require no credentials. See the implementation and verification status of configured model providers in the [agent integration report](docs/competitive/AGENT_INTEGRATION_REPORT.md).
+
 ## Verify the result
 
-The qualification uses the browser lab and an independent native reference to compare the 116 specified order observations and 24 supplementary observations. It also exercises saved cuts, evidence substitution, browser persistence, and the included Python and JavaScript regressions.
+The qualification compares the browser lab and the independent native reference across 116 specified and 24 supplementary order observations. It also exercises saved cuts, evidence substitution, browser persistence, the local execution gate, the three evidence cases, and the controlled benchmark.
 
 From a clean checkout on Linux, install the same prerequisites as above and install Playwright into an isolated test environment:
 
@@ -87,7 +102,7 @@ VERIFY_ROOT=$(mktemp -d)
 python3.12 -m venv "$VERIFY_ROOT/venv"
 "$VERIFY_ROOT/venv/bin/python" -m pip install playwright==1.58.0
 PATH="$VERIFY_ROOT/venv/bin:$PATH" CHROMIUM="$(command -v chromium)" \
-  bash scripts/r3-verify.sh "$VERIFY_ROOT/evidence"
+  bash scripts/ce-verify.sh "$VERIFY_ROOT/evidence"
 ```
 
 The script records the Git SHA, native replay, browser observations, parity results, regression logs, screenshots and distribution checksums in the evidence directory. Some historical tests require independently retained fixtures or the enforced Linux sandbox and report explicit skips. The candidate includes the tests that exercise its offline runtime and public reproduction paths.
@@ -97,14 +112,14 @@ The script records the Git SHA, native replay, browser observations, parity resu
 | Use case | Decision and evidence | Try it |
 | --- | --- | --- |
 | Purchasing | The browser shows how a revoked supplier certificate affects only its dependent orders. A replacement lets OC104 proceed while OC101 still needs an approval. The separate native replay demonstrates blocking, one simulated effect, and receipt recovery. | [Browser scenario](docs/r3/USE_CASE.md) · [Native graph](docs/jury/README.md) |
-| DevOps verification | The native pack checks the exact artifact, target, configuration and approvals. Revoking a shared security review holds the deployments that depend on it. A deployment with independent evidence stays eligible. Staging and production have different requirements. | [Native fixture tests](tests/test_pg35_devops_fixture.py) |
-| Documentary verification | The native record preserves which document version and checks supported an earlier decision. When a replacement changes the active evidence, the earlier decision and its evidence can still be inspected. | [Historical selector tests](tests/test_pg16_historical_selector_routes.py) · [Publication tests](tests/test_pg16_document_publication_report.py) |
+| DevOps verification | The local replay uses CPython's published lifecycle data. The same experimental policy reevaluates the exact simulated deployment revision when Python 3.9 reaches end of life. A production action with independent Python 3.13 evidence can continue. | [Source provenance and replay](docs/competitive/REAL_DATA_PROVENANCE.md) |
+| Documentary verification | The native record preserves the document version, exact proposal revision and checks behind each decision. A replacement review can change the current outcome while the historical decision stays inspectable. The documentary pack reports verification outcomes. | [Historical selector tests](tests/test_pg16_historical_selector_routes.py) · [Publication tests](tests/test_pg16_document_publication_report.py) |
 
 **Future examples.** Access provisioning and compliance review could apply the same evidence and policy pattern. The candidate implements the three scenarios above as fictional browser or native fixtures.
 
 ## Scope and credits
 
-The browser runs a deterministic replay with fictional data. Its eligibility results do not create purchases, effects or receipts. The native fixture and protected simulation use local Relate stores and simulated effects. This candidate has no procurement, payment, ERP, identity provider or live LLM integration. A lost browser profile may remove its local OPFS state.
+The browser runs a deterministic replay with fictional data. Its eligibility results do not create purchases, effects or receipts. The native fixture and protected simulation use local Relate stores and simulated effects. External procurement, payment, ERP and identity systems are outside the demo. The model adapter is configurable. Live model inference has not been demonstrated for this release. A lost browser profile may remove its local OPFS state.
 
 ProofGate was created by DoreCastro. Relate by Neo4j supplies both embedded graph engines. OpenAI Codex assisted implementation, documentation and verification.
 

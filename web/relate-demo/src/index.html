@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <meta name="description" content="A private interactive proof of connected purchasing decisions with Relate WebAssembly.">
+  <meta name="description" content="Explore which proposed actions can proceed after evidence changes. Inspect live purchasing decisions and recorded native gateway runs.">
   <title>ProofGate · Relate decision lab</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.js"></script>
+  <script type="module" src="./jury.js"></script>
 </head>
 <body>
   <a class="skip" href="#workspace">Skip to the decision lab</a>
@@ -19,85 +20,123 @@
     </div>
   </header>
   <main id="workspace">
-    <div id="error" role="alert" hidden></div>
-    <div id="status" role="status" aria-live="polite">Loading the local Relate engine…</div>
-    <section id="challenge" aria-labelledby="challenge-title">
-      <div>
-        <p class="eyebrow">Taller Norte · Fictional scenario</p>
-        <h1 id="challenge-title">Which purchases can proceed?</h1>
-        <p id="challenge-copy">Relate keeps a record of the rules, evidence and decisions that changed.</p>
-      </div>
-      <div id="predict" hidden>
-        <fieldset><legend>Predict the amount released by renewal</legend>
-          <div id="choices" class="choices"></div>
-        </fieldset>
-        <div class="actions">
-          <button id="reveal" type="button" class="primary">Reveal and renew Alfa</button>
-          <button id="explore" type="button">Explore without answering</button>
-        </div>
-      </div>
-    </section>
-    <div id="board" hidden>
-      <section aria-labelledby="overview" class="panel">
-        <div class="section-top"><h2 id="overview">Purchase decisions</h2><span id="cut"></span></div>
-        <div id="totals" class="totals"></div>
-        <label for="history">Decision timeline</label>
-        <div class="history">
-          <select id="history"></select><button id="latest" type="button">Back to latest</button>
-          <button id="compare-cut" type="button">Compare with latest</button>
-        </div>
-        <p id="cut-comparison" class="detail" hidden></p>
-        <div id="orders" class="orders" aria-label="Fictional purchase orders"></div>
-      </section>
-      <aside aria-labelledby="events-title" class="panel">
-        <h2 id="events-title">Change the evidence</h2>
-        <p class="detail">Relate uses Cypher to find the orders that depend on a changed source. ProofGate rechecks the rules.</p>
-        <div id="events" class="event-buttons">
-          <button type="button" data-event="REVOKE_ALFA">Revoke Alfa</button>
-          <button type="button" data-event="POLICY_V2">Publish policy V2</button>
-          <button type="button" data-event="RENEW_ALFA_SHARED">Renew Alfa</button>
-          <button type="button" data-event="REVOKE_BETA">Revoke Beta</button>
-        </div>
-        <details id="impact"><summary>Which orders depend on a source?</summary>
-          <label for="sources">Evidence version</label><select id="sources"></select>
-          <button type="button" id="lookup">Run impact query</button>
-          <div id="impact-result"></div>
-        </details>
-        <details id="query-details"><summary>Event Cypher and parameters</summary><pre id="query"></pre></details>
-      </aside>
-      <section id="explanation" class="panel" aria-labelledby="order-title">
-        <div class="section-top"><h2 id="order-title">Decision and dependencies</h2><span id="order-state"></span></div>
-        <p id="causes" class="detail"></p>
-        <div id="routes"></div>
-        <details><summary>Decision Cypher and parameters</summary><pre id="trace"></pre></details>
-      </section>
-      <section class="panel" aria-labelledby="labs-title">
-        <h2 id="labs-title">Compare hypotheses</h2>
-        <p class="detail">Each comparison runs on a separate Relate graph and leaves this scenario intact.</p>
-        <form id="threshold">
-          <label for="dollars">Operations threshold in USD</label>
-          <div class="threshold-inputs">
-            <input id="dollars" type="text" inputmode="decimal" value="380.00" aria-describedby="threshold-help" maxlength="8">
-            <button type="submit">Preview threshold</button>
-          </div>
-          <input id="slider" type="range" min="0" max="100000" step="1" value="38000" aria-label="Hypothetical threshold in cents">
-          <p id="threshold-help" class="detail">USD 0–1,000. An equal amount does not require a second approval.</p>
-        </form>
-        <div class="actions">
-          <button type="button" id="recover">Compare recovery options</button>
-        </div>
-        <details>
-          <summary>Check incomplete evidence</summary>
-          <div class="actions">
-            <button type="button" data-issue="missing-link">Remove a dependency</button>
-            <button type="button" data-issue="missing-source">Remove a certificate</button>
-            <button type="button" data-issue="conflicting-source">Add conflicting versions</button>
-          </div>
-        </details>
-        <div id="lab-results" aria-live="polite"></div>
-      </section>
+    <div class="case-bar">
+      <label for="case-picker">Decision lab</label>
+      <select id="case-picker" aria-controls="purchasing native-case">
+        <option value="purchase">Purchasing · Live graph</option>
+        <option value="devops">DevOps · Recorded run</option>
+        <option value="document">Documents · Recorded run</option>
+      </select>
+      <a href="#comparison">Compare architectures</a>
     </div>
+    <section id="native-case" class="panel" aria-labelledby="native-title" hidden>
+      <p class="eyebrow">Recorded native Python run</p>
+      <h1 id="native-title"></h1>
+      <p id="native-intro" class="detail"></p>
+      <div id="native-results"></div>
+    </section>
+    <div id="purchasing">
+      <div id="error" role="alert" hidden></div>
+      <div id="status" role="status" aria-live="polite">Loading the local Relate engine…</div>
+      <section id="challenge" aria-labelledby="challenge-title">
+        <div>
+          <p class="eyebrow">Purchasing / Taller Norte · Live Relate WASM</p>
+          <h1 id="challenge-title">Which purchases can proceed?</h1>
+          <p>ProofGate rechecks purchases when their evidence changes. Try renewing Alfa’s certificate.</p>
+          <p id="challenge-copy">Relate keeps a record of the rules, evidence and decisions that changed.</p>
+        </div>
+        <div id="predict" hidden>
+          <fieldset><legend>Predict the amount released by renewal</legend>
+            <div id="choices" class="choices"></div>
+          </fieldset>
+          <div class="actions">
+            <button id="reveal" type="button" class="primary">Reveal and renew Alfa</button>
+            <button id="explore" type="button">Explore without answering</button>
+          </div>
+        </div>
+      </section>
+      <nav class="lab-nav" aria-label="Explore purchasing">
+        <a href="#overview">Propose a purchase</a>
+        <a href="#explanation">Trace a decision</a>
+        <a href="#labs-title">Try a hypothesis</a>
+        <a href="#native-ledger">Inspect a receipt</a>
+      </nav>
+      <div id="board" hidden>
+        <section aria-labelledby="overview" class="panel">
+          <div class="section-top"><h2 id="overview">Purchase decisions</h2><span id="cut"></span></div>
+          <div id="totals" class="totals"></div>
+          <label for="history">Decision timeline</label>
+          <div class="history">
+            <select id="history"></select><button id="latest" type="button">Back to latest</button>
+            <button id="compare-cut" type="button">Compare with latest</button>
+          </div>
+          <p id="cut-comparison" class="detail" hidden></p>
+          <p class="detail">Select a purchase and check whether its proposal is eligible at this point in the timeline.</p>
+          <div id="orders" class="orders" role="group" aria-label="Fictional purchase orders"></div>
+          <div class="actions"><button type="button" id="propose" class="primary">Propose selected purchase</button></div>
+          <div id="proposal-result" aria-live="polite"></div>
+        </section>
+        <aside aria-labelledby="events-title" class="panel">
+          <h2 id="events-title">Change the evidence</h2>
+          <p class="detail">Relate uses Cypher to find the orders that depend on a changed source. ProofGate rechecks the rules.</p>
+          <div id="events" class="event-buttons">
+            <button type="button" data-event="REVOKE_ALFA">Revoke Alfa</button>
+            <button type="button" data-event="POLICY_V2">Publish policy V2</button>
+            <button type="button" data-event="RENEW_ALFA_SHARED">Renew Alfa</button>
+            <button type="button" data-event="REVOKE_BETA">Revoke Beta</button>
+          </div>
+          <details id="impact"><summary>Which orders depend on a source?</summary>
+            <label for="sources">Evidence version</label><select id="sources"></select>
+            <button type="button" id="lookup">Run impact query</button>
+            <div id="impact-result"></div>
+          </details>
+          <details id="query-details"><summary>Event Cypher and parameters</summary><pre id="query"></pre></details>
+        </aside>
+        <section id="explanation" class="panel" aria-labelledby="order-title">
+          <div class="section-top"><h2 id="order-title">Decision and dependencies</h2><span id="order-state"></span></div>
+          <p id="causes" class="detail"></p>
+          <p class="detail">Open a rule to follow the path to its evidence.</p>
+          <div id="routes"></div>
+          <details><summary>Decision Cypher and parameters</summary><pre id="trace"></pre></details>
+        </section>
+        <section class="panel" aria-labelledby="labs-title">
+          <h2 id="labs-title">Compare hypotheses</h2>
+          <p class="detail">Each comparison runs on a separate Relate graph and leaves this scenario intact.</p>
+          <form id="threshold">
+            <label for="dollars">Operations threshold in USD</label>
+            <div class="threshold-inputs">
+              <input id="dollars" type="text" inputmode="decimal" value="380.00" aria-describedby="threshold-help" maxlength="8">
+              <button type="submit">Preview threshold</button>
+            </div>
+            <input id="slider" type="range" min="0" max="100000" step="1" value="38000" aria-label="Hypothetical threshold in cents">
+            <p id="threshold-help" class="detail">USD 0–1,000. An equal amount does not require a second approval.</p>
+          </form>
+          <div class="actions">
+            <button type="button" id="recover">Compare recovery options</button>
+          </div>
+          <details>
+            <summary>Check incomplete evidence</summary>
+            <div class="actions">
+              <button type="button" data-issue="missing-link">Remove a dependency</button>
+              <button type="button" data-issue="missing-source">Remove a certificate</button>
+              <button type="button" data-issue="conflicting-source">Add conflicting versions</button>
+            </div>
+          </details>
+          <div id="lab-results" aria-live="polite"></div>
+        </section>
+      </div>
+      <details id="native-ledger" class="panel"><summary>Inspect a receipt from the native gateway</summary>
+        <p>The browser checks eligibility. The separate Taller Norte native ledger records authorization and simulated execution. Its OC102 receipt survives reopening the database.</p>
+        <div id="receipt-result" aria-live="polite"></div>
+        <a href="./purchase-ledger.json">Open native graph observations (JSON)</a>
+      </details>
+    </div>
+    <details id="comparison" class="panel"><summary>Compare architectures with and without ProofGate</summary>
+      <p>A separate replay proposes the same actions under four execution designs. An unauthorized effect is a simulated action that ran against the scenario’s policy.</p>
+      <div id="architecture-results" aria-live="polite"></div>
+      <a href="./architecture-summary.json">Open measured comparison (JSON)</a>
+    </details>
   </main>
-  <footer>© 2026 DoreCastro · ProofGate creator <span>Fictional proposals · No purchases or payments</span></footer>
+  <footer>© 2026 DoreCastro · ProofGate creator <span>Simulated proposals · Local evidence only</span></footer>
 </body>
 </html>

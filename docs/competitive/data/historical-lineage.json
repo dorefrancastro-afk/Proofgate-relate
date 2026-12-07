@@ -1,0 +1,53 @@
+{
+  "query": "MATCH (p:PurchaseProposal)<-[:EXECUTES]-(a:Action)-[:VERIFIED_BY]->(d:Decision)\n      -[:DEPENDS_ON]->(c:CheckResult)-[:DEPENDS_ON]->(s:SourceVersion)\nWHERE p.order_id='OC101' AND c.rule_id IN ['policy','certificate']\nRETURN DISTINCT d.decision_sequence AS decision, d.status AS status,\n       c.rule_id AS rule, s.source_version_id AS version\nORDER BY decision, rule, version",
+  "rows": [
+    {
+      "decision": 1,
+      "status": "VALIDATED",
+      "rule": "certificate",
+      "version": "certificate-supplier-a-v1"
+    },
+    {
+      "decision": 1,
+      "status": "VALIDATED",
+      "rule": "policy",
+      "version": "policy-operations-v1"
+    },
+    {
+      "decision": 2,
+      "status": "BLOCKED",
+      "rule": "certificate",
+      "version": "certificate-supplier-a-v1"
+    },
+    {
+      "decision": 2,
+      "status": "BLOCKED",
+      "rule": "policy",
+      "version": "policy-operations-v1"
+    },
+    {
+      "decision": 3,
+      "status": "BLOCKED",
+      "rule": "certificate",
+      "version": "certificate-supplier-a-v1"
+    },
+    {
+      "decision": 3,
+      "status": "BLOCKED",
+      "rule": "policy",
+      "version": "policy-operations-v2"
+    },
+    {
+      "decision": 4,
+      "status": "BLOCKED",
+      "rule": "certificate",
+      "version": "certificate-supplier-a-v2"
+    },
+    {
+      "decision": 4,
+      "status": "BLOCKED",
+      "rule": "policy",
+      "version": "policy-operations-v2"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "purchase-390": {
+    "passed_rules": 24,
+    "incomplete": [],
+    "violations": []
+  },
+  "purchase-390-expanded": {
+    "passed_rules": 27,
+    "incomplete": [],
+    "violations": []
+  },
+  "devops-390": {
+    "passed_rules": 22,
+    "incomplete": [],
+    "violations": []
+  },
+  "devops-390-expanded": {
+    "passed_rules": 22,
+    "incomplete": [],
+    "violations": []
+  },
+  "document-390": {
+    "passed_rules": 22,
+    "incomplete": [],
+    "violations": []
+  },
+  "document-390-expanded": {
+    "passed_rules": 22,
+    "incomplete": [],
+    "violations": []
+  },
+  "purchase-1280": {
+    "passed_rules": 24,
+    "incomplete": [],
+    "violations": []
+  },
+  "purchase-1280-expanded": {
+    "passed_rules": 27,
+    "incomplete": [],
+    "violations": []
+  },
+  "devops-1280": {
+    "passed_rules": 22,
+    "incomplete": [],
+    "violations": []
+  },
+  "devops-1280-expanded": {
+    "passed_rules": 22,
+    "incomplete": [],
+    "violations": []
+  },
+  "document-1280": {
+    "passed_rules": 22,
+    "incomplete": [],
+    "violations": []
+  },
+  "document-1280-expanded": {
+    "passed_rules": 22,
+    "incomplete": [],
+    "violations": []
+  }
+}

@@ -7,7 +7,12 @@ import json
 ROOT = Path(__file__).resolve().parent
 FIXTURE = ROOT.parents[1] / "pg03/fixtures"
 PACKAGE = ROOT / "node_modules/@relate/relate-wasm"
-ASSETS = ("index.html", "style.css", "app.js", "rules.js", "graph.js", "worker.js")
+ASSETS = ("index.html", "style.css", "app.js", "rules.js", "graph.js", "worker.js", "jury.js")
+REPORTS = {
+    "purchase-ledger.json": "data/graph-ledger.json",
+    "native-cases.json": "results/native-cases.json",
+    "architecture-summary.json": "data/architecture-summary.json",
+}
 
 
 def encode(value):
@@ -49,6 +54,13 @@ def build():
     dist.mkdir(exist_ok=True)
     for name in ASSETS:
         copy2(ROOT / "src" / name, dist / name)
+    reports = ROOT.parents[1] / "docs/competitive"
+    ledger = json.loads((reports / REPORTS["purchase-ledger.json"]).read_text())
+    graph = ROOT.parents[1] / "docs/jury/taller-norte.rl"
+    if ledger["sha256"] != sha256(graph.read_bytes()).hexdigest():
+        raise ValueError("Native ledger observations belong to a different graph")
+    for name, source in REPORTS.items():
+        copy2(reports / source, dist / name)
     engine = dist / "relate"
     engine.mkdir(exist_ok=True)
     for name in ("relate.js", "relate_bg.wasm"):
@@ -56,7 +68,7 @@ def build():
     copytree(PACKAGE / "snippets", engine / "snippets", dirs_exist_ok=True)
     copy2(ROOT / "RELATE-LICENSE.txt", dist / "RELATE-LICENSE.txt")
     (dist / "inputs.json").write_text(encode(project()) + "\n", encoding="utf-8")
-    names = {*ASSETS, "inputs.json", "RELATE-LICENSE.txt", "relate/relate.js", "relate/relate_bg.wasm",
+    names = {*ASSETS, *REPORTS, "inputs.json", "RELATE-LICENSE.txt", "relate/relate.js", "relate/relate_bg.wasm",
              "relate/snippets/relate-wasm-a53e75858bb6d8c3/js/opfs.js"}
     actual = {file.relative_to(dist).as_posix() for file in dist.rglob("*") if file.is_file()}
     if actual - names - {"SHA256SUMS"} or names - actual:

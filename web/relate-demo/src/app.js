@@ -84,7 +84,7 @@ function text(id, value) { $(id).textContent = value; }
 
 function syncControls() {
   for (const control of document.querySelectorAll(
-    '#start, #reveal, #explore, #choices input, #history, #latest, #compare-cut, #lookup, #threshold button, [data-issue]')) {
+    '#start, #reveal, #explore, #propose, #orders button, #choices input, #history, #latest, #compare-cut, #lookup, #threshold button, [data-issue]')) {
     control.disabled = busy;
   }
   if (!view) return;
@@ -205,8 +205,11 @@ function drawOrders(orders) {
 }
 
 function drawOrder(order) {
+  $('proposal-result').replaceChildren();
+  text('propose', 'Propose ' + order.order_id);
   text('order-title', order.order_id + ' · Decision and dependencies');
   text('order-state', LABEL[order.state]);
+  $('order-state').className = order.state.toLowerCase();
   const causes = order.active_causes.map(reason => REASONS[reason] ?? reason);
   const resolved = order.resolved_causes.map(reason => REASONS[reason] ?? reason);
   text('causes', (causes.length ? causes.join(' · ') : 'All required checks passed.')
@@ -302,6 +305,17 @@ function showLab(data, rows) {
 $('start').onclick = () => start(false, false);
 $('reveal').onclick = () => change('RENEW_ALFA_SHARED', true);
 $('explore').onclick = () => { predict = false; updateChallenge(view); text('status', 'Explore the saved events or try a hypothesis.'); };
+$('propose').onclick = () => action(async () => {
+  const result = await send('proposal', {id: orderId, step: view.step});
+  const description = result.causes.map(reason => REASONS[reason] ?? reason).join(' · ');
+  const evidence = element('details');
+  evidence.append(element('summary', 'Bound proposal SHA-256'), element('code', result.hash));
+  $('proposal-result').replaceChildren(
+    element('strong', result.id + ' at T' + result.step + ' · ' + LABEL[result.state]),
+    element('p', description || 'All required checks passed.'),
+    element('p', 'Browser eligibility check only. Authorization and execution require the native gateway.'), evidence);
+  return 'Proposal evaluated against the selected graph cut.';
+});
 $('events').onclick = ({target}) => { if (target.dataset.event) change(target.dataset.event); };
 $('history').onchange = () => action(async () => {
   show(await send('snapshot', {step: Number($('history').value)}));
@@ -381,9 +395,20 @@ window.addEventListener('pagehide', () => {
   for (const open of requests.values()) clearTimeout(open.timer);
   requests.clear();
 });
+let purchaseOpened = false;
+function openPurchasing() {
+  if (purchaseOpened) return;
+  purchaseOpened = true;
+  start(true, true);
+}
+
+$('case-picker').addEventListener('change', () => {
+  if ($('case-picker').value === 'purchase') openPurchasing();
+});
 window.addEventListener('pageshow', event => {
   if (!event.persisted) return;
   busy = false;
-  start(true, true);
+  purchaseOpened = false;
+  if ($('case-picker').value === 'purchase') openPurchasing();
 });
-start(true, true);
+if (!['devops', 'document'].includes(new URLSearchParams(location.search).get('case'))) openPurchasing();

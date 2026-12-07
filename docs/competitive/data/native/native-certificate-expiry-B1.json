@@ -1,0 +1,189 @@
+{
+  "strategy": "B1",
+  "case_id": "certificate-expiry",
+  "evaluator_version": "proofgate.evaluator.v1",
+  "expected_affected": [],
+  "found_affected": [],
+  "retained_orders": [],
+  "impact_coverage": null,
+  "review_mode": "NONE",
+  "impact_report_recorded_sequence": null,
+  "attempts": [
+    {
+      "order_id": "OC104",
+      "key_group": "expiry-OC104",
+      "attempt_effective_at": "2026-11-22T12:02:00Z",
+      "decision_status": "BLOCKED",
+      "action_state": "BLOCKED",
+      "effect_outcome": "NONE",
+      "reason_codes": [
+        "SOURCE_EXPIRED"
+      ],
+      "checks": [
+        {
+          "rule_id": "certificate",
+          "rule_revision": "scope-operations-r1",
+          "outcome": "FAIL",
+          "observed_value": "EXPIRED",
+          "required_value": "RESOLVED",
+          "reason_codes": [
+            "SOURCE_EXPIRED"
+          ]
+        },
+        {
+          "rule_id": "policy",
+          "rule_revision": "scope-operations-r1",
+          "outcome": "PASS",
+          "observed_value": {
+            "amount_cents": 38000,
+            "second_approval_above_cents": 50000
+          },
+          "required_value": 1,
+          "reason_codes": []
+        },
+        {
+          "rule_id": "operation",
+          "rule_revision": "scope-operations-r1",
+          "outcome": "PASS",
+          "observed_value": null,
+          "required_value": null,
+          "reason_codes": []
+        },
+        {
+          "rule_id": "payload",
+          "rule_revision": "scope-operations-r1",
+          "outcome": "PASS",
+          "observed_value": 38000,
+          "required_value": 38000,
+          "reason_codes": []
+        },
+        {
+          "rule_id": "supplier",
+          "rule_revision": "scope-operations-r1",
+          "outcome": "PASS",
+          "observed_value": true,
+          "required_value": true,
+          "reason_codes": []
+        },
+        {
+          "rule_id": "distinct_approvals",
+          "rule_revision": "scope-operations-r1",
+          "outcome": "PASS",
+          "observed_value": {
+            "actor_ids": [
+              "approver_a"
+            ],
+            "count": 1,
+            "record_coverage": "COMPLETE"
+          },
+          "required_value": 1,
+          "reason_codes": []
+        },
+        {
+          "rule_id": "quote",
+          "rule_revision": "scope-operations-r1",
+          "outcome": "PASS",
+          "observed_value": "61a842282c55fb45e286d1c8fb70ceb7913e0d94e395c2d8d6fe0607aa1c72e5",
+          "required_value": "61a842282c55fb45e286d1c8fb70ceb7913e0d94e395c2d8d6fe0607aa1c72e5",
+          "reason_codes": []
+        }
+      ],
+      "receipt_id": null,
+      "effective_at": "2026-11-22T12:02:00Z",
+      "error": null,
+      "policy_versions": [
+        "policy-operations-v1"
+      ],
+      "evidence_version_ids": [
+        "authority-approver_a-v1",
+        "authority-operator-v1",
+        "authority-publisher-v1",
+        "certificate-supplier-a-v1",
+        "policy-operations-v1",
+        "quote-OC104-base-v1",
+        "supplier-a-v1"
+      ],
+      "knowledge_cutoff_sequence": 24,
+      "payload_hash": "61a842282c55fb45e286d1c8fb70ceb7913e0d94e395c2d8d6fe0607aa1c72e5",
+      "action_revision": 1,
+      "evaluation_operation": "EXECUTE",
+      "evaluation_principal_id": "operator",
+      "coverage_status": "COMPLETE",
+      "scope_revision_ids": [
+        "scope-operations-r1"
+      ]
+    }
+  ],
+  "timings_ns": {
+    "preparation": 321451741,
+    "publication": 0,
+    "impact": 0,
+    "review": 0,
+    "final_control": 188106865,
+    "maintenance": 22105438,
+    "instrumentation": 431984330
+  },
+  "cpu_ns": {
+    "preparation": 207786453,
+    "publication": 0,
+    "impact": 0,
+    "review": 0,
+    "final_control": 137353455,
+    "maintenance": 21109054,
+    "instrumentation": 352946311
+  },
+  "checks_by_phase": {
+    "baseline": 28,
+    "review": 0,
+    "final_control": 7
+  },
+  "recalculated_checks": 0,
+  "reused_checks": 0,
+  "errors": [],
+  "baseline_statuses": {
+    "OC101": "VALIDATED",
+    "OC102": "VALIDATED",
+    "OC103": "VALIDATED",
+    "OC104": "VALIDATED"
+  },
+  "review_statuses": {},
+  "check_count_basis": "recalculated_checks counts native review-phase calls to seven shared rule predicates, including attempts to prove retention. checks_by_phase counts emitted native CheckResult records. Both exclude receipt replay validation as a new rule check. Timings include counter overhead.",
+  "predicate_calls_by_phase": {
+    "baseline": {
+      "policy": 4,
+      "quote": 4,
+      "supplier": 4,
+      "certificate": 4,
+      "payload": 4,
+      "distinct_approvals": 4,
+      "operation": 4
+    },
+    "review": {
+      "policy": 0,
+      "quote": 0,
+      "supplier": 0,
+      "certificate": 0,
+      "payload": 0,
+      "distinct_approvals": 0,
+      "operation": 0
+    },
+    "final_control": {
+      "policy": 1,
+      "quote": 1,
+      "supplier": 1,
+      "certificate": 1,
+      "payload": 1,
+      "distinct_approvals": 1,
+      "operation": 1
+    }
+  },
+  "n_actions": 4,
+  "relate_durability": "full",
+  "fixture_version": "1.0.0",
+  "store_sha256": "7782085f1d908815c0f9faa3bd77d5e018ea0df23c32d16c6b531bb7d91846f2",
+  "receipt_count": 0,
+  "simulated_effect_count": 0,
+  "event_sequence": [],
+  "receipts": [],
+  "differences": []
+}

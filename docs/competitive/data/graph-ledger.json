@@ -1,0 +1,190 @@
+{
+  "sha256": "8121516a84b4d23f57dd27e4b6f68b0f23972f0c8b024542bc0412194deae812",
+  "observations": {
+    "orders": [
+      {
+        "order_id": "OC101",
+        "state": "BLOCKED"
+      },
+      {
+        "order_id": "OC102",
+        "state": "EXECUTED"
+      },
+      {
+        "order_id": "OC103",
+        "state": "VALIDATED"
+      },
+      {
+        "order_id": "OC104",
+        "state": "VALIDATED"
+      }
+    ],
+    "decisions": [
+      {
+        "order_id": "OC101",
+        "sequence": 1,
+        "status": "VALIDATED",
+        "coverage": "COMPLETE",
+        "reasons": "[]",
+        "cutoff": 24
+      },
+      {
+        "order_id": "OC101",
+        "sequence": 2,
+        "status": "BLOCKED",
+        "coverage": "COMPLETE",
+        "reasons": "[\"CERTIFICATE_REVOKED\"]",
+        "cutoff": 26
+      },
+      {
+        "order_id": "OC101",
+        "sequence": 3,
+        "status": "BLOCKED",
+        "coverage": "COMPLETE",
+        "reasons": "[\"CERTIFICATE_REVOKED\"]",
+        "cutoff": 26
+      },
+      {
+        "order_id": "OC102",
+        "sequence": 1,
+        "status": "VALIDATED",
+        "coverage": "COMPLETE",
+        "reasons": "[]",
+        "cutoff": 24
+      },
+      {
+        "order_id": "OC102",
+        "sequence": 2,
+        "status": "VALIDATED",
+        "coverage": "COMPLETE",
+        "reasons": "[]",
+        "cutoff": 26
+      },
+      {
+        "order_id": "OC103",
+        "sequence": 1,
+        "status": "VALIDATED",
+        "coverage": "COMPLETE",
+        "reasons": "[]",
+        "cutoff": 24
+      },
+      {
+        "order_id": "OC104",
+        "sequence": 1,
+        "status": "VALIDATED",
+        "coverage": "COMPLETE",
+        "reasons": "[]",
+        "cutoff": 24
+      },
+      {
+        "order_id": "OC104",
+        "sequence": 2,
+        "status": "BLOCKED",
+        "coverage": "COMPLETE",
+        "reasons": "[\"CERTIFICATE_REVOKED\"]",
+        "cutoff": 26
+      },
+      {
+        "order_id": "OC104",
+        "sequence": 3,
+        "status": "VALIDATED",
+        "coverage": "COMPLETE",
+        "reasons": "[]",
+        "cutoff": 30
+      }
+    ],
+    "current_decisions": [
+      {
+        "order_id": "OC101",
+        "sequence": 3,
+        "cutoff": 26
+      },
+      {
+        "order_id": "OC102",
+        "sequence": 2,
+        "cutoff": 26
+      },
+      {
+        "order_id": "OC103",
+        "sequence": 1,
+        "cutoff": 24
+      },
+      {
+        "order_id": "OC104",
+        "sequence": 3,
+        "cutoff": 30
+      }
+    ],
+    "changes": [
+      {
+        "event": "REVOKE_SOURCE",
+        "source": "certificate-supplier-a-v1",
+        "sequence": 25,
+        "details": "{\"authority_version_id\":\"authority-publisher-v1\",\"fingerprint\":\"3c65d6611cb481c3dbade541d64ff2859b3a89ca1f5ad2b03601b95b8b24ab49\",\"request_id\":\"taller-norte:certificate-supplier-a-v1:publish\"}"
+      },
+      {
+        "event": "PUBLISH_SOURCE",
+        "source": "certificate-supplier-a-v2",
+        "sequence": 30,
+        "details": "{\"authority_version_id\":\"authority-publisher-v1\",\"fingerprint\":\"b7e1ffe48550608f3c0a300543047d1824fa5f6e892bf2e14d86016de44e151d\",\"request_id\":\"taller-norte-replacement-publication\",\"supersedes_version_id\":\"certificate-supplier-a-v1\"}"
+      }
+    ],
+    "oc101_checks": [
+      {
+        "rule": "certificate",
+        "outcome": "FAIL",
+        "observed": "\"REVOKED\"",
+        "required": "\"RESOLVED\""
+      },
+      {
+        "rule": "distinct_approvals",
+        "outcome": "PASS",
+        "observed": "{\"actor_ids\":[\"approver_a\"],\"count\":1,\"record_coverage\":\"COMPLETE\"}",
+        "required": "1"
+      },
+      {
+        "rule": "policy",
+        "outcome": "PASS",
+        "observed": "{\"amount_cents\":45000,\"second_approval_above_cents\":50000}",
+        "required": "1"
+      }
+    ],
+    "oc101_sources": [
+      {
+        "rule": "certificate",
+        "source": "certificate-supplier-a-v1"
+      },
+      {
+        "rule": "policy",
+        "source": "policy-operations-v1"
+      }
+    ],
+    "replacements": [
+      {
+        "replaced": "certificate-supplier-a-v1",
+        "replacement": "certificate-supplier-a-v2"
+      }
+    ],
+    "source_origins": [
+      {
+        "origin": "fixture:PG03-v1.0.0"
+      }
+    ],
+    "receipt_counts": [
+      {
+        "order_id": "OC102",
+        "total": 1
+      }
+    ],
+    "simulated_effects": [
+      {
+        "total": 1
+      }
+    ]
+  },
+  "receipts": [
+    {
+      "receipt_id": "b2a845bd3238efd860d5d327aeb38fa3abee3d139ea47af82502c073e1cc35c9"
+    }
+  ]
+}

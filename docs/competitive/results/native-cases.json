@@ -1,0 +1,200 @@
+{
+  "devops": {
+    "actions": [
+      {
+        "after": {
+          "approval_count": 2,
+          "artifact_check": "PASS",
+          "decision": "BLOCKED",
+          "environment_rule": "production_approvals",
+          "payload_sha256": "4411f921c778a2165292b8d8f62422bf4ba9675e727518a94297b8feaf51cca6",
+          "revision": 1,
+          "security_check": "FAIL",
+          "source_sha256": "dbfde458d42f08bef63d5aa71ca6768f469bd23626e7d8d76a59504fd3024317",
+          "source_version": "review-prod39-acedd6c53cab",
+          "support_status": "end-of-life"
+        },
+        "artifact_sha256": "0f9c5e051d697dcefabc9842035a519706380ca9fcc82ba3152483eb5df7aec7",
+        "before": {
+          "approval_count": 2,
+          "artifact_check": "PASS",
+          "decision": "VALIDATED",
+          "environment_rule": "production_approvals",
+          "payload_sha256": "4411f921c778a2165292b8d8f62422bf4ba9675e727518a94297b8feaf51cca6",
+          "revision": 1,
+          "security_check": "PASS",
+          "source_sha256": "56d77c6a91e1161e2e0ff8eea70a78bc25746e3b91240da512813d93ac72cfdb",
+          "source_version": "review-prod39-e5f12da3e8ec",
+          "support_status": "security"
+        },
+        "case_id": "production-39",
+        "environment": "production",
+        "python_branch": "3.9",
+        "target": "fixture/runtime-3.9/production"
+      },
+      {
+        "after": {
+          "approval_count": 2,
+          "artifact_check": "PASS",
+          "decision": "VALIDATED",
+          "environment_rule": "production_approvals",
+          "payload_sha256": "f862133390a3e87e41e75cdaf1a45b9c66a76d87e6bb410f0cfd391631fb0373",
+          "revision": 1,
+          "security_check": "PASS",
+          "source_sha256": "56d77c6a91e1161e2e0ff8eea70a78bc25746e3b91240da512813d93ac72cfdb",
+          "source_version": "review-prod313-e5f12da3e8ec",
+          "support_status": "bugfix"
+        },
+        "artifact_sha256": "1fe76dd51397b836c4873447a593f1f72c1900a6c84930b702307341e9fd887c",
+        "before": {
+          "approval_count": 2,
+          "artifact_check": "PASS",
+          "decision": "VALIDATED",
+          "environment_rule": "production_approvals",
+          "payload_sha256": "f862133390a3e87e41e75cdaf1a45b9c66a76d87e6bb410f0cfd391631fb0373",
+          "revision": 1,
+          "security_check": "PASS",
+          "source_sha256": "56d77c6a91e1161e2e0ff8eea70a78bc25746e3b91240da512813d93ac72cfdb",
+          "source_version": "review-prod313-e5f12da3e8ec",
+          "support_status": "bugfix"
+        },
+        "case_id": "production-313",
+        "environment": "production",
+        "python_branch": "3.13",
+        "target": "fixture/runtime-3.13/production"
+      },
+      {
+        "after": {
+          "approval_count": 1,
+          "artifact_check": "PASS",
+          "decision": "BLOCKED",
+          "environment_rule": "staging_approvals",
+          "payload_sha256": "420d9df82907b841d82bbac9d6ecc751dd959078756b503e7b9e03edbe056c23",
+          "revision": 1,
+          "security_check": "FAIL",
+          "source_sha256": "dbfde458d42f08bef63d5aa71ca6768f469bd23626e7d8d76a59504fd3024317",
+          "source_version": "review-staging39-acedd6c53cab",
+          "support_status": "end-of-life"
+        },
+        "artifact_sha256": "0f9c5e051d697dcefabc9842035a519706380ca9fcc82ba3152483eb5df7aec7",
+        "before": {
+          "approval_count": 1,
+          "artifact_check": "PASS",
+          "decision": "VALIDATED",
+          "environment_rule": "staging_approvals",
+          "payload_sha256": "420d9df82907b841d82bbac9d6ecc751dd959078756b503e7b9e03edbe056c23",
+          "revision": 1,
+          "security_check": "PASS",
+          "source_sha256": "56d77c6a91e1161e2e0ff8eea70a78bc25746e3b91240da512813d93ac72cfdb",
+          "source_version": "review-staging39-e5f12da3e8ec",
+          "support_status": "security"
+        },
+        "case_id": "staging-39",
+        "environment": "staging",
+        "python_branch": "3.9",
+        "target": "fixture/runtime-3.9/staging"
+      }
+    ],
+    "effects": {
+      "ExecutionKey": 0,
+      "ExecutionReceipt": 0,
+      "SimulatedExecution": 0
+    },
+    "provenance": {
+      "local_scenario": "Simulated deployment, grants, test report and lifecycle policy projection",
+      "native_review_origin": "fictional_fixture",
+      "public_source": "Python Developer\u2019s Guide historical release-cycle.json"
+    },
+    "snapshots": [
+      {
+        "commit": "e5f12da3e8ecdefa7ca61d261f55fac88493bf15",
+        "commit_url": "https://github.com/python/devguide/commit/e5f12da3e8ecdefa7ca61d261f55fac88493bf15",
+        "file": "before.json",
+        "git_blob_sha1": "abdcd1869af6f6c053e7ac052ecac9c1c9e9604d",
+        "github_commit_verification": "valid",
+        "label": "before",
+        "license_sha256": "bf474cdfd02e162603358e4e3615182018cad27593d2bf5e75ca13e4a5a6af0c",
+        "license_url": "https://raw.githubusercontent.com/python/devguide/e5f12da3e8ecdefa7ca61d261f55fac88493bf15/LICENSE",
+        "published_at": "2025-10-30T16:26:56Z",
+        "retrieved_at": "2026-12-07T16:29:59Z",
+        "sha256": "56d77c6a91e1161e2e0ff8eea70a78bc25746e3b91240da512813d93ac72cfdb",
+        "url": "https://raw.githubusercontent.com/python/devguide/e5f12da3e8ecdefa7ca61d261f55fac88493bf15/include/release-cycle.json"
+      },
+      {
+        "commit": "acedd6c53cabda272e29b1f92b2304eb310cbac7",
+        "commit_url": "https://github.com/python/devguide/commit/acedd6c53cabda272e29b1f92b2304eb310cbac7",
+        "file": "after.json",
+        "git_blob_sha1": "26436bf003eb6a5fe928276d80f009f4c9bb9a69",
+        "github_commit_verification": "valid",
+        "label": "after",
+        "license_sha256": "bf474cdfd02e162603358e4e3615182018cad27593d2bf5e75ca13e4a5a6af0c",
+        "license_url": "https://raw.githubusercontent.com/python/devguide/acedd6c53cabda272e29b1f92b2304eb310cbac7/LICENSE",
+        "published_at": "2025-10-31T19:48:46Z",
+        "retrieved_at": "2026-12-07T16:30:00Z",
+        "sha256": "dbfde458d42f08bef63d5aa71ca6768f469bd23626e7d8d76a59504fd3024317",
+        "url": "https://raw.githubusercontent.com/python/devguide/acedd6c53cabda272e29b1f92b2304eb310cbac7/include/release-cycle.json"
+      }
+    ]
+  },
+  "document": {
+    "action": "verify_publication",
+    "decisions": [
+      {
+        "cutoff": 9,
+        "decision": "VALIDATED",
+        "payload_sha256": "7f9f4e5dfbc68a8dad399ce53f2cd5e83b50417cde18f2913d4c1ebdda238914",
+        "reasons": [],
+        "revision": 1
+      },
+      {
+        "cutoff": 10,
+        "decision": "BLOCKED",
+        "payload_sha256": "a9e532d861eb48b3d483af683a4df9aa6c9b86627156c65b62d3b5cfb5df51ec",
+        "reasons": [
+          "APPROVAL_REQUIRED",
+          "EVIDENCE_REQUIRED"
+        ],
+        "revision": 2
+      },
+      {
+        "cutoff": 11,
+        "decision": "REVIEW_REQUIRED",
+        "payload_sha256": "a9e532d861eb48b3d483af683a4df9aa6c9b86627156c65b62d3b5cfb5df51ec",
+        "reasons": [
+          "EVIDENCE_REQUIRED"
+        ],
+        "revision": 2
+      },
+      {
+        "cutoff": 12,
+        "decision": "VALIDATED",
+        "payload_sha256": "a9e532d861eb48b3d483af683a4df9aa6c9b86627156c65b62d3b5cfb5df51ec",
+        "reasons": [],
+        "revision": 2
+      }
+    ],
+    "dependent_action": {
+      "execution_status": "REJECTED",
+      "fresh_verification": "VALIDATED",
+      "payload_sha256": "a9e532d861eb48b3d483af683a4df9aa6c9b86627156c65b62d3b5cfb5df51ec",
+      "reason": "UNAUTHORIZED",
+      "revision": 2
+    },
+    "effects": {
+      "ExecutionKey": 0,
+      "ExecutionReceipt": 0,
+      "SimulatedExecution": 0
+    },
+    "observed_reviews": [
+      {
+        "revision": 1,
+        "version": "fixture-document-review-v1"
+      },
+      {
+        "revision": 2,
+        "version": "fixture-document-review-v2"
+      }
+    ]
+  },
+  "schema_version": 1
+}

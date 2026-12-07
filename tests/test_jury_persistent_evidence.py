@@ -25,6 +25,10 @@ def decision_label(decision):
 
 
 class JuryPersistentEvidenceTests(unittest.TestCase):
+    def test_browser_receipt_report_matches_read_only_native_inspection(self):
+        bundled = json.loads((ROOT / "docs/competitive/data/graph-ledger.json").read_bytes())
+        self.assertEqual(bundled, inspect_graph(JURY / "taller-norte.rl"))
+
     def test_readme_claims_match_both_saved_graphs(self):
         pins = {name: digest for digest, name in (line.split() for line in (JURY / "SHA256SUMS").read_text().splitlines())}
         readme = (ROOT / "README.md").read_text(encoding="utf-8").splitlines()

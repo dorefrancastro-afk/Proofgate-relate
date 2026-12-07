@@ -122,3 +122,25 @@ test('all twelve valid event orders preserve the same final decisions and their 
     } finally { db.free(); }
   }
 });
+
+test('proposals use the selected cut and fail closed when a recorded path is missing', async () => {
+  const {open} = await import('./graph_harness.mjs');
+  const {db, graph} = open();
+  try {
+    await graph.open();
+    await graph.apply({type: 'REVOKE_ALFA'});
+    await graph.apply({type: 'POLICY_V2'});
+    const current = graph.snapshot();
+    assert.equal((await graph.assessProposal(0, 'OC101')).state, 'VALIDATED');
+    const held = await graph.assessProposal(2, 'OC101');
+    assert.equal(held.state, 'BLOCKED');
+    assert.deepEqual(held.causes, ['APPROVAL_REQUIRED', 'CERTIFICATE_REVOKED']);
+    assert.match(held.hash, /^[a-f0-9]{64}$/);
+    assert.deepEqual(graph.snapshot(), current);
+    await assert.rejects(graph.assessProposal(2, 'outside-scenario'), /Select a purchase/);
+    await graph.evidenceIssue('missing-link');
+    const unproven = await graph.assessProposal(2, 'OC104');
+    assert.equal(unproven.state, 'REVIEW_REQUIRED');
+    assert.deepEqual(unproven.causes, ['DEPENDENCY_UNPROVEN']);
+  } finally { db.free(); }
+});

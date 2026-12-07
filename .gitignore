@@ -15,6 +15,7 @@ __pycache__/
 *.rl
 !/docs/jury/taller-norte.rl
 !/docs/jury/taller-norte-web.rl
+!/docs/competitive/results/jury-agent.rl
 *.rl.*
 *.whl
 *.zip

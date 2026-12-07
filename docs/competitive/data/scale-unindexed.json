@@ -1,0 +1,718 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "architecture": "x86_64",
+  "python": "3.12.14",
+  "relate": "1.2.0",
+  "queries": {
+    "full": "MATCH (s:Evidence)<-[:USES]-(d:Decision)<-[:HAS]-(a:Action) RETURN a.id AS id, d.amount AS amount, s.valid AS valid, s.threshold AS threshold",
+    "selective": "MATCH (s:Evidence {id:$source})<-[:USES]-(d:Decision)<-[:HAS]-(a:Action) RETURN a.id AS id, d.amount AS amount, s.valid AS valid, s.threshold AS threshold",
+    "single": "MATCH (a:Action {id:$action})-[:HAS]->(d:Decision)-[:USES]->(s:Evidence) RETURN a.id AS id, d.amount AS amount, s.valid AS valid, s.threshold AS threshold",
+    "source_first_single": "MATCH (s:Evidence)<-[:USES]-(d:Decision)<-[:HAS]-(a:Action {id:$action}) RETURN a.id AS id, d.amount AS amount, s.valid AS valid, s.threshold AS threshold"
+  },
+  "cells": [
+    {
+      "nodes": 100,
+      "actions": 45,
+      "edges": 90,
+      "affected": 5,
+      "input_sha256": "f932639d0f232abaf7ffbfd7d53e7ce29b52c81f52a9f526f6b6c04638196230",
+      "result_sha256": "3ff6d1ec7dfc01d1779a611c6239a12f4fa36d3bc439cd4da066dd7817ef260d",
+      "graph_sha256": "8c1a089f668aa34a0b4f533cd77e0aa9d4a6260eac4334931971991b82f6adfe",
+      "file_bytes": 53248,
+      "build_seed_check_and_close_ns": 39419583,
+      "reopen_ns": 702959,
+      "first_read_ns": 312672,
+      "process_peak_rss_kib": 33960,
+      "samples": [
+        {
+          "repetition": 0,
+          "warmup": true,
+          "arm": "selective",
+          "query_ns": 233465,
+          "evaluate_ns": 2785,
+          "query_and_evaluate_ns": 236250,
+          "reevaluated_actions": 5
+        },
+        {
+          "repetition": 0,
+          "warmup": true,
+          "arm": "full",
+          "query_ns": 404368,
+          "evaluate_ns": 8442,
+          "query_and_evaluate_ns": 412810,
+          "reevaluated_actions": 45,
+          "source_first_single_ns": 299688,
+          "single_projected_authorization_ns": 270179
+        },
+        {
+          "repetition": 1,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 340844,
+          "evaluate_ns": 8823,
+          "query_and_evaluate_ns": 349667,
+          "reevaluated_actions": 45
+        },
+        {
+          "repetition": 1,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 182890,
+          "evaluate_ns": 1102,
+          "query_and_evaluate_ns": 183992,
+          "reevaluated_actions": 5,
+          "single_projected_authorization_ns": 234897,
+          "source_first_single_ns": 191182
+        },
+        {
+          "repetition": 2,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 210080,
+          "evaluate_ns": 1302,
+          "query_and_evaluate_ns": 211382,
+          "reevaluated_actions": 5
+        },
+        {
+          "repetition": 2,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 275347,
+          "evaluate_ns": 7702,
+          "query_and_evaluate_ns": 283049,
+          "reevaluated_actions": 45,
+          "source_first_single_ns": 188508,
+          "single_projected_authorization_ns": 184843
+        },
+        {
+          "repetition": 3,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 384828,
+          "evaluate_ns": 8011,
+          "query_and_evaluate_ns": 392839,
+          "reevaluated_actions": 45
+        },
+        {
+          "repetition": 3,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 196110,
+          "evaluate_ns": 1192,
+          "query_and_evaluate_ns": 197302,
+          "reevaluated_actions": 5,
+          "single_projected_authorization_ns": 182039,
+          "source_first_single_ns": 167547
+        },
+        {
+          "repetition": 4,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 132366,
+          "evaluate_ns": 831,
+          "query_and_evaluate_ns": 133197,
+          "reevaluated_actions": 5
+        },
+        {
+          "repetition": 4,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 277700,
+          "evaluate_ns": 7421,
+          "query_and_evaluate_ns": 285121,
+          "reevaluated_actions": 45,
+          "source_first_single_ns": 252002,
+          "single_projected_authorization_ns": 189881
+        },
+        {
+          "repetition": 5,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 282007,
+          "evaluate_ns": 7621,
+          "query_and_evaluate_ns": 289628,
+          "reevaluated_actions": 45
+        },
+        {
+          "repetition": 5,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 140528,
+          "evaluate_ns": 1142,
+          "query_and_evaluate_ns": 141670,
+          "reevaluated_actions": 5,
+          "single_projected_authorization_ns": 169420,
+          "source_first_single_ns": 137083
+        },
+        {
+          "repetition": 6,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 152555,
+          "evaluate_ns": 1082,
+          "query_and_evaluate_ns": 153637,
+          "reevaluated_actions": 5
+        },
+        {
+          "repetition": 6,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 315706,
+          "evaluate_ns": 7051,
+          "query_and_evaluate_ns": 322757,
+          "reevaluated_actions": 45,
+          "source_first_single_ns": 199515,
+          "single_projected_authorization_ns": 199065
+        },
+        {
+          "repetition": 7,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 226545,
+          "evaluate_ns": 7401,
+          "query_and_evaluate_ns": 233946,
+          "reevaluated_actions": 45
+        },
+        {
+          "repetition": 7,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 106287,
+          "evaluate_ns": 791,
+          "query_and_evaluate_ns": 107078,
+          "reevaluated_actions": 5,
+          "single_projected_authorization_ns": 131324,
+          "source_first_single_ns": 183421
+        }
+      ]
+    },
+    {
+      "nodes": 1000,
+      "actions": 495,
+      "edges": 990,
+      "affected": 50,
+      "input_sha256": "c5dc860b8e907de3ba3761853f70bd430fd151ecb4eecfdcc40fcf6483f285c1",
+      "result_sha256": "d6a06c6396e18e8e4e061285e07fcbccfacc95d0aa2ffb5715e1eb0886af48ae",
+      "graph_sha256": "9a096f5a8bab3e5eb246e2c68d7e613e44184439b1b9fef17f5135727013373f",
+      "file_bytes": 229376,
+      "build_seed_check_and_close_ns": 65744268,
+      "reopen_ns": 4319618,
+      "first_read_ns": 373061,
+      "process_peak_rss_kib": 35336,
+      "samples": [
+        {
+          "repetition": 0,
+          "warmup": true,
+          "arm": "selective",
+          "query_ns": 403476,
+          "evaluate_ns": 11227,
+          "query_and_evaluate_ns": 414703,
+          "reevaluated_actions": 50
+        },
+        {
+          "repetition": 0,
+          "warmup": true,
+          "arm": "full",
+          "query_ns": 2088196,
+          "evaluate_ns": 101480,
+          "query_and_evaluate_ns": 2189676,
+          "reevaluated_actions": 495,
+          "source_first_single_ns": 899278,
+          "single_projected_authorization_ns": 687155
+        },
+        {
+          "repetition": 1,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 2130047,
+          "evaluate_ns": 97404,
+          "query_and_evaluate_ns": 2227451,
+          "reevaluated_actions": 495
+        },
+        {
+          "repetition": 1,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 423646,
+          "evaluate_ns": 10566,
+          "query_and_evaluate_ns": 434212,
+          "reevaluated_actions": 50,
+          "single_projected_authorization_ns": 640947,
+          "source_first_single_ns": 655479
+        },
+        {
+          "repetition": 2,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 319813,
+          "evaluate_ns": 10065,
+          "query_and_evaluate_ns": 329878,
+          "reevaluated_actions": 50
+        },
+        {
+          "repetition": 2,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 1845266,
+          "evaluate_ns": 99667,
+          "query_and_evaluate_ns": 1944933,
+          "reevaluated_actions": 495,
+          "source_first_single_ns": 843276,
+          "single_projected_authorization_ns": 1144701
+        },
+        {
+          "repetition": 3,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 2193561,
+          "evaluate_ns": 110033,
+          "query_and_evaluate_ns": 2303594,
+          "reevaluated_actions": 495
+        },
+        {
+          "repetition": 3,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 444737,
+          "evaluate_ns": 11577,
+          "query_and_evaluate_ns": 456314,
+          "reevaluated_actions": 50,
+          "single_projected_authorization_ns": 960920,
+          "source_first_single_ns": 642089
+        },
+        {
+          "repetition": 4,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 396886,
+          "evaluate_ns": 10155,
+          "query_and_evaluate_ns": 407041,
+          "reevaluated_actions": 50
+        },
+        {
+          "repetition": 4,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 2193301,
+          "evaluate_ns": 90564,
+          "query_and_evaluate_ns": 2283865,
+          "reevaluated_actions": 495,
+          "source_first_single_ns": 752301,
+          "single_projected_authorization_ns": 820652
+        },
+        {
+          "repetition": 5,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 1976500,
+          "evaluate_ns": 101700,
+          "query_and_evaluate_ns": 2078200,
+          "reevaluated_actions": 495
+        },
+        {
+          "repetition": 5,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 1094592,
+          "evaluate_ns": 7291,
+          "query_and_evaluate_ns": 1101883,
+          "reevaluated_actions": 50,
+          "single_projected_authorization_ns": 611774,
+          "source_first_single_ns": 557654
+        },
+        {
+          "repetition": 6,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 268647,
+          "evaluate_ns": 6259,
+          "query_and_evaluate_ns": 274906,
+          "reevaluated_actions": 50
+        },
+        {
+          "repetition": 6,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 1627845,
+          "evaluate_ns": 91986,
+          "query_and_evaluate_ns": 1719831,
+          "reevaluated_actions": 495,
+          "source_first_single_ns": 669875,
+          "single_projected_authorization_ns": 740544
+        },
+        {
+          "repetition": 7,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 1773340,
+          "evaluate_ns": 69552,
+          "query_and_evaluate_ns": 1842892,
+          "reevaluated_actions": 495
+        },
+        {
+          "repetition": 7,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 419410,
+          "evaluate_ns": 7341,
+          "query_and_evaluate_ns": 426751,
+          "reevaluated_actions": 50,
+          "single_projected_authorization_ns": 766873,
+          "source_first_single_ns": 1267563
+        }
+      ]
+    },
+    {
+      "nodes": 10000,
+      "actions": 4995,
+      "edges": 9990,
+      "affected": 500,
+      "input_sha256": "0825c9be675d88676333be70aa951f3d851dd1add16249f1845b455905de96ad",
+      "result_sha256": "1c752d31277adf8b485f2715b56f583c2412c0ef5744ee03c145baa9dc58da89",
+      "graph_sha256": "31a80af02ca9ae2d5000f045b50b88c8638bc7b6756319ed4cd7496fc2dd70ed",
+      "file_bytes": 2064384,
+      "build_seed_check_and_close_ns": 212174585,
+      "reopen_ns": 41402051,
+      "first_read_ns": 438819,
+      "process_peak_rss_kib": 56104,
+      "samples": [
+        {
+          "repetition": 0,
+          "warmup": true,
+          "arm": "selective",
+          "query_ns": 3087892,
+          "evaluate_ns": 70635,
+          "query_and_evaluate_ns": 3158527,
+          "reevaluated_actions": 500
+        },
+        {
+          "repetition": 0,
+          "warmup": true,
+          "arm": "full",
+          "query_ns": 34782061,
+          "evaluate_ns": 1409382,
+          "query_and_evaluate_ns": 36191443,
+          "reevaluated_actions": 4995,
+          "source_first_single_ns": 14921116,
+          "single_projected_authorization_ns": 11244764
+        },
+        {
+          "repetition": 1,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 158599352,
+          "evaluate_ns": 1699801,
+          "query_and_evaluate_ns": 160299153,
+          "reevaluated_actions": 4995
+        },
+        {
+          "repetition": 1,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 15523456,
+          "evaluate_ns": 840802,
+          "query_and_evaluate_ns": 16364258,
+          "reevaluated_actions": 500,
+          "single_projected_authorization_ns": 7622031,
+          "source_first_single_ns": 4881573
+        },
+        {
+          "repetition": 2,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 2579842,
+          "evaluate_ns": 74110,
+          "query_and_evaluate_ns": 2653952,
+          "reevaluated_actions": 500
+        },
+        {
+          "repetition": 2,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 25110711,
+          "evaluate_ns": 1118973,
+          "query_and_evaluate_ns": 26229684,
+          "reevaluated_actions": 4995,
+          "source_first_single_ns": 5317276,
+          "single_projected_authorization_ns": 6196225
+        },
+        {
+          "repetition": 3,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 22489779,
+          "evaluate_ns": 710229,
+          "query_and_evaluate_ns": 23200008,
+          "reevaluated_actions": 4995
+        },
+        {
+          "repetition": 3,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 2044991,
+          "evaluate_ns": 54581,
+          "query_and_evaluate_ns": 2099572,
+          "reevaluated_actions": 500,
+          "single_projected_authorization_ns": 5238490,
+          "source_first_single_ns": 13607665
+        },
+        {
+          "repetition": 4,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 1836203,
+          "evaluate_ns": 50435,
+          "query_and_evaluate_ns": 1886638,
+          "reevaluated_actions": 500
+        },
+        {
+          "repetition": 4,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 32877988,
+          "evaluate_ns": 765671,
+          "query_and_evaluate_ns": 33643659,
+          "reevaluated_actions": 4995,
+          "source_first_single_ns": 4777198,
+          "single_projected_authorization_ns": 4677521
+        },
+        {
+          "repetition": 5,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 19247278,
+          "evaluate_ns": 744861,
+          "query_and_evaluate_ns": 19992139,
+          "reevaluated_actions": 4995
+        },
+        {
+          "repetition": 5,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 1930342,
+          "evaluate_ns": 56153,
+          "query_and_evaluate_ns": 1986495,
+          "reevaluated_actions": 500,
+          "single_projected_authorization_ns": 5509010,
+          "source_first_single_ns": 6672119
+        },
+        {
+          "repetition": 6,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 2598599,
+          "evaluate_ns": 50945,
+          "query_and_evaluate_ns": 2649544,
+          "reevaluated_actions": 500
+        },
+        {
+          "repetition": 6,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 24570543,
+          "evaluate_ns": 921903,
+          "query_and_evaluate_ns": 25492446,
+          "reevaluated_actions": 4995,
+          "source_first_single_ns": 7404100,
+          "single_projected_authorization_ns": 8870887
+        },
+        {
+          "repetition": 7,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 20057115,
+          "evaluate_ns": 688256,
+          "query_and_evaluate_ns": 20745371,
+          "reevaluated_actions": 4995
+        },
+        {
+          "repetition": 7,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 2283724,
+          "evaluate_ns": 52057,
+          "query_and_evaluate_ns": 2335781,
+          "reevaluated_actions": 500,
+          "single_projected_authorization_ns": 7920122,
+          "source_first_single_ns": 7711615
+        }
+      ]
+    },
+    {
+      "nodes": 100000,
+      "actions": 49995,
+      "edges": 99990,
+      "affected": 5000,
+      "input_sha256": "5b8dee3b1a51c8bec18b42e2bb68fd41d6dbfd210657f6d528fb7209c986b2ab",
+      "result_sha256": "f993383269c4b5aca47a2ec492bd253b93ee76755b420614448e679c7ec628bc",
+      "graph_sha256": "bcd7a503e3b9068c91d6cb958be92405b77600bc675dd954a8262518dc5f4064",
+      "file_bytes": 20783104,
+      "build_seed_check_and_close_ns": 2662384015,
+      "reopen_ns": 300175034,
+      "first_read_ns": 758209,
+      "process_peak_rss_kib": 224824,
+      "samples": [
+        {
+          "repetition": 0,
+          "warmup": true,
+          "arm": "selective",
+          "query_ns": 38773848,
+          "evaluate_ns": 2235118,
+          "query_and_evaluate_ns": 41008966,
+          "reevaluated_actions": 5000
+        },
+        {
+          "repetition": 0,
+          "warmup": true,
+          "arm": "full",
+          "query_ns": 239559352,
+          "evaluate_ns": 13610582,
+          "query_and_evaluate_ns": 253169934,
+          "reevaluated_actions": 49995,
+          "source_first_single_ns": 88714451,
+          "single_projected_authorization_ns": 59080656
+        },
+        {
+          "repetition": 1,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 366728739,
+          "evaluate_ns": 14393568,
+          "query_and_evaluate_ns": 381122307,
+          "reevaluated_actions": 49995
+        },
+        {
+          "repetition": 1,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 41460595,
+          "evaluate_ns": 1016471,
+          "query_and_evaluate_ns": 42477066,
+          "reevaluated_actions": 5000,
+          "single_projected_authorization_ns": 78618087,
+          "source_first_single_ns": 87092297
+        },
+        {
+          "repetition": 2,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 28113962,
+          "evaluate_ns": 756597,
+          "query_and_evaluate_ns": 28870559,
+          "reevaluated_actions": 5000
+        },
+        {
+          "repetition": 2,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 240846386,
+          "evaluate_ns": 10758457,
+          "query_and_evaluate_ns": 251604843,
+          "reevaluated_actions": 49995,
+          "source_first_single_ns": 51011698,
+          "single_projected_authorization_ns": 47184815
+        },
+        {
+          "repetition": 3,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 255756507,
+          "evaluate_ns": 14168105,
+          "query_and_evaluate_ns": 269924612,
+          "reevaluated_actions": 49995
+        },
+        {
+          "repetition": 3,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 38686870,
+          "evaluate_ns": 1092863,
+          "query_and_evaluate_ns": 39779733,
+          "reevaluated_actions": 5000,
+          "single_projected_authorization_ns": 61690388,
+          "source_first_single_ns": 80811545
+        },
+        {
+          "repetition": 4,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 24584843,
+          "evaluate_ns": 785640,
+          "query_and_evaluate_ns": 25370483,
+          "reevaluated_actions": 5000
+        },
+        {
+          "repetition": 4,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 279560515,
+          "evaluate_ns": 11629307,
+          "query_and_evaluate_ns": 291189822,
+          "reevaluated_actions": 49995,
+          "source_first_single_ns": 45605294,
+          "single_projected_authorization_ns": 45212714
+        },
+        {
+          "repetition": 5,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 230742014,
+          "evaluate_ns": 14214002,
+          "query_and_evaluate_ns": 244956016,
+          "reevaluated_actions": 49995
+        },
+        {
+          "repetition": 5,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 22469370,
+          "evaluate_ns": 961819,
+          "query_and_evaluate_ns": 23431189,
+          "reevaluated_actions": 5000,
+          "single_projected_authorization_ns": 64418420,
+          "source_first_single_ns": 62668001
+        },
+        {
+          "repetition": 6,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 20328539,
+          "evaluate_ns": 746092,
+          "query_and_evaluate_ns": 21074631,
+          "reevaluated_actions": 5000
+        },
+        {
+          "repetition": 6,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 249359804,
+          "evaluate_ns": 11624530,
+          "query_and_evaluate_ns": 260984334,
+          "reevaluated_actions": 49995,
+          "source_first_single_ns": 53781352,
+          "single_projected_authorization_ns": 91354299
+        },
+        {
+          "repetition": 7,
+          "warmup": false,
+          "arm": "full",
+          "query_ns": 279013323,
+          "evaluate_ns": 14010282,
+          "query_and_evaluate_ns": 293023605,
+          "reevaluated_actions": 49995
+        },
+        {
+          "repetition": 7,
+          "warmup": false,
+          "arm": "selective",
+          "query_ns": 42410171,
+          "evaluate_ns": 1318456,
+          "query_and_evaluate_ns": 43728627,
+          "reevaluated_actions": 5000,
+          "single_projected_authorization_ns": 61150191,
+          "source_first_single_ns": 57941188
+        }
+      ]
+    }
+  ]
+}

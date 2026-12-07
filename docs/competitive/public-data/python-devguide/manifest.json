@@ -1,0 +1,30 @@
+[
+  {
+    "label": "before",
+    "file": "before.json",
+    "commit": "e5f12da3e8ecdefa7ca61d261f55fac88493bf15",
+    "published_at": "2025-10-30T16:26:56Z",
+    "retrieved_at": "2026-12-07T16:29:59Z",
+    "url": "https://raw.githubusercontent.com/python/devguide/e5f12da3e8ecdefa7ca61d261f55fac88493bf15/include/release-cycle.json",
+    "commit_url": "https://github.com/python/devguide/commit/e5f12da3e8ecdefa7ca61d261f55fac88493bf15",
+    "git_blob_sha1": "abdcd1869af6f6c053e7ac052ecac9c1c9e9604d",
+    "github_commit_verification": "valid",
+    "sha256": "56d77c6a91e1161e2e0ff8eea70a78bc25746e3b91240da512813d93ac72cfdb",
+    "license_url": "https://raw.githubusercontent.com/python/devguide/e5f12da3e8ecdefa7ca61d261f55fac88493bf15/LICENSE",
+    "license_sha256": "bf474cdfd02e162603358e4e3615182018cad27593d2bf5e75ca13e4a5a6af0c"
+  },
+  {
+    "label": "after",
+    "file": "after.json",
+    "commit": "acedd6c53cabda272e29b1f92b2304eb310cbac7",
+    "published_at": "2025-10-31T19:48:46Z",
+    "retrieved_at": "2026-12-07T16:30:00Z",
+    "url": "https://raw.githubusercontent.com/python/devguide/acedd6c53cabda272e29b1f92b2304eb310cbac7/include/release-cycle.json",
+    "commit_url": "https://github.com/python/devguide/commit/acedd6c53cabda272e29b1f92b2304eb310cbac7",
+    "git_blob_sha1": "26436bf003eb6a5fe928276d80f009f4c9bb9a69",
+    "github_commit_verification": "valid",
+    "sha256": "dbfde458d42f08bef63d5aa71ca6768f469bd23626e7d8d76a59504fd3024317",
+    "license_url": "https://raw.githubusercontent.com/python/devguide/acedd6c53cabda272e29b1f92b2304eb310cbac7/LICENSE",
+    "license_sha256": "bf474cdfd02e162603358e4e3615182018cad27593d2bf5e75ca13e4a5a6af0c"
+  }
+]

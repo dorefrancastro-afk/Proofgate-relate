@@ -16,3 +16,5 @@ The runtime downloads upstream distributions from PyPI and npm. The Python wheel
 | relate-db | Apache-2.0 |
 
 OpenAI Codex assisted engineering, testing and technical writing. Playwright and Chromium are used for verification. The demo uses fictional input data and locally executed rules and Cypher.
+
+The public CPython lifecycle snapshots used by the DevOps comparison come from the Python Developer's Guide maintainers. The original evidence and its CC0 1.0 dedication are retained separately from ProofGate's policies and fixture artifacts. [Public data and upstream dedication](docs/competitive/REAL_DATA_PROVENANCE.md)

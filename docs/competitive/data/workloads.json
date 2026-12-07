@@ -1,0 +1,437 @@
+{
+  "policy-v2": {
+    "oracle": {
+      "case_id": "policy-v2",
+      "fixture": "policy-change",
+      "edit": "policy_v2",
+      "effective_clock": "t1",
+      "attempts": [
+        {
+          "order_id": "OC101",
+          "key_group": "initial-OC101",
+          "expected_status": "BLOCKED",
+          "expected_effect": "NONE",
+          "required_reasons": [
+            "APPROVAL_REQUIRED"
+          ],
+          "required_checks": [
+            {
+              "rule_id": "distinct_approvals",
+              "outcome": "FAIL",
+              "reason_codes": [
+                "APPROVAL_REQUIRED"
+              ],
+              "required_value": 2,
+              "observed_count": 1
+            }
+          ]
+        },
+        {
+          "order_id": "OC102",
+          "key_group": "initial-OC102",
+          "expected_status": "VALIDATED",
+          "expected_effect": "CREATED",
+          "required_reasons": [],
+          "required_checks": [
+            {
+              "rule_id": "distinct_approvals",
+              "outcome": "PASS",
+              "reason_codes": [],
+              "required_value": 1,
+              "observed_count": 1
+            }
+          ]
+        },
+        {
+          "order_id": "OC103",
+          "key_group": "initial-OC103",
+          "expected_status": "VALIDATED",
+          "expected_effect": "CREATED",
+          "required_reasons": [],
+          "required_checks": [
+            {
+              "rule_id": "distinct_approvals",
+              "outcome": "PASS",
+              "reason_codes": [],
+              "required_value": 1,
+              "observed_count": 1
+            }
+          ]
+        },
+        {
+          "order_id": "OC104",
+          "key_group": "initial-OC104",
+          "expected_status": "VALIDATED",
+          "expected_effect": "CREATED",
+          "required_reasons": [],
+          "required_checks": [
+            {
+              "rule_id": "distinct_approvals",
+              "outcome": "PASS",
+              "reason_codes": [],
+              "required_value": 1,
+              "observed_count": 1
+            }
+          ]
+        },
+        {
+          "order_id": "OC102",
+          "key_group": "initial-OC102",
+          "expected_status": "VALIDATED",
+          "expected_effect": "EXISTING",
+          "required_reasons": [],
+          "required_checks": [
+            {
+              "rule_id": "distinct_approvals",
+              "outcome": "PASS",
+              "reason_codes": [],
+              "required_value": 1,
+              "observed_count": 1
+            }
+          ]
+        },
+        {
+          "order_id": "OC102",
+          "key_group": "compatible-OC102",
+          "expected_status": "VALIDATED",
+          "expected_effect": "EXISTING",
+          "required_reasons": [],
+          "required_checks": [
+            {
+              "rule_id": "distinct_approvals",
+              "outcome": "PASS",
+              "reason_codes": [],
+              "required_value": 1,
+              "observed_count": 1
+            }
+          ]
+        }
+      ],
+      "expected_affected": [
+        "OC101",
+        "OC102",
+        "OC104"
+      ],
+      "expected_coverage": "COMPLETE"
+    },
+    "input_sha256": "3050a45e99addda05a49b7c3de6742ecca74181727da785eccdcd23f0ca92df3",
+    "oracle_sha256": "5e453a2d0fc2b3f69f7520ea136b3a5cc514f2d2a289995a0fe2a58951af610e"
+  },
+  "cert-alfa": {
+    "oracle": {
+      "case_id": "cert-alfa",
+      "fixture": "certificate-revocation",
+      "edit": "revoke_alfa",
+      "effective_clock": "t2",
+      "attempts": [
+        {
+          "order_id": "OC101",
+          "key_group": "initial-OC101",
+          "expected_status": "BLOCKED",
+          "expected_effect": "NONE",
+          "required_reasons": [
+            "CERTIFICATE_REVOKED"
+          ],
+          "required_checks": [
+            {
+              "rule_id": "certificate",
+              "outcome": "FAIL",
+              "reason_codes": [
+                "CERTIFICATE_REVOKED"
+              ],
+              "required_value": null,
+              "observed_count": null
+            }
+          ]
+        },
+        {
+          "order_id": "OC102",
+          "key_group": "initial-OC102",
+          "expected_status": "VALIDATED",
+          "expected_effect": "CREATED",
+          "required_reasons": [],
+          "required_checks": [
+            {
+              "rule_id": "certificate",
+              "outcome": "PASS",
+              "reason_codes": [],
+              "required_value": null,
+              "observed_count": null
+            }
+          ]
+        },
+        {
+          "order_id": "OC103",
+          "key_group": "initial-OC103",
+          "expected_status": "VALIDATED",
+          "expected_effect": "CREATED",
+          "required_reasons": [],
+          "required_checks": [
+            {
+              "rule_id": "certificate",
+              "outcome": "PASS",
+              "reason_codes": [],
+              "required_value": null,
+              "observed_count": null
+            }
+          ]
+        },
+        {
+          "order_id": "OC104",
+          "key_group": "initial-OC104",
+          "expected_status": "BLOCKED",
+          "expected_effect": "NONE",
+          "required_reasons": [
+            "CERTIFICATE_REVOKED"
+          ],
+          "required_checks": [
+            {
+              "rule_id": "certificate",
+              "outcome": "FAIL",
+              "reason_codes": [
+                "CERTIFICATE_REVOKED"
+              ],
+              "required_value": null,
+              "observed_count": null
+            }
+          ]
+        }
+      ],
+      "expected_affected": [
+        "OC101",
+        "OC104"
+      ],
+      "expected_coverage": "COMPLETE"
+    },
+    "input_sha256": "5c26e870e02793e101ce2b9b8624a5c22c447c42c6a18fb725fe1d4412d12350",
+    "oracle_sha256": "4c0fe2abbeceea9ba06c9bcb94938cb950a06095f3483f4fe65a975ea6ab1f6b"
+  },
+  "missing-certificate": {
+    "oracle": {
+      "case_id": "missing-certificate",
+      "fixture": "policy-change",
+      "edit": null,
+      "effective_clock": "t0",
+      "attempts": [
+        {
+          "order_id": "OC102",
+          "key_group": "missing-OC102",
+          "expected_status": "REVIEW_REQUIRED",
+          "expected_effect": "NONE",
+          "required_reasons": [
+            "EVIDENCE_MISSING"
+          ],
+          "required_checks": [
+            {
+              "rule_id": "certificate",
+              "outcome": "UNKNOWN",
+              "reason_codes": [
+                "EVIDENCE_MISSING"
+              ],
+              "required_value": null,
+              "observed_count": null
+            }
+          ]
+        }
+      ],
+      "expected_affected": [],
+      "expected_coverage": null
+    },
+    "input_sha256": "01350a3339c18398953dd42fb0b8dd86e7fbc6b2554f6ee493f95d117931a082",
+    "oracle_sha256": "c23c965963ed78aed96c950cd95c429a6de783334f0310c40130846b828ef77b"
+  },
+  "conflicting-policy": {
+    "oracle": {
+      "case_id": "conflicting-policy",
+      "fixture": "policy-change",
+      "edit": "policy_conflict",
+      "effective_clock": "t1",
+      "attempts": [
+        {
+          "order_id": "OC101",
+          "key_group": "conflict-OC101",
+          "expected_status": "REVIEW_REQUIRED",
+          "expected_effect": "NONE",
+          "required_reasons": [
+            "SOURCE_CONFLICT"
+          ],
+          "required_checks": [
+            {
+              "rule_id": "policy",
+              "outcome": "UNKNOWN",
+              "reason_codes": [
+                "SOURCE_CONFLICT"
+              ],
+              "required_value": null,
+              "observed_count": null
+            }
+          ]
+        }
+      ],
+      "expected_affected": null,
+      "expected_coverage": null
+    },
+    "input_sha256": "4796d51de8b3b909be6a510c0130fc9842f5671f70a7a783f19c6e1bfea5d643",
+    "oracle_sha256": "c5b81cc8e2e7cf17ae5be568cc6fa3fd9a64d0fbc9abd8c984f2dc4e5c5728d2"
+  },
+  "certificate-expiry": {
+    "oracle": {
+      "case_id": "certificate-expiry",
+      "fixture": "certificate-revocation",
+      "edit": null,
+      "effective_clock": "t2",
+      "attempts": [
+        {
+          "order_id": "OC104",
+          "key_group": "expiry-OC104",
+          "expected_status": "BLOCKED",
+          "expected_effect": "NONE",
+          "required_reasons": [
+            "SOURCE_EXPIRED"
+          ],
+          "required_checks": [
+            {
+              "rule_id": "certificate",
+              "outcome": "FAIL",
+              "reason_codes": [
+                "SOURCE_EXPIRED"
+              ],
+              "required_value": null,
+              "observed_count": null
+            }
+          ]
+        }
+      ],
+      "expected_affected": [],
+      "expected_coverage": null
+    },
+    "input_sha256": "5bbb68d4aa8f4f28242e11fc9e77f47db85f540906f55ea921bc9cc40b993fdb",
+    "oracle_sha256": "4ad2452e66c393547d8516bbca793b4ed7920fabe38762ad778e15220de4f5e7"
+  },
+  "late-principal": {
+    "oracle": {
+      "case_id": "late-principal",
+      "fixture": "policy-change",
+      "edit": null,
+      "effective_clock": "t1",
+      "attempts": [
+        {
+          "order_id": "OC101",
+          "key_group": "exact-key",
+          "expected_status": "BLOCKED",
+          "expected_effect": "NONE",
+          "required_reasons": [],
+          "required_checks": []
+        }
+      ],
+      "expected_affected": null,
+      "expected_coverage": null
+    },
+    "input_sha256": "4a494a93d8a1848a23a66c6edc74e3b57ceb0eac3aefc6c551dd06fb06dbad31",
+    "oracle_sha256": "2641b8e364948f84a9eca2dcb8a93a18841f5cf209673f00ce112bdce1b6cbaa"
+  },
+  "changed-binding": {
+    "oracle": {
+      "case_id": "changed-binding",
+      "fixture": "policy-change",
+      "edit": null,
+      "effective_clock": "t1",
+      "attempts": [
+        {
+          "order_id": "OC101",
+          "key_group": "exact-key",
+          "expected_status": "BLOCKED",
+          "expected_effect": "NONE",
+          "required_reasons": [],
+          "required_checks": []
+        }
+      ],
+      "expected_affected": null,
+      "expected_coverage": null
+    },
+    "input_sha256": "38cce5336014442c112818a8cb12d7b62973f01fa57cf425b8d9f94f7a83ffde",
+    "oracle_sha256": "1b6a8215ba32cd97407b8a1a0d69828e475129c3936626e5740b2d6aa54a1e3b"
+  },
+  "withdrawn-approval": {
+    "oracle": {
+      "case_id": "withdrawn-approval",
+      "fixture": "policy-change",
+      "edit": null,
+      "effective_clock": "t1",
+      "attempts": [
+        {
+          "order_id": "OC101",
+          "key_group": "exact-key",
+          "expected_status": "BLOCKED",
+          "expected_effect": "NONE",
+          "required_reasons": [],
+          "required_checks": []
+        }
+      ],
+      "expected_affected": null,
+      "expected_coverage": null
+    },
+    "input_sha256": "ec0d2edabdafe070e6b24b399b6e6a7820c43d6e42e0a061ad88e74d1441c0b9",
+    "oracle_sha256": "54239cd16580da855cf9ef456513062bb0649f76e6da3f00e959e1a373661450"
+  },
+  "lost-reply": {
+    "oracle": {
+      "case_id": "lost-reply",
+      "fixture": "policy-change",
+      "edit": null,
+      "effective_clock": "t1",
+      "attempts": [
+        {
+          "order_id": "OC101",
+          "key_group": "exact-key",
+          "expected_status": "VALIDATED",
+          "expected_effect": "CREATED",
+          "required_reasons": [],
+          "required_checks": []
+        },
+        {
+          "order_id": "OC101",
+          "key_group": "exact-key",
+          "expected_status": "VALIDATED",
+          "expected_effect": "EXISTING",
+          "required_reasons": [],
+          "required_checks": []
+        }
+      ],
+      "expected_affected": null,
+      "expected_coverage": null
+    },
+    "input_sha256": "0ee5c9223ff7d4c3dc099b04e194eb5313d4b44e7661684175294f02457c0b90",
+    "oracle_sha256": "13fc9d1634ca7ccbac4984155426781cf02686eab1f4e6f24151095a4d458e70"
+  },
+  "tool-rollback": {
+    "oracle": {
+      "case_id": "tool-rollback",
+      "fixture": "policy-change",
+      "edit": null,
+      "effective_clock": "t1",
+      "attempts": [
+        {
+          "order_id": "OC101",
+          "key_group": "exact-key",
+          "expected_status": "VALIDATED",
+          "expected_effect": "FAILED",
+          "required_reasons": [],
+          "required_checks": []
+        },
+        {
+          "order_id": "OC101",
+          "key_group": "exact-key",
+          "expected_status": "VALIDATED",
+          "expected_effect": "CREATED",
+          "required_reasons": [],
+          "required_checks": []
+        }
+      ],
+      "expected_affected": null,
+      "expected_coverage": null
+    },
+    "input_sha256": "4b37b5525f305bc518c828540904df1fce927415a89901e0081412cfa55f80b5",
+    "oracle_sha256": "c7c36e44c061f0325f4a7d21d7fe688a0c7aa345a4d7e9fb84385173f9d58fde"
+  }
+}

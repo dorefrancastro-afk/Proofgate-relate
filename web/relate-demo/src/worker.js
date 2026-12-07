@@ -107,6 +107,7 @@ async function handle({operation, args}) {
   if (!graph) throw Error('Open a graph first.');
   switch (operation) {
     case 'snapshot': return {...graph.snapshot(args.step), mode};
+    case 'proposal': return graph.assessProposal(args.step, args.id);
     case 'impact': return graph.impact(args.version, args.step);
     case 'change': {
       if (graph.snapshot().revision !== args.revision) throw Error('The active cut changed. Refresh before applying the event.');

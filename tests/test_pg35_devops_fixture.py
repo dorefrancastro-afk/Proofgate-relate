@@ -57,6 +57,8 @@ def inputs(row):
 
 
 class DevOpsFixtureTests(unittest.TestCase):
+    action_inputs = staticmethod(inputs)
+
     def setUp(self):
         self.case = fixture.PreparePackEvaluationTests()
         self.addCleanup(self.case.doCleanups)
@@ -65,20 +67,20 @@ class DevOpsFixtureTests(unittest.TestCase):
         self.case.publish(authority(REVOKER, REVOKER + "-v1", REVOKER, None, ["REVOKE_SOURCE"]))
         self.packs = {number: load_pack(PACKS / str(number)) for number in (2, 3)}
 
-    def _bound(self, source, version, kind, revision, payload):
-        origin = EvidenceOrigin("fictional_fixture", "fixture/pg35-policy", fixture.START, "6" * 64)
+    def _bound(self, source, version, kind, revision, payload, *, origin=None, supersedes=None):
+        origin = origin or EvidenceOrigin("fictional_fixture", "fixture/pg35-policy", fixture.START, "6" * 64)
         encoded = fixture.canonical({"revision": asdict(revision), "origin": asdict(origin), "payload": payload})
         digest = sha256(encoded).hexdigest()
         binding = EvidenceBinding(self.case.info.workspace_id, self.case.info.session_id, fixture.SCOPE,
                                   revision, origin, digest)
         self.case.publish(PublishBoundSourceVersion(
             source, version, encoded.decode(), digest, kind, fixture.SCOPE, fixture.START, END,
-            origin.method, evidence_binding=binding,
+            origin.method, supersedes=supersedes, evidence_binding=binding,
         ))
 
     def support(self, row, *, reviewed_target=None, rollback_target=None, expires=END, security=True,
                 approved=True):
-        name, body, revision, review, percentage = inputs(row)
+        name, body, revision, review, percentage = self.action_inputs(row)
         report_source, report_version = f"report-{name}", f"report-{name}-v1"
         rollback_source = f"rollback-{name}"
         self._bound(report_source, report_version, "TEST_REPORT", revision, body | {
@@ -104,7 +106,7 @@ class DevOpsFixtureTests(unittest.TestCase):
         try:
             self.case.call(owner, ActivatePack(self.packs[2], fixture.SCOPE, None), "PUBLISH_PACK", fixture.PUBLISHER)
             for row in rows:
-                _, body, _, _, _ = inputs(row)
+                _, body, _, _, _ = self.action_inputs(row)
                 action = self.case.call(owner, ProposePackAction(
                     "devops", fixture.SCOPE, "deploy_application", fixture.canonical(body),
                 ), "PROPOSE")
@@ -120,7 +122,7 @@ class DevOpsFixtureTests(unittest.TestCase):
         return proposals
 
     def evaluate(self, action, row, sources):
-        _, body, revision, _, _ = inputs(row)
+        _, body, revision, _, _ = self.action_inputs(row)
         with self.case.native() as store:
             catalog = store.versioned_catalog(action.workspace_id)
             with store._transaction():

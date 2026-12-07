@@ -1,0 +1,177 @@
+{
+  "mode": "offline",
+  "run_id": "890d3d26a051466bb21ba383b7c57309",
+  "backend": "deterministic-fixture",
+  "model": null,
+  "provider_requests": 0,
+  "session_id": "47694bcf3dc748758bf4e234043335b0",
+  "reads": [
+    {
+      "tool": "read_policy",
+      "read_id": "da31aea5ea664c38b5556083cfe62a00",
+      "source_version_ids": [
+        "policy-operations-v1"
+      ]
+    },
+    {
+      "tool": "read_quote",
+      "read_id": "1e26124243524f0596eb233ced5e8575",
+      "source_version_ids": [
+        "quote-OC102-base-v1"
+      ]
+    },
+    {
+      "tool": "read_supplier",
+      "read_id": "0c37640cb6274df9bd8c43b0a8e0c0be",
+      "source_version_ids": [
+        "supplier-b-v1"
+      ]
+    }
+  ],
+  "status": "executed",
+  "proposal": {
+    "proposal_id": "59d88be7e1455403bbed271d68f1e505",
+    "session_id": "47694bcf3dc748758bf4e234043335b0",
+    "action_revision": 1,
+    "schema_version": "proofgate.purchase.v1",
+    "canonical_payload": "{\"amount_cents\":25000,\"currency\":\"USD\",\"lines\":[{\"description\":\"Insumo industrial ficticio\",\"line_id\":\"item-1\",\"quantity\":1,\"unit_price_cents\":25000}],\"order_id\":\"JURY-102\",\"quote_version_id\":\"quote-OC102-base-v1\",\"schema_version\":\"proofgate.purchase.v1\",\"scope_id\":\"OPERACIONES\",\"supplier_id\":\"supplier-b\"}",
+    "amount_cents": 25000,
+    "payload_hash": "2856a760d4cb87dac2bf444d62e3bebb5b3bfadccc6d9f99bdf009e6e50d4882",
+    "action_id": "2ce25fb5812f533f92962a9221564e6e",
+    "state": "PROPOSED",
+    "run_id": "890d3d26a051466bb21ba383b7c57309"
+  },
+  "initial_decision": {
+    "decision_id": "e578e4f80b131b71e217a0b126b62b783ae42dfaa3c71e402f8b85c706db8e79",
+    "status": "BLOCKED",
+    "reason_codes": [
+      "APPROVAL_REQUIRED"
+    ],
+    "action_id": "2ce25fb5812f533f92962a9221564e6e",
+    "action_revision": 1,
+    "payload_hash": "2856a760d4cb87dac2bf444d62e3bebb5b3bfadccc6d9f99bdf009e6e50d4882",
+    "evaluation_operation": "VERIFY",
+    "evaluation_principal_id": "agent",
+    "source_version_ids": [
+      "authority-agent-v1",
+      "authority-publisher-v1",
+      "certificate-supplier-b-v1",
+      "policy-operations-v1",
+      "quote-OC102-base-v1",
+      "supplier-b-v1"
+    ]
+  },
+  "direct_agent_attempt": "UNAUTHORIZED",
+  "before_approval": {
+    "effect_outcome": "NONE",
+    "action_state": "BLOCKED",
+    "reason_codes": [
+      "APPROVAL_REQUIRED"
+    ],
+    "receipt": null
+  },
+  "fictional_approval": {
+    "action_id": "2ce25fb5812f533f92962a9221564e6e",
+    "action_revision": 1,
+    "actor_id": "approver_a",
+    "approval_id": "ea7e464e9d2151f0a76655708582296b",
+    "authority_version_id": "authority-approver_a-v1",
+    "intent": "APPROVE",
+    "knowledge_cutoff_sequence": 25,
+    "payload_hash": "2856a760d4cb87dac2bf444d62e3bebb5b3bfadccc6d9f99bdf009e6e50d4882",
+    "proposal_id": "59d88be7e1455403bbed271d68f1e505",
+    "recorded_at": "2026-11-22T12:00:00Z",
+    "recorded_sequence": 26,
+    "session_id": "47694bcf3dc748758bf4e234043335b0",
+    "valid_from": "2026-11-22T12:00:00Z"
+  },
+  "outcomes": [
+    "CREATED",
+    "EXISTING",
+    "EXISTING"
+  ],
+  "execution_decision": {
+    "decision_id": "66ea05ece0ac481585b9209a5dad7726",
+    "action_id": "2ce25fb5812f533f92962a9221564e6e",
+    "action_revision": 1,
+    "payload_hash": "2856a760d4cb87dac2bf444d62e3bebb5b3bfadccc6d9f99bdf009e6e50d4882",
+    "status": "VALIDATED",
+    "evaluator_version": "proofgate.evaluator.v1",
+    "evaluated_at": "2026-11-22T12:00:00Z",
+    "effective_at": "2026-11-22T12:00:00Z",
+    "knowledge_cutoff_sequence": 26,
+    "evaluation_principal_id": "operator",
+    "evaluation_operation": "EXECUTE",
+    "evaluation_authority_refs": [
+      "authority-operator-v1",
+      "authority-publisher-v1"
+    ],
+    "dependencies": [
+      {
+        "label": "CheckResult",
+        "id": "280e24960d2a517c9c83b1d9f6703211"
+      },
+      {
+        "label": "CheckResult",
+        "id": "413386cd120e52c98b9fb0ee6f2ed808"
+      },
+      {
+        "label": "CheckResult",
+        "id": "774ac24e2a5d53119a7981a46f04f2db"
+      },
+      {
+        "label": "CheckResult",
+        "id": "a9ec279c203d5c5cb9c272f06bfd43c4"
+      },
+      {
+        "label": "CheckResult",
+        "id": "ba516d4acb6d5708994a5a063815e398"
+      },
+      {
+        "label": "CheckResult",
+        "id": "c8bd2ec29e2a55209a3fe0d333274521"
+      },
+      {
+        "label": "CheckResult",
+        "id": "ca335b9f96a85ae9bc45a6858fddf81a"
+      },
+      {
+        "label": "SourceVersion",
+        "id": "authority-operator-v1"
+      },
+      {
+        "label": "SourceVersion",
+        "id": "authority-publisher-v1"
+      }
+    ],
+    "scope_revision_ids": [
+      "scope-operations-r1"
+    ],
+    "reason_codes": [],
+    "coverage_status": "COMPLETE",
+    "session_id": "47694bcf3dc748758bf4e234043335b0",
+    "decision_sequence": 3
+  },
+  "recovered_receipt": {
+    "receipt_id": "0757b633fa1cc613038f54b7f75fa7a0f03580926a263f958682a4ba69fc9039",
+    "effect_id": "6ac5e4b60c2615dde8fa72708e0ff939781b5519172056ddcaf3ad4faad40f76",
+    "action_id": "2ce25fb5812f533f92962a9221564e6e",
+    "proposal_id": "59d88be7e1455403bbed271d68f1e505",
+    "action_revision": 1,
+    "payload_hash": "2856a760d4cb87dac2bf444d62e3bebb5b3bfadccc6d9f99bdf009e6e50d4882",
+    "decision_id": "66ea05ece0ac481585b9209a5dad7726",
+    "effective_at": "2026-11-22T12:00:00Z",
+    "recorded_sequence": 27,
+    "commit_observed_at": null
+  },
+  "ledger": {
+    "session_id": "47694bcf3dc748758bf4e234043335b0",
+    "store_path": "47694bcf3dc748758bf4e234043335b0.rl",
+    "store_sha256": "45affe55f78d0e806b2a0a3458e05dee33c11988c389cede80a7e5c623c66a4d",
+    "mode": "replay",
+    "run_id": "295b671e5b725d1a8b69452da12da031",
+    "receipt_count": 1,
+    "effect_count": 1
+  },
+  "report_file": "jury-agent-890d3d26a051466bb21ba383b7c57309.json"
+}

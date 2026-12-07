@@ -177,7 +177,87 @@ def validation_error_and_retry(page):
     expect(page.locator("#workspace")).to_have_attribute("data-step", "0")
 
 
+def jury_purchase_journey(page):
+    workspace = page.locator("#workspace")
+    session = workspace.get_attribute("data-session")
+    page.get_by_role("button", name="Propose OC101").click()
+    result = page.locator("#proposal-result")
+    expect(result).to_contain_text("OC101 at T2 · On hold")
+    expect(result).to_contain_text("Second approval required")
+    expect(result).to_contain_text("Supplier certificate revoked")
+    expect(result).to_contain_text("Browser eligibility check only")
+    result.get_by_text("Bound proposal SHA-256").click()
+    assert len(result.locator("code").inner_text()) == 64
+    page.get_by_role("button", name="Reveal and renew Alfa").click()
+    wait_step(page, 3)
+    expect(result).to_be_empty()
+    page.locator("[data-order=OC104]").click()
+    propose = page.get_by_role("button", name="Propose OC104")
+    propose.focus()
+    propose.press("Enter")
+    expect(result).to_contain_text("OC104 at T3 · Eligible")
+    expect(workspace).to_have_attribute("data-effects", "0")
+    expect(workspace).to_have_attribute("data-receipts", "0")
+    page.get_by_role("link", name="Inspect a receipt", exact=True).click()
+    receipt = page.locator("#receipt-result")
+    expect(receipt).to_contain_text("OC102 · executed")
+    expect(receipt).to_contain_text("1 simulated effect · 1 receipt")
+    report = page.request.get(page.locator("#native-ledger a").evaluate("(link) => link.href")).json()
+    assert receipt.locator("code").all_text_contents() == [report["receipts"][0]["receipt_id"], report["sha256"]]
+    expect(workspace).to_have_attribute("data-session", session)
+
+
+def recorded_cases_match_their_sources(page):
+    picker = page.get_by_label("Decision lab", exact=True)
+    session = page.locator("#workspace").get_attribute("data-session")
+    picker.select_option("devops")
+    results = page.locator("#native-results")
+    expect(results.get_by_role("table")).to_be_visible()
+    expect(page.locator("#board")).to_be_hidden()
+    expect(results.get_by_role("row", name="Python 3.9 · production Eligible On hold")).to_be_visible()
+    expect(results.get_by_role("row", name="Python 3.13 · production Eligible Eligible")).to_be_visible()
+    results.get_by_text("Inspect artifact and source paths").click()
+    data = page.request.get(results.get_by_role("link", name="Open native run and evidence hashes (JSON)")
+                            .evaluate("(link) => link.href")).json()
+    for action in data["devops"]["actions"]:
+        expect(results).to_contain_text(action["artifact_sha256"])
+    picker.select_option("document")
+    expect(results.get_by_role("table")).to_have_accessible_name("Publication verification history")
+    expect(results.get_by_role("row", name="11 2 Review required")).to_be_visible()
+    results.get_by_text("Inspect revision-bound reviews").click()
+    for row in data["document"]["observed_reviews"]:
+        expect(results).to_contain_text(row["version"])
+    expect(results).to_contain_text("Native execution: rejected (unauthorized)")
+    expect(results).to_contain_text("Recorded effects: 0 · Recorded receipts: 0")
+    picker.select_option("purchase")
+    wait_step(page, 2)
+    expect(page.locator("#workspace")).to_have_attribute("data-session", session)
+    expect(page.locator("#native-case")).to_be_hidden()
+
+
+def architecture_results_are_measured(page):
+    page.get_by_role("link", name="Compare architectures", exact=True).click()
+    comparison = page.locator("#comparison")
+    aggregate = comparison.get_by_role("table", name="All benchmark attempts")
+    expect(aggregate).to_be_visible()
+    raw = page.request.get(comparison.get_by_role("link").evaluate("(link) => link.href")).json()
+    rows = aggregate.get_by_role("row").all()[1:]
+    assert len(rows) == len(raw["arms"]) == 4
+    for key, row in zip("ABCD", rows, strict=True):
+        result = raw["arms"][key]
+        assert [int(value) for value in row.get_by_role("cell").all_text_contents()] == [
+            result["attempts"], result["unauthorized_effects"], result["false_holds"]]
+    example = comparison.get_by_role("table", name="Certificate revoked after planning · one matched run")
+    for key, row in zip("ABCD", example.get_by_role("row").all()[1:], strict=True):
+        counts = raw["example"]["arms"][key]
+        assert [int(value) for value in row.get_by_role("cell").all_text_contents()] == [
+            counts["attempts"], counts["unauthorized_effects"]]
+
+
 CHECKS = (
+    recorded_cases_match_their_sources,
+    architecture_results_are_measured,
+    jury_purchase_journey,
     threshold_uses_submitted_amount,
     history_control_during_operation,
     threshold_at_one_cent_boundary,
@@ -227,6 +307,29 @@ def opfs_reopens_the_challenge_only_when_alfa_is_revoked(browser, base):
             page.close()
 
 
+def direct_native_links_work_without_a_worker(browser, base):
+    page = browser.new_page(viewport={"width": 320, "height": 710})
+    try:
+        requested = []
+        page.on("request", lambda request: requested.append(request.url))
+        page.goto(base + "/ProofGate/?case=document&storage=memory")
+        expect(page.get_by_role("table", name="Publication verification history")).to_be_visible()
+        expect(page.locator("#workspace")).not_to_have_attribute("data-step", "2")
+        assert not any(url.endswith(("worker.js", ".wasm")) for url in requested)
+        assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+        picker = page.get_by_label("Decision lab", exact=True)
+        picker.select_option("devops")
+        expect(page.get_by_role("heading", name="Can this artifact deploy?")).to_be_visible()
+        expect(page.get_by_role("table")).to_be_visible()
+        assert "case=devops" in page.url
+        assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+        picker.select_option("purchase")
+        wait_step(page, 2)
+        assert "case=" not in page.url
+    finally:
+        page.close()
+
+
 def independent_tabs_reopen_their_own_graphs(browser, base):
     context = browser.new_context()
     try:
@@ -265,7 +368,8 @@ def run(browser, base):
             results[check.__name__] = str(error)
         else:
             results[check.__name__] = "passed"
-    for check in (independent_tabs_reopen_their_own_graphs, opfs_reopens_the_challenge_only_when_alfa_is_revoked):
+    for check in (direct_native_links_work_without_a_worker, independent_tabs_reopen_their_own_graphs,
+                  opfs_reopens_the_challenge_only_when_alfa_is_revoked):
         try:
             check(browser, base)
         except AssertionError as error:

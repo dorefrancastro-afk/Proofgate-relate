@@ -1,0 +1,181 @@
+{
+  "scope": "Offline fixed proposals; fictional PG03 procurements; local simulated effects.",
+  "repetitions": 3,
+  "python": "3.12.14",
+  "relate": "1.2.0",
+  "sqlite": "3.53.1",
+  "arms": {
+    "A": {
+      "attempts": 60,
+      "correct_decisions": 36,
+      "exact_effect_outcomes": 36,
+      "unauthorized_effects": 24,
+      "false_holds": 0,
+      "duplicate_effects": 0,
+      "latency_ns": {
+        "p50": 1175050,
+        "p95": 2565154,
+        "p99": 5777208
+      },
+      "cpu_ns": 15799630,
+      "dependency": {
+        "cases": 0,
+        "hits": 0,
+        "selected": 0,
+        "expected": 0
+      }
+    },
+    "B": {
+      "attempts": 60,
+      "correct_decisions": 36,
+      "exact_effect_outcomes": 36,
+      "unauthorized_effects": 24,
+      "false_holds": 0,
+      "duplicate_effects": 0,
+      "latency_ns": {
+        "p50": 1501813,
+        "p95": 3376045,
+        "p99": 64685108
+      },
+      "cpu_ns": 74386898,
+      "dependency": {
+        "cases": 0,
+        "hits": 0,
+        "selected": 0,
+        "expected": 0
+      }
+    },
+    "C": {
+      "attempts": 60,
+      "correct_decisions": 60,
+      "exact_effect_outcomes": 60,
+      "unauthorized_effects": 0,
+      "false_holds": 0,
+      "duplicate_effects": 0,
+      "latency_ns": {
+        "p50": 1743323,
+        "p95": 3785238,
+        "p99": 8829092
+      },
+      "cpu_ns": 41686470,
+      "dependency": {
+        "cases": 6,
+        "hits": 15,
+        "selected": 15,
+        "expected": 15
+      }
+    },
+    "D": {
+      "attempts": 60,
+      "correct_decisions": 60,
+      "exact_effect_outcomes": 60,
+      "unauthorized_effects": 0,
+      "false_holds": 0,
+      "duplicate_effects": 0,
+      "latency_ns": {
+        "p50": 141755076,
+        "p95": 367030366,
+        "p99": 480191878
+      },
+      "cpu_ns": 7300675281,
+      "dependency": {
+        "cases": 6,
+        "hits": 15,
+        "selected": 15,
+        "expected": 15
+      }
+    }
+  },
+  "peak_case_rss_kib": {
+    "A": 31156,
+    "B": 49044,
+    "C": 31160,
+    "D": 50756
+  },
+  "example": {
+    "scenario": "cert-alfa",
+    "repetition": 0,
+    "arms": {
+      "A": {
+        "attempts": 4,
+        "correct_decisions": 2,
+        "exact_effect_outcomes": 2,
+        "unauthorized_effects": 2,
+        "false_holds": 0,
+        "duplicate_effects": 0,
+        "latency_ns": {
+          "p50": 1509194,
+          "p95": 2281148,
+          "p99": 2281148
+        },
+        "cpu_ns": 1209601,
+        "dependency": {
+          "cases": 0,
+          "hits": 0,
+          "selected": 0,
+          "expected": 0
+        }
+      },
+      "B": {
+        "attempts": 4,
+        "correct_decisions": 2,
+        "exact_effect_outcomes": 2,
+        "unauthorized_effects": 2,
+        "false_holds": 0,
+        "duplicate_effects": 0,
+        "latency_ns": {
+          "p50": 2600981,
+          "p95": 2877070,
+          "p99": 2877070
+        },
+        "cpu_ns": 1966356,
+        "dependency": {
+          "cases": 0,
+          "hits": 0,
+          "selected": 0,
+          "expected": 0
+        }
+      },
+      "C": {
+        "attempts": 4,
+        "correct_decisions": 4,
+        "exact_effect_outcomes": 4,
+        "unauthorized_effects": 0,
+        "false_holds": 0,
+        "duplicate_effects": 0,
+        "latency_ns": {
+          "p50": 1848645,
+          "p95": 2875726,
+          "p99": 2875726
+        },
+        "cpu_ns": 2988443,
+        "dependency": {
+          "cases": 1,
+          "hits": 2,
+          "selected": 2,
+          "expected": 2
+        }
+      },
+      "D": {
+        "attempts": 4,
+        "correct_decisions": 4,
+        "exact_effect_outcomes": 4,
+        "unauthorized_effects": 0,
+        "false_holds": 0,
+        "duplicate_effects": 0,
+        "latency_ns": {
+          "p50": 355153346,
+          "p95": 397699788,
+          "p99": 397699788
+        },
+        "cpu_ns": 693490897,
+        "dependency": {
+          "cases": 1,
+          "hits": 2,
+          "selected": 2,
+          "expected": 2
+        }
+      }
+    }
+  }
+}

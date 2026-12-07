@@ -1,0 +1,15 @@
+{
+  "recorded_cases_match_their_sources": "passed",
+  "architecture_results_are_measured": "passed",
+  "jury_purchase_journey": "passed",
+  "threshold_uses_submitted_amount": "passed",
+  "history_control_during_operation": "passed",
+  "threshold_at_one_cent_boundary": "passed",
+  "challenge_feedback_belongs_to_cut": "passed",
+  "comparison_names_cause_changes": "passed",
+  "impact_names_queried_version": "passed",
+  "validation_error_and_retry": "passed",
+  "direct_native_links_work_without_a_worker": "passed",
+  "independent_tabs_reopen_their_own_graphs": "passed",
+  "opfs_reopens_the_challenge_only_when_alfa_is_revoked": "passed"
+}

@@ -130,6 +130,19 @@ export class PurchaseGraph {
     }).sort((first, second) => first.order_id.localeCompare(second.order_id));
   }
 
+  async assessProposal(step, id) {
+    const cut = this.cuts()[step];
+    assert(cut, 'Select a saved cut.');
+    const action = this.entries(cut.actions).find(row => row.body.payload.order_id === id);
+    assert(action, 'Select a purchase in this graph.');
+    const recorded = this.checkedOrders(cut).find(row => row.action === action.key);
+    const fresh = await evaluate(action, this.entries(cut.active), cut.at, cut.revoked);
+    const proven = recorded.coverage && recorded.state === fresh.state
+      && canonical(recorded.active_causes) === canonical(fresh.active_causes);
+    return {id, step, state: proven ? fresh.state : REVIEW,
+      causes: proven ? fresh.active_causes : ['DEPENDENCY_UNPROVEN'], hash: action.body.payload_hash};
+  }
+
   snapshot(step) {
     const cuts = this.cuts();
     const cut = step === undefined ? cuts.at(-1) : cuts[step];

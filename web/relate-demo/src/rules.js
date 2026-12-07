@@ -37,11 +37,16 @@ function evidence(facts, key, by = 'source_id') {
   return facts.filter(row => row.kind === 'source' && row.body[by] === key);
 }
 
-function resolve(rule, rows, at, expectedKind, assessment) {
+function coversScope(source, scope) {
+  return source.scope_id == null || source.scope_id === scope;
+}
+
+function resolve(rule, rows, at, scope, expectedKind, assessment) {
   if (rows.length !== 1) {
     return check(rule, rows, rows.length ? 'EVIDENCE_CONFLICT' : 'EVIDENCE_MISSING', review);
   }
   const [source] = rows;
+  if (!coversScope(source.body, scope)) return check(rule, rows, 'SOURCE_SCOPE_MISMATCH', review);
   if (source.body.kind !== expectedKind || !protect(true, source.body.valid_from, source.body.valid_to, at)) {
     return check(rule, rows, 'EVIDENCE_INVALID', review);
   }
@@ -60,7 +65,7 @@ function approvalCheck(order, facts, at, minimum) {
     if (approval.intent !== 'APPROVE' || approval.action_revision !== order.action_revision
         || approval.payload_hash !== order.payload_hash || !protect(true, approval.valid_from, approval.valid_to, at)
         || authorities.length !== 1 || authority.kind !== 'AUTHORITY' || authority.data.actor_id !== approval.actor_id
-        || !authority.data.operations.includes('APPROVE') || !protect(true, authority.valid_from, authority.valid_to, at)) continue;
+        || !coversScope(authority, order.payload.scope_id) || !authority.data.operations.includes('APPROVE') || !protect(true, authority.valid_from, authority.valid_to, at)) continue;
     actors.add(approval.actor_id);
   }
   return check('distinct_approvals', witnesses, minimum > actors.size ? 'APPROVAL_REQUIRED' : '',
@@ -75,9 +80,10 @@ function orderState(checks) {
 export async function evaluate(record, facts, at, revoked) {
   const order = record.body;
   const payload = order.payload;
-  const scopePolicy = {OPERACIONES: 'policy-operations', SERVICIOS: 'policy-services'}[payload.scope_id];
+  const scope = payload.scope_id;
+  const scopePolicy = {OPERACIONES: 'policy-operations', SERVICIOS: 'policy-services'}[scope];
   const policies = evidence(facts, scopePolicy);
-  const policy = resolve('policy', policies, at, 'POLICY', data => {
+  const policy = resolve('policy', policies, at, scope, 'POLICY', data => {
     const ok = data.scope_id === payload.scope_id && Number.isSafeInteger(data.second_approval_above_cents)
       && data.second_approval_above_cents >= 0;
     return ok ? ['', valid, 'Second approval above $' + (data.second_approval_above_cents / 100).toFixed(2)]
@@ -88,17 +94,17 @@ export async function evaluate(record, facts, at, revoked) {
   const hash = await digest(payload);
   const content = payload.currency === 'USD' && Number.isSafeInteger(amount) && amount > 0
     && amount === payload.amount_cents && hash === order.payload_hash && order.action_revision === 1;
-  const verifier = resolve('operation', evidence(facts, 'authority-agent'), at, 'AUTHORITY', data =>
-    data.operations.includes('VERIFY') ? ['', valid, 'Fictional proposal verification'] : ['OPERATION_UNPROVEN', review]);
-  const quote = resolve('quote', evidence(facts, payload.quote_version_id, 'source_version_id'), at, 'QUOTE', data =>
+  const verifier = resolve('operation', evidence(facts, 'authority-agent'), at, scope, 'AUTHORITY', data =>
+    data.actor_id === 'agent' && data.operations.includes('VERIFY') ? ['', valid, 'Fictional proposal verification'] : ['OPERATION_UNPROVEN', review]);
+  const quote = resolve('quote', evidence(facts, payload.quote_version_id, 'source_version_id'), at, scope, 'QUOTE', data =>
     data.supplier_id === payload.supplier_id && data.currency === payload.currency && data.amount_cents === amount
       && canonical(data.lines) === canonical(payload.lines) ? ['', valid] : ['QUOTE_MISMATCH', blocked]);
   const suppliers = evidence(facts, payload.supplier_id);
-  const supplier = resolve('supplier', suppliers, at, 'SUPPLIER', data =>
+  const supplier = resolve('supplier', suppliers, at, scope, 'SUPPLIER', data =>
     data.enabled === true ? ['', valid, data.display_name] : ['SUPPLIER_DISABLED', blocked]);
   let revokedSource = '';
   const certificates = evidence(facts, suppliers[0]?.body.data.certificate_source_id);
-  const certificate = resolve('certificate', certificates, at, 'CERTIFICATE', (data, row) => {
+  const certificate = resolve('certificate', certificates, at, scope, 'CERTIFICATE', (data, row) => {
     if (data.supplier_id !== payload.supplier_id) return ['CERTIFICATE_UNPROVEN', review];
     if (!revoked.includes(row.key)) return ['', valid, row.body.source_version_id];
     revokedSource = row.body.source_version_id;
