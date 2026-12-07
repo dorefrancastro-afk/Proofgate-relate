@@ -1,6 +1,6 @@
 # Notices and attribution
 
-ProofGate was created by DoreCastro. The first-party code is provided for private evaluation in this repository. Any public licensing decision belongs to the project owner.
+ProofGate was created by DoreCastro. The first-party code and fictional demonstration material are provided for private evaluation. The project owner has reserved the public licensing decision. The upstream licenses listed below apply to their respective third-party components.
 
 Relate by Neo4j is the embedded graph engine. The native wheel `relate-db` 1.2.0 and browser package `@relate/relate-wasm` 1.5.0 use Apache 2.0. The repository includes the [native license](vendor/RELATE-LICENSE.txt) and [browser license](web/relate-demo/RELATE-LICENSE.txt). The browser build copies the license into the distribution. [Relate source](https://github.com/relatedb/relate)
 

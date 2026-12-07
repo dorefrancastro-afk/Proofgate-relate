@@ -13,6 +13,7 @@ __pycache__/
 .env
 .env.*
 *.rl
+!/docs/jury/taller-norte.rl
 *.rl.*
 *.whl
 *.zip

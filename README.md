@@ -1,6 +1,8 @@
 # ProofGate — Verify the evidence before an AI agent acts.
 
-An agent can propose a purchase with a convincing explanation while relying on a revoked certificate or an approval for a different revision. ProofGate evaluates the exact proposal against the evidence and policy in force at a recorded cut. A reviewer can follow the decision back to the evidence versions that supported it and see which decisions an evidence change affects.
+A graph-connected agent can find relevant facts and decide what to do. ProofGate adds an independent execution gate. The agent proposes an action, and ProofGate checks its exact revision against current evidence, policy and approvals. When evidence changes, Cypher traces which decisions depend on it. Missing or contradictory evidence stops execution for review. In the native simulation, retries recover one durable receipt for the same effect.
+
+[Try the browser walkthrough](#run-the-browser-lab) · [Open the saved Relate graph](docs/jury/README.md)
 
 ## What Relate does
 
@@ -53,7 +55,7 @@ RUN_ROOT=$(mktemp -d)
 bash scripts/a1-purchases.sh "$RUN_ROOT/native"
 ```
 
-The command installs 14 SHA‑256-pinned wheels from PyPI and replays the fictional purchase scenario. Inspect `native/milestone.json`, `native/SHA256SUMS` and the persistent `native/data/*.rl` file. The latter is a closed Relate store that can be reopened and inspected. The optional native Decision Center serves interactive and frozen read views on loopback:
+The command installs 14 SHA‑256-pinned wheels from PyPI and replays the fictional purchase scenario. Inspect `native/milestone.json`, `native/SHA256SUMS` and the persistent `native/data/*.rl` file. The [jury graph guide](docs/jury/README.md) includes a saved graph from that replay, read-only Cypher queries and a restart check. The optional native Decision Center serves interactive and frozen read views on loopback:
 
 ```bash
 bash scripts/a1-decision-center.sh "$RUN_ROOT/decision-center"
@@ -77,13 +79,15 @@ PATH="$VERIFY_ROOT/venv/bin:$PATH" CHROMIUM="$(command -v chromium)" \
 
 The script records the Git SHA, native replay, browser observations, parity results, regression logs, screenshots and distribution checksums in the evidence directory. Some historical tests require independently retained fixtures or the enforced Linux sandbox and report explicit skips. The candidate includes the tests that exercise its offline runtime and public reproduction paths.
 
-## Other applications
+## Implemented use cases
 
-| Status | Use case |
-| --- | --- |
-| Implemented and covered by native fixture tests | DevOps approval and evidence checks. A shared security review revocation holds its dependent deployments while an independently supported deployment remains eligible. The pack distinguishes staging from production. |
-| Implemented and covered by native fixture tests | Documentary verification of historical source selection and policy evidence with traceable decisions. |
-| Concept examples | Access provisioning and compliance review could use the same policy, evidence and dependency pattern. These examples have no deployed integration in this candidate. |
+| Use case | Decision and evidence | Try it |
+| --- | --- | --- |
+| Purchasing | The browser shows how a revoked supplier certificate affects only its dependent orders. A replacement lets OC104 proceed while OC101 still needs an approval. The separate native replay demonstrates blocking, one simulated effect, and receipt recovery. | [Browser scenario](docs/r3/USE_CASE.md) · [Native graph](docs/jury/README.md) |
+| DevOps verification | The native pack checks the exact artifact, target, configuration and approvals. Revoking a shared security review holds the deployments that depend on it. A deployment with independent evidence stays eligible. Staging and production have different requirements. | [Native fixture tests](tests/test_pg35_devops_fixture.py) |
+| Documentary verification | The native record preserves which document version and checks supported an earlier decision. When a replacement changes the active evidence, the earlier decision and its evidence can still be inspected. | [Historical selector tests](tests/test_pg16_historical_selector_routes.py) · [Publication tests](tests/test_pg16_document_publication_report.py) |
+
+**Future examples.** Access provisioning and compliance review could apply the same evidence and policy pattern. The candidate implements the three scenarios above as fictional browser or native fixtures.
 
 ## Scope and credits
 

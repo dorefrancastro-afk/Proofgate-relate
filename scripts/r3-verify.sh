@@ -30,7 +30,15 @@ native_pid=$!
   python3 -B web/relate-demo/tests/ui_quality.py "$out/ui-quality.json"
 ) > "$out/browser.log" 2>&1 &
 browser_pid=$!
-"$native" -B -m unittest discover -s tests -v > "$out/regressions.log" 2>&1 &
+"$native" -I -B - "$root" > "$out/regressions.log" 2>&1 <<'PY' &
+from pathlib import Path
+import sys
+import unittest
+
+root = Path(sys.argv[1])
+sys.path[:0] = [str(root), str(root / "app/src"), str(root / "tests")]
+unittest.main(module=None, argv=["unittest", "discover", "-s", str(root / "tests"), "-v"])
+PY
 regression_pid=$!
 
 status=0

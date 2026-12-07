@@ -133,9 +133,11 @@ class RetainedPreparationTests(unittest.TestCase):
         package = os.environ.get("PROOFGATE_PG35_PREPARATION_PACKAGE")
         if not package:
             self.skipTest("retained PG-35 preparation package not provisioned")
+        checkout = Path(__file__).resolve().parents[1]
+        subject_repo = Path(os.environ.get("PROOFGATE_PG35_SUBJECT_REPO") or checkout)
         plan = prepare_runner(
             Path(package), "4a9cbd768fa5474170e4f8893e48b33d44a9fd74b3bcd839391ec5888e01188c",
-            Path(__file__).resolve().parents[1],
+            subject_repo,
         )
         self.assertEqual((plan["producer_execution"], plan["admission"]), ("NOT_RUN", "NOT_EVALUATED"))
         self.assertEqual(plan["fixtures"]["file_count"], 55)
