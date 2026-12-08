@@ -1,5 +1,9 @@
 # ProofGate
 
+**[Try ProofGate — Live Interactive Demo](https://dorefrancastro-afk.github.io/Proofgate-relate/)** · [DevOps](https://dorefrancastro-afk.github.io/Proofgate-relate/?case=devops) · [Documents](https://dorefrancastro-afk.github.io/Proofgate-relate/?case=document)
+
+Start with the $830 challenge. Predict how much can proceed, choose **Reveal and renew Alfa**, then open **Explore the evidence graph** to see which orders depend on the certificate. No account, installation or API key is required.
+
 **Who gets the final say before an AI agent acts?**
 
 An agent proposes a purchase. Before the tool runs, the supplier’s certificate is revoked. **Neo4j Relate** traces which orders depend on that certificate. **ProofGate** rechecks the exact proposal, policy, approvals and evidence when the tool is called. The local gateway records the purchase only if those checks pass.
@@ -94,6 +98,8 @@ flowchart LR
 [Graph model and Cypher](docs/r3/GRAPH_MODEL.md) · [Browser behavior](docs/r3/UI_QUALITY.md)
 
 ## Run the browser lab
+
+[Open the hosted lab](https://dorefrancastro-afk.github.io/Proofgate-relate/) and skip to the numbered steps below, or build a local copy.
 
 Use Chromium, Git, Node.js 22 LTS or later with npm, and Python 3.12. If you already have a checkout, start at the repository root and skip the first two commands.
 

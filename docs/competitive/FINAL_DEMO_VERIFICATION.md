@@ -92,9 +92,16 @@ CHROMIUM=$(command -v chromium) python3 -B web/relate-demo/tests/purchase_viewpo
 
 ## GitHub Pages
 
-The workflow builds and checks the allowlisted static distribution, uploads the 23 public files from `web/relate-demo/dist`, and deploys from `main`. The workflow passed `actionlint` 1.7.12. GitHub reported Pages disabled and returned HTTP 403 when the integration requested workflow-based Pages. The public deployment and anonymous browser check are pending. [Pages workflow](../../.github/workflows/pages.yml)
+The [public demo](https://dorefrancastro-afk.github.io/Proofgate-relate/) was verified on December 8, 2026 in Chromium without signing in. The [Pages workflow](../../.github/workflows/pages.yml) deployed [`0617681`](https://github.com/dorefrancastro-afk/Proofgate-relate/commit/0617681df64c0705db168f224d489f8093735eb1) after GitHub Actions was enabled as the publishing source. The [successful run](https://github.com/dorefrancastro-afk/Proofgate-relate/actions/runs/48143299817) passed all 19 Node tests and checked the SHA-256 digests of 23 static resources, including both workers and the Relate WASM binary.
 
-After the workflow is on `main`, a repository administrator can open **Settings → Pages → Build and deployment**, select **GitHub Actions** as the source, then open **Actions → Deploy ProofGate demo to GitHub Pages → Run workflow**, select `main`, and run it. Open the deployment URL reported by the successful run in a fresh Chromium profile and verify the initial page, WASM worker, decision flow and navigation before adding the live link to the README.
+| Public browser check | Observed result |
+| --- | --- |
+| [Purchasing](https://dorefrancastro-afk.github.io/Proofgate-relate/) | Renewing Alfa made OC104 eligible for USD 380. OC101 remained on hold for USD 450 pending a second approval. OC102 and OC103 stayed eligible. The impact query for `certificate-supplier-a-v2` returned only OC101 and OC104. |
+| Persistence and restart | Reloading restored the T3 decisions from OPFS. **Restart renewal challenge** opened a new graph with all four prediction choices. |
+| [DevOps](https://dorefrancastro-afk.github.io/Proofgate-relate/?case=devops) | Applying the pinned advisory selected only `actions/checkout 4.2.2`. Its dependency paths reached `undici 5.28.4`. Versions 4.1.0 and 4.3.0 remained eligible under this check. |
+| [Documents](https://dorefrancastro-afk.github.io/Proofgate-relate/?case=document) | Revision 2 was on hold with revision 1 evidence. Binding approval to revision 2 changed the decision to review required. Publishing the matching review made it eligible. |
+
+These checks exercise browser decisions. The native execution and receipt results above come from separate local runs.
 
 ## Verification limits
 
