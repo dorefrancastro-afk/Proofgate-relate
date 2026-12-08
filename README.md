@@ -1,18 +1,81 @@
-# ProofGate — Verify the evidence before an AI agent acts.
+# ProofGate
 
-**AI proposes. ProofGate verifies. Only authorized actions proceed.**
+**Who gets the final say before an AI agent acts?**
 
-A stale approval can let an agent act on revoked evidence. ProofGate checks the exact proposal, current authority, policy and supporting evidence before its local gateway records a purchase or publishes a demo file. Relate traces a changed source to the decisions that need review. The gateway retains an affected action while an independent action can proceed and recover its original receipt after a retry or restart.
+An agent proposes a purchase. Before the tool runs, the supplier’s certificate is revoked. **Neo4j Relate** traces which orders depend on that certificate. **ProofGate** rechecks the exact proposal, policy, approvals and evidence when the tool is called. The local gateway records the purchase only if those checks pass.
 
-[Try the browser lab](#run-the-browser-lab) · [Run the three native cases](#run-the-native-reference) · [Explore the saved Relate graphs](docs/jury/README.md) · [Inspect the candidate evidence](docs/final-closure/README.md)
+[Run the browser lab locally](#run-the-browser-lab) · [Run the native cases](#run-the-native-reference) · [Inspect the saved graphs](docs/jury/README.md) · [Check the benchmark](#what-changes-when-the-gateway-checks-again) · [Watch the original R3.1 purchasing walkthrough](https://youtu.be/lCtSYDWLaCM)
 
-[Watch the original R3.1 purchasing walkthrough](https://youtu.be/lCtSYDWLaCM). The 60-second film in the private candidate package shows the offline demonstration, the interactive DevOps and Documents labs, native receipt recovery and the paired benchmark. The HTTP mock can be run separately using the steps below.
+## Two orders. One renewed certificate. How much of $830 can proceed?
+
+Alfa’s certificate is valid again. Each order has one approval. The new policy requires two independent approvals above USD 400.
+
+| Order | Amount | Before renewal |
+| --- | ---: | --- |
+| OC101 | $450 | On hold |
+| OC104 | $380 | On hold |
+
+**Make your prediction** — `$0` · `$380` · `$450` · `$830`
+
+<details>
+<summary><strong>Reveal the verdict and follow the evidence</strong></summary>
+
+**USD 380 becomes eligible.** OC104 now passes both checks. **USD 450 stays on hold.** OC101 has a valid certificate but still needs a second approval.
+
+In the [saved challenge](docs/jury/README.md#query-the-web-challenge-through-cypher), compare OC101 before and after renewal. At T2 both `CERTIFICATE_REVOKED` and `APPROVAL_REQUIRED` apply. At T3 only `APPROVAL_REQUIRED` remains. The independent order OC102 stays eligible.
+
+This is a recorded decision on fictional orders. The browser only evaluates eligibility. The [native replay](#run-the-native-reference) demonstrates a separate, simulated purchase and receipt recovery.
+
+</details>
+
+## What changes when the gateway checks again?
+
+We changed evidence **after planning and before execution**. In 60 attempts per architecture, 27 calls should have been denied. With Relate at planning time, a direct tool created **24 unauthorized simulated effects**. Adding ProofGate at execution time reduced that count to **zero**.
+
+| Architecture | Unauthorized effects among 27 prohibited calls | Correct outcomes across 60 attempts |
+| --- | ---: | ---: |
+| A · Flat evidence, direct tool | 24 | 36 |
+| B · Relate, direct tool | 24 | 36 |
+| C · SQLite with a policy gateway | 0 | 60 |
+| D · Relate with ProofGate | **0** | **60** |
+
+These are fixed, fictional proposals across ten scenarios, repeated three times. The results isolate the effect of checking authorization at execution time. A live model’s failure rate remains unknown. [Method and results](docs/competitive/BENCHMARK_RESULTS.md) · [Raw observations](docs/competitive/data/architecture.ndjson)
+
+<details>
+<summary>Recount the observations with Python, using only the standard library</summary>
+
+Run this from the repository root to recount the saved attempts. To repeat the experiment, follow the [benchmark instructions](docs/competitive/BENCHMARK_RESULTS.md#reproduce-and-inspect).
+
+```bash
+python3 - <<'PY'
+import json
+from pathlib import Path
+
+rows = [json.loads(line) for line in Path("docs/competitive/data/architecture.ndjson").read_text().splitlines()]
+for arm in "ABCD":
+    calls = [a for row in rows if row["arm"] == arm for a in row["attempts"]]
+    denied = [a for a in calls if a["expected"] == "NONE"]
+    unauthorized = sum(a["observed"] == "CREATED" for a in denied)
+    correct = sum(a["observed"] == a["expected"] for a in calls)
+    print(arm, f"{unauthorized}/{len(denied)} unauthorized,", f"{correct}/{len(calls)} correct")
+PY
+```
+
+</details>
 
 ## What Relate does
 
-The R3.1 browser lab runs **Relate WebAssembly 1.5.0** in a worker. It stores decisions and evidence relationships in the browser's Origin Private File System (OPFS). Parameterized Cypher follows dependencies from an exact evidence version back to affected checks, decisions, and actions. The worker corroborates those paths before advancing the active cut. Hypotheses use a separate, in-memory Relate graph.
+The browser lab runs **Relate WebAssembly 1.5.0** in a worker. Purchasing stores decisions and evidence relationships in the browser's Origin Private File System (OPFS) when available. Parameterized Cypher follows dependencies from an exact evidence version back to affected checks, decisions, and actions. The worker checks those paths before saving a new decision snapshot. Hypotheses use a separate, in-memory Relate graph.
 
-Python uses **Relate 1.2.0** as an embedded, persistent single-file database. Its transaction owner verifies the revision, authority, evidence and scope. Purchases record one fictional ledger effect. DevOps and Documents publish the exact authorized bytes into private local directories. A retry corroborates the stored authorization and recovers the existing receipt. In the paired benchmark, SQLite returned the same results and had lower latency. The Relate query expresses the typed path from a changed source to eligible actions directly in Cypher. [Equivalent-engine benchmark](docs/competitive/EQUIVALENT_ENGINE_BENCHMARK.md)
+Python uses **Relate 1.2.0** as an embedded, persistent single-file database. Its transaction owner verifies the revision, authority, evidence and scope. Purchases record one fictional ledger effect. DevOps and Documents publish the exact authorized bytes into private local directories. A retry checks the stored authorization and recovers the existing receipt.
+
+**Why a graph?** In the [native dependency case](docs/final-closure/FC06_TRANSITIVE_EVIDENCE.md), an advisory affects a package three links away from a proposed release. Follow the locked dependency path in Relate.
+
+`actions/checkout 4.2.2` → `@actions/core 1.10.1` → `@actions/http-client 2.2.1` → `undici 5.28.4`
+
+The gateway holds 4.2.2. The same advisory leaves 4.1.0 unaffected. Version 4.3.0 uses `undici 5.29.0` and proceeds with a fresh approval. This experiment covers one advisory and local copies only.
+
+In a [separate engine comparison](docs/competitive/EQUIVALENT_ENGINE_BENCHMARK.md), Relate and SQLite both found 12,497 affected actions out of 99,970. SQLite was faster. Relate lets you inspect the typed path back to the exact evidence version in [Cypher](docs/r3/GRAPH_MODEL.md).
 
 ```mermaid
 flowchart LR
@@ -32,30 +95,32 @@ flowchart LR
 
 ## Run the browser lab
 
-Use Chromium, Node.js 22 LTS or later with npm, and Python 3.12. From the repository root:
+Use Chromium, Git, Node.js 22 LTS or later with npm, and Python 3.12. If you already have a checkout, start at the repository root and skip the first two commands.
 
 ```bash
+git clone https://github.com/dorefrancastro-afk/Proofgate-relate.git
+cd Proofgate-relate
 cd web/relate-demo
 npm ci --ignore-scripts --no-audit --no-fund
 npm run build
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Open `http://127.0.0.1:8000/` in Chromium. The build fetches the integrity-pinned WASM package from npm. The lab serves all assets locally and needs no API keys, paid services, or original private repository. Use the same origin and browser profile when reopening the graph. If OPFS is unavailable, the storage indicator reports the in-memory fallback.
+Open [the local lab](http://127.0.0.1:8000/) in Chromium while the server is running. The install step fetches the integrity-pinned WASM package from npm. The lab serves all assets locally without an API key or a paid service. Use the same origin and browser profile when reopening the graph. If OPFS is unavailable, the storage indicator reports the in-memory fallback.
 
 1. Predict how much renewing the shared Alfa certificate will release. The four fictional orders include USD 830 on hold.
-2. Reveal the renewal. OC104 becomes eligible for USD 380. OC101 stays on hold for USD 450 because it still needs another approval. OC102 stays eligible.
-3. Open an order's evidence path or run the source lookup to see the Cypher and the selected evidence version. Select an earlier cut to compare the causes.
+2. Choose **Reveal and renew Alfa**. OC104 becomes eligible for USD 380. OC101 stays on hold for USD 450 because it still needs another approval. OC102 stays eligible.
+3. Select OC101 and open **Trace a decision**. Under **Which orders depend on a source?**, choose the certificate and select **Run impact query**. Compare T2 and T3 to see which reason disappeared.
 4. Try missing evidence, conflicting evidence or a removed dependency in an isolated copy. Check that the review decision leaves the original graph intact.
 5. Reload and reopen the same scenario. Use **New scenario** to start an independent graph.
 
 [Step-by-step scenario](docs/r3/USE_CASE.md)
 
-Choose **Purchasing**, **DevOps** or **Documents** to create a proposal, change evidence and inspect the resulting causal path. DevOps and Documents use isolated, in-memory Relate WASM graphs. Their separate native records show file publication and receipt recovery. **Compare equivalent engines** presents the paired indexed SQLite and Relate benchmark. **Inspect a receipt** opens the saved native ledger's OC102 receipt. [Jury lab guide](docs/competitive/JURY_LAB.md) · [Interactive checks](docs/final-closure/INTERACTIVE_DEMO.md)
+Choose **Purchasing**, **DevOps** or **Documents** to create a proposal, change evidence and inspect the resulting causal path. DevOps and Documents use isolated, in-memory Relate WASM graphs. Their separate native records show file publication and receipt recovery. **Compare Relate and SQLite on the same workload** presents the paired indexed SQLite and Relate benchmark. **Inspect a receipt** opens the saved native ledger's OC102 receipt. [Jury lab guide](docs/competitive/JURY_LAB.md) · [Interactive checks](docs/final-closure/INTERACTIVE_DEMO.md)
 
 ## Saved purchasing evidence
 
-The web challenge publishes Operations policy V2 and renews Alfa for both affected orders. V2 requires two independent approvals above $400.00. At the final cut, OC101 has a valid certificate and one of the two approvals required for its $450.00 purchase. OC104 becomes eligible at $380.00. The ledger replay keeps policy V1 and revalidates only OC104 after publishing Alfa V2. OC101's recorded decision still refers to revoked Alfa V1. The native ledger replay tests one simulated effect, idempotent retry and recovery of the same OC102 receipt.
+The web challenge applies Operations policy V2 and renews Alfa for both affected orders. At the final snapshot, OC101 still needs another approval and OC104 is eligible. The separate ledger replay keeps policy V1 and revalidates only OC104 after publishing Alfa V2. OC101's recorded decision still refers to revoked Alfa V1. Retrying and reopening that ledger return the original OC102 receipt.
 
 | Saved scenario | OC101 final decision | OC104 final decision | Simulated effects | Receipts |
 | --- | --- | --- | --- | --- |
@@ -66,14 +131,14 @@ The web challenge publishes Operations policy V2 and renews Alfa for both affect
 
 ## Run the native reference
 
-Use Linux x86-64, CPython 3.12 with `venv`, Git, Bash and GNU coreutils. From the repository root:
+Use Linux x86-64, CPython 3.12 with `venv`, Git, Bash and GNU coreutils. In a separate terminal, start at the repository root.
 
 ```bash
 RUN_ROOT=$(mktemp -d)
 bash scripts/a1-purchases.sh "$RUN_ROOT/native"
 ```
 
-The command installs 14 SHA‑256-pinned wheels from PyPI and runs the ledger replay. Inspect `native/milestone.json`, `native/SHA256SUMS` and the persistent `native/data/*.rl` file. The [jury graph guide](docs/jury/README.md) includes both scenarios, read-only Cypher queries and restart checks. The optional native Decision Center serves interactive and frozen read views on loopback:
+The command installs 14 SHA‑256-pinned wheels from PyPI and runs the ledger replay. Inspect `native/milestone.json`, `native/SHA256SUMS` and the persistent `native/data/*.rl` file. The [jury graph guide](docs/jury/README.md) includes both scenarios, read-only Cypher queries and restart checks. The optional native Decision Center serves interactive and frozen read views on loopback.
 
 ```bash
 bash scripts/a1-decision-center.sh "$RUN_ROOT/decision-center"
@@ -106,9 +171,9 @@ PYTHONPATH="$PWD/app/src:$PWD" "$RUN_ROOT/native/venv/bin/python" -B \
   scripts/jury_mock_acceptance.py "$RUN_ROOT/mock-suite"
 ```
 
-`provider` uses a real tool-capable model selected with `--model`. The hosted OpenAI path reads `OPENAI_API_KEY` from the operator's environment and may incur a charge. A local compatible model can use a loopback port. Each mode is selected explicitly. The film and the HTTP mock provide evidence for the credential-free routes. Real model inference has a separate qualification status. [Provider setup and limits](docs/competitive/AGENT_INTEGRATION_REPORT.md#run)
+`provider` uses a real tool-capable model selected with `--model`. The hosted OpenAI path reads `OPENAI_API_KEY` from the operator's environment and may incur a charge. A local compatible model can use a loopback port. Each mode is selected explicitly. The offline and mock examples need no credentials. Live inference remains unverified. [Provider setup and limits](docs/competitive/AGENT_INTEGRATION_REPORT.md#run)
 
-To run all three native domains and inspect fresh persistent outcomes:
+Run all three native domains in fresh workspaces with these commands.
 
 ```bash
 export PYTHONPATH="$PWD:$PWD/app/src:$PWD/tests"
@@ -121,9 +186,11 @@ The report `final-domain-effects.json` records each outcome and recovered receip
 
 ## Verify the result
 
+[Verification guide](docs/final-closure/README.md) · [Recorded native results](docs/competitive/results/final-domain-effects.json)
+
 The qualification compares the browser lab and the independent native reference across 116 specified and 24 supplementary order observations. It also exercises saved cuts, evidence substitution, browser persistence, the local execution gate, the three evidence cases, and the controlled benchmark.
 
-From a clean checkout on Linux, install the same prerequisites as above and install Playwright into an isolated test environment:
+From a clean checkout on Linux, install the same prerequisites as above and install Playwright into an isolated test environment.
 
 ```bash
 VERIFY_ROOT=$(mktemp -d)
@@ -141,9 +208,9 @@ The script records the Git SHA, native replays, browser observations, parity res
 | --- | --- | --- |
 | Purchasing | The browser shows how a revoked supplier certificate affects only its dependent orders. A replacement lets OC104 proceed while OC101 still needs an approval. The separate native replay demonstrates blocking, one simulated effect, and receipt recovery. | [Browser scenario](docs/r3/USE_CASE.md) · [Native graph](docs/jury/README.md) |
 | DevOps | The CPython replay rechecks a deployment proposal when its runtime reaches end of life. A separate dependency case follows an official advisory through a locked transitive dependency. The native local promoter publishes approved bytes and retains a stale proposal with invalid evidence. | [CPython replay](docs/competitive/REAL_DATA_PROVENANCE.md) · [Transitive case](docs/final-closure/FC06_TRANSITIVE_EVIDENCE.md) |
-| Documents | Replacing a document revision invalidates the earlier approval. A current review and approval authorize a local copy of the exact document bytes. The decision and recovered receipt remain inspectable in Relate. | [Interactive trace](docs/final-closure/INTERACTIVE_DEMO.md) · [Native replay](#run-the-native-reference) |
+| Documents | Replacing a document revision invalidates the earlier approval. A current review and approval authorize a local copy of the exact document bytes. The [recorded run](docs/competitive/results/final-domain-effects.json) shows `BLOCKED`, then `CREATED` after review and approval, then `EXISTING` on retry and restart. | [Interactive trace](docs/final-closure/INTERACTIVE_DEMO.md) · [Native replay](#run-the-native-reference) |
 
-**Future examples.** Access provisioning and compliance review could apply the same evidence and policy pattern. The candidate implements the three scenarios above as fictional browser or native fixtures.
+**Future examples.** Access provisioning and compliance review could apply the same evidence and policy pattern. The three implemented scenarios use fictional proposals. The native dependency case also uses pinned public evidence.
 
 ## Scope and credits
 
