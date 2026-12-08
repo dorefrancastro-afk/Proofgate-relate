@@ -1,6 +1,6 @@
 # FC-06 · Public transitive dependency evidence
 
-The existing CPython lifecycle case remains available in the browser lab and the native replay. This second case imports the declared, locked runtime closure of three commits of actions/checkout and the affected version ranges of one GitHub advisory. The demo stores the graph in a standalone Relate file, closes the owner, then opens it read-only to derive impact and causal paths. [CPython provenance](../competitive/REAL_DATA_PROVENANCE.md) · [Source manifest](public-data/checkout/manifest.json)
+The browser lab and the native replay use the locked runtime dependencies of three actions/checkout commits and the affected range of one GitHub advisory. In DevOps, open **Trace a public transitive dependency** and select **Apply advisory**. The Relate WASM view shows which release the Cypher query selects, the locked paths, and each source's SHA-256. The native run uses a standalone Relate file, reopens it read-only to derive impact and causal paths, and can exercise the local gateway. [Browser walkthrough](INTERACTIVE_DEMO.md) · [Source manifest](public-data/checkout/manifest.json)
 
 | Pinned package | Resolved path relevant to the advisory | Local result |
 | --- | --- | --- |

@@ -6,6 +6,9 @@ const el = (tag, text) => {
   return element;
 };
 let activeDomain, worker, busy;
+let dependencyWorker;
+const dependencyPanel = byId('dependency-lab');
+const dependencyButton = byId('dependency-cut');
 const changes = {
   devops: [['schedule:after', 'Use the EOL publication'], ['schedule:before', 'Restore the earlier publication']],
   document: [['review:v2', 'Publish review for revision 2'], ['approval:v2', 'Bind local approval to revision 2'],
@@ -37,6 +40,13 @@ export function resetDomainLab(domain) {
     : 'Propose revision 2 against the original review and approval. Change each binding and trace the decision. Approval changes here are local hypotheses.';
   byId('native-domain-effect').open = false;
   byId('domain-effect-output').replaceChildren();
+  dependencyWorker?.terminate();
+  dependencyWorker = undefined;
+  dependencyPanel.open = false;
+  dependencyPanel.hidden = domain !== 'devops';
+  dependencyButton.hidden = true;
+  byId('dependency-status').textContent = '';
+  byId('dependency-results').replaceChildren();
 }
 
 function setBusy(value) {
@@ -125,6 +135,79 @@ byId('domain-change').onsubmit = event => {
   request({operation: 'change', key, value});
 };
 
+function renderDependency({published, advisory, name, range, selected, versions, query, parameters}) {
+  const output = byId('dependency-results');
+  const expanded = new Set([...output.querySelectorAll('details[data-artifact][open]')].map(card => card.dataset.artifact));
+  const status = published
+    ? 'Advisory applied. Relate selected ' + selected.length + ' affected release' + (selected.length === 1 ? '.' : 's.')
+    : 'Before the advisory. Apply it to see which release Relate selects for rechecking.';
+  byId('dependency-status').textContent = status;
+  dependencyButton.textContent = published ? 'Return to before publication' : 'Apply advisory';
+  const cards = versions.map(({id, label, source, state, releasedAfter, paths}) => {
+    const card = el('details');
+    card.dataset.artifact = id;
+    card.dataset.state = state;
+    card.open = expanded.has(id);
+    const sourceLink = el('a', 'Open the pinned lockfile');
+    sourceLink.href = source.url;
+    const verdict = el('summary', label + ' · ' + state);
+    if (state === 'On hold') verdict.className = 'blocked';
+    card.append(verdict);
+    if (releasedAfter) card.append(el('p', 'This revision was published after the advisory.'));
+    if (state === 'On hold') card.append(el('p', 'The locked ' + name + ' version matches the advisory range.'));
+    if (!paths.length) card.append(el('p', 'The locked runtime dependency graph has no path to ' + name + '.'));
+    for (const path of paths) {
+      const steps = el('ol');
+      steps.className = 'edge';
+      steps.setAttribute('aria-label', 'Locked dependency path');
+      steps.append(...path.map(step => el('li', step)));
+      card.append(steps);
+    }
+    card.append(sourceLink, el('p', 'Commit ' + source.reference + ' · MIT'),
+      el('p', 'Lockfile SHA-256'), el('code', source.sha256));
+    return card;
+  });
+  const source = el('a', 'Open ' + advisory.reference + ' on GitHub');
+  source.href = advisory.url;
+  const evidence = el('details');
+  evidence.append(el('summary', 'Advisory provenance and impact query'), source,
+    el('p', 'Published ' + advisory.published_at.slice(0, 10) + ' · ' + name + ' 5.x range ' + range + ' · CC BY 4.0'),
+    el('p', 'Advisory projection SHA-256'), el('code', advisory.sha256),
+    el('pre', query + '\n\n' + JSON.stringify(parameters, null, 2)));
+  output.replaceChildren(...cards, evidence);
+}
+
+function requestDependency(published) {
+  dependencyButton.disabled = true;
+  if (!dependencyWorker) dependencyWorker = new Worker(new URL('./domain-worker.js', import.meta.url), {type: 'module'});
+  const opened = dependencyWorker;
+  const failed = () => {
+    if (opened !== dependencyWorker) return;
+    opened.terminate();
+    dependencyWorker = undefined;
+    dependencyButton.textContent = 'Retry dependency check';
+    dependencyButton.disabled = dependencyButton.hidden = false;
+    dependencyButton.onclick = () => requestDependency(published);
+    byId('dependency-status').textContent = 'The local dependency graph could not be read.';
+  };
+  opened.onerror = failed;
+  opened.onmessage = ({data}) => {
+    if (opened !== dependencyWorker) return;
+    if (data.error) { failed(); return; }
+    dependencyButton.disabled = dependencyButton.hidden = false;
+    dependencyButton.onclick = () => requestDependency(!published);
+    renderDependency(data.result);
+  };
+  opened.postMessage({operation: 'dependency', published});
+}
+
+dependencyPanel.addEventListener('toggle', () => {
+  if (dependencyPanel.open && !dependencyWorker) {
+    byId('dependency-status').textContent = 'Loading the locked dependencies in Relate WASM…';
+    requestDependency(false);
+  }
+});
+
 byId('native-domain-effect').addEventListener('toggle', async () => {
   const panel = byId('native-domain-effect');
   if (!panel.open) return;
@@ -133,6 +216,11 @@ byId('native-domain-effect').addEventListener('toggle', async () => {
   const cli = el('pre', 'root=$(mktemp -d)/case\nfor op in init verify execute execute recover; do\n'
     + '  PYTHONPATH=app/src:tests:. python scripts/fc_domain_demo.py "$op" "$root" ' + domain + '\ndone');
   output.replaceChildren(el('p', 'Run from a local native installation. Each invocation reopens the isolated workspace.'), cli);
+  if (domain === 'devops') {
+    output.append(el('h3', 'Replay the native transitive case'),
+      el('p', 'Run the pinned advisory and lockfiles through the native gateway and write local results to transitive.json.'),
+      el('pre', 'root=$(mktemp -d)/transitive\nPYTHONPATH=app/src:tests:. python -B scripts/fc_dependency_evidence.py --with-gateway "$root"'));
+  }
   try {
     const response = await fetch(new URL('./final-domain-effects.json', import.meta.url));
     if (!response.ok) throw Error('The saved native run could not be loaded.');

@@ -65,15 +65,14 @@ function showArchitectures(data) {
   const pair = Object.entries(labels).map(([key, label]) => [
     label, example.arms[key].attempts, example.arms[key].unauthorized_effects,
   ]);
-  return [table(['Design', 'Orders', 'Unauthorized effects'], pair,
-    'Certificate revoked after planning · one matched run'),
-    table(['Design', 'Attempts', 'Unauthorized effects', 'False holds'], rows, 'All benchmark attempts')];
+  return [table(['Design', 'Attempts', 'Unauthorized effects', 'False holds'], rows, 'All benchmark attempts'),
+    table(['Design', 'Orders', 'Unauthorized effects'], pair, 'Certificate revoked after planning · one matched run')];
 }
 
 function loadOnOpen(id, file, output, render) {
   const panel = byId(id);
   let loaded = false;
-  panel.addEventListener('toggle', async () => {
+  async function load() {
     if (!panel.open || loaded) return;
     loaded = true;
     const target = byId(output);
@@ -83,7 +82,9 @@ function loadOnOpen(id, file, output, render) {
       target.textContent = error.message;
       loaded = false;
     }
-  });
+  }
+  panel.addEventListener('toggle', load);
+  if (panel.open) load();
   for (const link of document.querySelectorAll('a[href="#' + id + '"]')) {
     link.onclick = () => { panel.open = true; };
   }
@@ -127,7 +128,7 @@ loadOnOpen('comparison', 'architecture-summary.json', 'architecture-results', sh
 
 const names = {devops: 'Can this artifact deploy?', document: 'Does this document still support the decision?'};
 const introductions = {
-  devops: 'Python 3.9 reached end of life. See which proposed deployments lost eligibility and which retained a supported runtime.',
+  devops: 'Follow a Python runtime support change or trace how a public advisory affects a locked dependency in actions/checkout.',
   document: 'A document changed after review. Follow its revisions, then inspect the gateway’s response to the publication request.',
 };
 

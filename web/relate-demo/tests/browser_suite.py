@@ -31,7 +31,11 @@ class Static(SimpleHTTPRequestHandler):
         pass
 
     def translate_path(self, path):
-        return super().translate_path(path.removeprefix("/ProofGate") if path.startswith("/ProofGate/") else path)
+        for prefix in ("/Proofgate-relate", "/ProofGate"):
+            if path.startswith(prefix + "/"):
+                path = path.removeprefix(prefix)
+                break
+        return super().translate_path(path)
 
     def guess_type(self, path):
         return "application/wasm" if path.endswith(".wasm") else super().guess_type(path)
@@ -146,7 +150,8 @@ def persistence(playwright, base, out, report, requests):
         first.goto(base + "/ProofGate/")
         wait_step(first, 2)
         report["initial_load_ms"] = (monotonic() - started) * 1000
-        expect(first.locator("#challenge-title")).to_contain_text("$830.00")
+        expect(first.locator("#challenge-title")).to_have_text(
+            "Two orders. One renewed certificate. How much of $830 can proceed?")
         expect(first.locator("#storage")).to_contain_text("OPFS")
         before = order_rows(first, "#orders [data-order]", "A", 2, "POLICY_V2")
         first.screenshot(path=out / "challenge.png", full_page=True, animations="disabled")
@@ -154,6 +159,9 @@ def persistence(playwright, base, out, report, requests):
         first.locator("#reveal").click()
         wait_step(first, 3)
         expect(first.locator("#challenge-copy")).to_contain_text("$380.00 became eligible. $450.00 remains on hold.")
+        expect(first.locator("#challenge-evidence")).to_contain_text("OC102 and OC103 were unchanged")
+        first.locator("#challenge-impact").click()
+        expect(first.locator("#impact")).to_have_attribute("open", "")
         after = order_rows(first, "#orders [data-order]", "A", 3, "RENEW_ALFA_SHARED")
         result = first.locator("#workspace").get_attribute("data-revision")
         first.get_by_role("button", name="OC104 Alfa $380.00 Eligible").click()

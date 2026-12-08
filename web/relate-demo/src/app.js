@@ -3,6 +3,8 @@ import {dollarsToCents} from './rules.js';
 const $ = id => document.getElementById(id);
 const usd = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'});
 const money = cents => usd.format(cents / 100);
+const challengeTitle = $('challenge-title').textContent;
+const challengeIntro = $('challenge-copy').textContent;
 const totalSummary = totals => money(totals.VALIDATED) + ' eligible · '
   + money(totals.BLOCKED) + ' on hold · ' + money(totals.REVIEW_REQUIRED) + ' in review';
 const EVENTS = {START: 'Initial review', REVOKE_ALFA: 'Alfa revoked', REVOKE_BETA: 'Beta revoked',
@@ -16,7 +18,7 @@ const REASONS = {CERTIFICATE_REVOKED: 'Supplier certificate revoked', APPROVAL_R
   OPERATION_UNPROVEN: 'Verification authority unproven', POLICY_UNPROVEN: 'Policy could not be verified',
   CERTIFICATE_UNPROVEN: 'Certificate does not match the supplier', SUPPLIER_DISABLED: 'Supplier disabled'};
 
-let worker, requestId = 0, active, view, orderId, busy = false, prediction = null, predict = true, revealFeedback;
+let worker, requestId = 0, active, view, orderId, busy = false, prediction = null, predict = true, revealedPrediction;
 const requests = new Map();
 const forceMemory = new URLSearchParams(location.search).get('storage') === 'memory';
 const storageKey = 'proofgate-r3:graph:' + location.pathname;
@@ -84,7 +86,7 @@ function text(id, value) { $(id).textContent = value; }
 
 function syncControls() {
   for (const control of document.querySelectorAll(
-    '#start, #reveal, #explore, #propose, #orders button, #choices input, #history, #latest, #compare-cut, #lookup, #threshold button, [data-issue]')) {
+    '#start, #restart-challenge, #reveal, #explore, #propose, #orders button, #choices input, #history, #latest, #compare-cut, #lookup, #threshold button, [data-issue]')) {
     control.disabled = busy;
   }
   if (!view) return;
@@ -133,7 +135,7 @@ async function start(resume, challenge) {
     if (result.mode === 'opfs') rememberGraph(name);
     prediction = null;
     predict = challenge;
-    revealFeedback = undefined;
+    revealedPrediction = undefined;
     accept(result);
     text('storage', result.mode === 'opfs' ? 'Saved in this browser · OPFS' : 'Memory only · reload clears this graph');
     return saved ? 'Saved Relate graph reopened.' : 'New fictional Relate graph opened.';
@@ -234,20 +236,37 @@ function drawOrder(order) {
   text('trace', view.trace_query + '\n\n' + JSON.stringify(view.trace_parameters, null, 2));
 }
 
+function renewalSummary(snapshot) {
+  if (snapshot.event !== 'RENEW_ALFA_SHARED' || !snapshot.impact?.complete) return null;
+  const previous = snapshot.history[snapshot.step - 1];
+  const released = snapshot.totals.VALIDATED - previous.totals.VALIDATED;
+  const predicted = revealedPrediction?.revision === snapshot.revision ? revealedPrediction.cents : null;
+  const feedback = predicted === null ? '' : predicted === released ? 'Your prediction matched. ' : 'Your prediction was ' + money(predicted) + '. ';
+  const verdict = feedback + money(released) + ' became eligible. ' + money(snapshot.totals.BLOCKED) + ' remains on hold.';
+  const evidence = snapshot.orders.filter(order => order.active_causes.includes('APPROVAL_REQUIRED'))
+    .map(order => order.order_id + ' still needs a second approval.');
+  if (snapshot.impact.independent.length) evidence.push(snapshot.impact.independent.join(' and ') + ' were unchanged.');
+  return {verdict, evidence: evidence.join(' ')};
+}
+
 function updateChallenge(snapshot) {
   const held = snapshot.orders.filter(order => order.state === 'BLOCKED');
   const events = new Set(snapshot.history.map(row => row.event));
   const ready = predict && held.length === 2 && snapshot.step === snapshot.head && events.has('REVOKE_ALFA')
     && events.has('POLICY_V2') && !events.has('RENEW_ALFA_SHARED');
+  const feedback = renewalSummary(snapshot);
   $('predict').hidden = !ready;
+  $('challenge-next').hidden = ready;
+  $('challenge-impact').hidden = !feedback;
+  $('challenge-evidence').hidden = !feedback;
+  text('challenge-evidence', feedback?.evidence ?? '');
   if (!ready) {
     text('challenge-title', 'Which purchases can proceed?');
-    text('challenge-copy', revealFeedback?.revision === snapshot.revision ? revealFeedback.verdict
-      : 'T' + snapshot.step + ' · ' + totalSummary(snapshot.totals) + '.');
+    text('challenge-copy', feedback?.verdict ?? 'T' + snapshot.step + ' · ' + totalSummary(snapshot.totals) + '.');
     return;
   }
-  text('challenge-title', 'Two orders. ' + money(snapshot.totals.BLOCKED) + ' on hold.');
-  text('challenge-copy', 'What would you release if Alfa renews?');
+  text('challenge-title', challengeTitle);
+  text('challenge-copy', challengeIntro);
   const choices = [...new Set([0, ...held.map(order => order.amount_cents), snapshot.totals.BLOCKED])].sort((a, b) => a - b);
   $('choices').replaceChildren(...choices.map(cents => {
     const label = element('label');
@@ -261,17 +280,14 @@ function updateChallenge(snapshot) {
 
 function change(type, reveal = false) {
   return action(async () => {
-    const before = active.totals.VALIDATED;
     const result = await send('change', {type, revision: active.revision});
     if (reveal) {
       predict = false;
-      const released = result.totals.VALIDATED - before;
-      const feedback = prediction === null ? '' : prediction === released ? 'Your prediction matched. ' : 'Your prediction was ' + money(prediction) + '. ';
-      const verdict = feedback + money(released) + ' became eligible. ' + money(result.totals.BLOCKED) + ' remains on hold.';
-      revealFeedback = {revision: result.revision, verdict};
+      revealedPrediction = {revision: result.revision, cents: prediction};
     }
     accept(result);
-    return reveal ? revealFeedback.verdict : EVENTS[type] + '. The new cut is saved.';
+    if (reveal) $('challenge-copy').focus({preventScroll: true});
+    return EVENTS[type] + '. T' + result.step + ' is ready to explore.';
   }, 'Finding impacted decisions and applying the rules…');
 }
 
@@ -303,6 +319,8 @@ function showLab(data, rows) {
 }
 
 $('start').onclick = () => start(false, false);
+$('restart-challenge').onclick = () => start(false, true);
+$('challenge-impact').onclick = () => { $('impact').open = true; };
 $('reveal').onclick = () => change('RENEW_ALFA_SHARED', true);
 $('explore').onclick = () => { predict = false; updateChallenge(view); text('status', 'Explore the saved events or try a hypothesis.'); };
 $('propose').onclick = () => action(async () => {

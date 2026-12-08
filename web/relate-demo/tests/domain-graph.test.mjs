@@ -3,6 +3,7 @@ import test from 'node:test';
 import {execFileSync} from 'node:child_process';
 import {memory} from './graph_harness.mjs';
 import {DomainGraph} from '../src/domain-graph.js';
+import {DependencyGraph} from '../src/dependency-graph.js';
 
 const inputs = JSON.parse(execFileSync('python3', ['-B', '-c',
   "import build,json; print(json.dumps(build.interactive_inputs(build.ROOT.parents[1] / 'docs/competitive')))"]));
@@ -43,5 +44,28 @@ test('document evidence and approval bind independently to the exact revision', 
     for (const label of ['ExecutionReceipt', 'SimulatedExecution']) {
       assert.equal(graph.query('MATCH (n:' + label + ') RETURN count(n) AS n')[0].n, 0);
     }
+  } finally { db.free(); }
+});
+
+test('the pinned advisory selects only the release with an affected transitive dependency', () => {
+  const db = memory();
+  try {
+    const graph = new DependencyGraph(db, inputs.transitive);
+    const before = graph.snapshot(false);
+    assert.deepEqual(before.selected, []);
+    assert.equal(before.versions.find(row => row.id === 'checkout-v4.3.0').state, 'Released later');
+
+    const after = graph.snapshot(true);
+    const [independent, affected, replacement] = after.versions;
+    assert.deepEqual(after.selected, ['checkout-v4.2.2']);
+    assert.equal(independent.state, 'Eligible in this check');
+    assert.deepEqual(independent.paths, []);
+    assert.equal(affected.state, 'On hold');
+    assert.ok(affected.paths.some(path => path.join(' → ') === 'actions/checkout 4.2.2 → @actions/core 1.10.1'
+      + ' → @actions/http-client 2.2.1 → undici 5.28.4'));
+    assert.equal(replacement.state, 'Eligible in this check');
+    assert.ok(replacement.paths.some(path => path.at(-1) === 'undici 5.29.0'));
+    assert.equal(after.advisory.reference, 'GHSA-cxrh-j4jr-qwg3');
+    assert.deepEqual(graph.snapshot(false), before);
   } finally { db.free(); }
 });

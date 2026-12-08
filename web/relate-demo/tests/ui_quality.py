@@ -293,7 +293,8 @@ def opfs_reopens_the_challenge_only_when_alfa_is_revoked(browser, base):
             expect(workspace).to_have_attribute("data-revision", revision)
             reveal = page.get_by_role("button", name="Reveal and renew Alfa")
             if challenge:
-                expect(page.locator("#challenge-title")).to_contain_text("$830.00")
+                expect(page.locator("#challenge-title")).to_have_text(
+                    "Two orders. One renewed certificate. How much of $830 can proceed?")
                 reveal.click()
                 wait_step(page, 3)
                 expect(page.locator("#challenge-copy")).to_contain_text(
@@ -320,7 +321,7 @@ def direct_native_links_work_without_a_worker(browser, base):
         picker = page.get_by_label("Decision lab", exact=True)
         picker.select_option("devops")
         expect(page.get_by_role("heading", name="Can this artifact deploy?")).to_be_visible()
-        expect(page.get_by_role("table")).to_be_visible()
+        expect(page.locator("#native-results").get_by_role("table")).to_be_visible()
         assert "case=devops" in page.url
         assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
         picker.select_option("purchase")

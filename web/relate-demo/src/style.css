@@ -32,6 +32,8 @@ body { margin: 0; min-height: 100vh; background: var(--background); }
   display: grid; align-items: center; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 1rem;
 }
 #challenge:has(#predict[hidden]) { grid-template-columns: 1fr; }
+#challenge-title { max-width: 21ch; }
+#challenge-next { align-items: center; }
 .eyebrow { text-transform: uppercase; letter-spacing: .08em; font: .77rem/1.45 ui-monospace, monospace; color: var(--mint); }
 h1, h2, h3, p { margin: 0 0 .65rem; }
 h1 { font-size: clamp(1.95rem, 4.3vw, 4.2rem); line-height: 1.04; letter-spacing: -.069em; max-width: 16ch; }
@@ -129,7 +131,7 @@ a { color: var(--mint); text-underline-offset: .2em; }
 .domain-inputs form { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: center; gap: .5rem; }
 .domain-inputs label { width: 100%; }
 #domain-status { margin-block: .55rem; color: var(--mint); }
-#domain-history, #domain-effect-output, #native-retry-result { overflow-wrap: anywhere; }
+#domain-history, #domain-effect-output, #dependency-results, #native-retry-result { overflow-wrap: anywhere; }
 .domain-verdict { margin-top: .5rem; padding: .55rem .65rem; border-inline-start: 3px solid var(--mint); background: #101d19; }
 .domain-verdict.held { border-color: var(--amber); }
 .domain-verdict p { margin: 0; }

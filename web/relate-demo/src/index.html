@@ -34,7 +34,7 @@
       <h1 id="native-title"></h1>
       <p id="native-intro" class="detail"></p>
       <section class="domain-lab" aria-labelledby="interactive-title">
-        <h2 id="interactive-title">Try a proposal</h2>
+        <h2 id="interactive-title">Try a proposal in Relate WASM</h2>
         <p class="detail" id="domain-help"></p>
         <button type="button" id="domain-start" class="primary">Start interactive case</button>
         <p id="domain-status" role="status" aria-live="polite"></p>
@@ -51,6 +51,13 @@
           <details id="domain-trace"><summary>Trace evidence and decision history</summary><div id="domain-history"></div><a href="./case-inputs.json">Open bound source inputs (JSON)</a></details>
         </div>
       </section>
+      <details class="domain-lab" id="dependency-lab" hidden>
+        <summary>Trace a public transitive dependency</summary>
+        <p class="detail">Apply a pinned advisory in Relate WASM to see which releases of actions/checkout depend on an affected version of undici. This browser exercise checks eligibility under one advisory.</p>
+        <div class="actions"><button type="button" id="dependency-cut" class="primary" hidden>Apply advisory</button></div>
+        <p id="dependency-status" role="status" aria-live="polite"></p>
+        <div id="dependency-results"></div>
+      </details>
       <h2>Recorded native verification</h2>
       <div id="native-results"></div>
       <details id="native-domain-effect"><summary>Native execution and recovery</summary>
@@ -63,9 +70,13 @@
       <section id="challenge" aria-labelledby="challenge-title">
         <div>
           <p class="eyebrow">Purchasing / Taller Norte · Live Relate WASM</p>
-          <h1 id="challenge-title">Which purchases can proceed?</h1>
-          <p>ProofGate rechecks purchases when their evidence changes. Try renewing Alfa’s certificate.</p>
-          <p id="challenge-copy">Relate keeps a record of the rules, evidence and decisions that changed.</p>
+          <h1 id="challenge-title">Two orders. One renewed certificate. How much of $830 can proceed?</h1>
+          <p id="challenge-copy" tabindex="-1">Alfa’s certificate was revoked. Operations policy V2 requires two independent approvals above $400.</p>
+          <p id="challenge-evidence" class="detail" hidden></p>
+          <div id="challenge-next" class="actions" hidden>
+            <a id="challenge-impact" href="#impact" hidden>Explore the evidence graph</a>
+            <button id="restart-challenge" type="button">Restart renewal challenge</button>
+          </div>
         </div>
         <div id="predict" hidden>
           <fieldset><legend>Predict the amount released by renewal</legend>
@@ -153,8 +164,9 @@
         <a href="./purchase-ledger.json">Open native graph observations (JSON)</a>
       </details>
     </div>
-    <details id="comparison" class="panel"><summary>Compare architectures with and without ProofGate</summary>
-      <p>A separate replay proposes the same actions under four execution designs. An unauthorized effect is a simulated action that ran against the scenario’s policy.</p>
+    <details id="comparison" class="panel" open><summary>Compare architectures with and without ProofGate</summary>
+      <p>Four execution designs received the same fictional proposals. The benchmark recorded 60 attempts per design, including 27 calls that policy should deny.</p>
+      <p class="detail">An unauthorized effect is a simulated action that ran against the scenario’s policy. These measurements come from deterministic replays.</p>
       <div id="architecture-results" aria-live="polite"></div>
       <a href="./architecture-summary.json">Open measured comparison (JSON)</a>
     </details>

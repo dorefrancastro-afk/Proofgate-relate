@@ -3,12 +3,16 @@ from hashlib import sha256
 from pathlib import Path
 from shutil import copy2, copytree
 import json
+import sys
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parents[1] / "app/src"))
+from proofgate import fc_transitive
+
 FIXTURE = ROOT.parents[1] / "pg03/fixtures"
 PACKAGE = ROOT / "node_modules/@relate/relate-wasm"
 ASSETS = ("index.html", "style.css", "app.js", "rules.js", "graph.js", "worker.js", "jury.js",
-          "domain-lab.js", "domain-worker.js", "domain-graph.js")
+          "domain-lab.js", "domain-worker.js", "domain-graph.js", "dependency-graph.js")
 REPORTS = {
     "final-domain-effects.json": "results/final-domain-effects.json",
     "equivalent-engines.json": "data/equivalent-engines.json",
@@ -51,6 +55,21 @@ def project():
 
 
 
+def dependency_inputs():
+    manifest = fc_transitive.metadata()
+    advisory = fc_transitive.advisory()
+    boundary = next(entry for entry in advisory["vulnerabilities"] if entry["first_patched_version"].startswith("5."))
+    artifacts = []
+    for artifact in fc_transitive.ARTIFACTS:
+        source = manifest["snapshots"][artifact]
+        artifacts.append({"id": artifact, "source": source, "packages": [
+            {"path": path, "name": package.name, "version": package.version, "requires": package.requires}
+            for path, package in fc_transitive.runtime(artifact).items()
+        ]})
+    return {"artifacts": artifacts, "advisory": manifest["advisory"], "package": boundary["package"],
+            "range": boundary["range"], "affected": sorted(fc_transitive.affected_versions())}
+
+
 def interactive_inputs(reports):
     native = json.loads((reports / REPORTS["native-cases.json"]).read_bytes())
     devops = native["devops"]
@@ -88,7 +107,7 @@ def interactive_inputs(reports):
             raise ValueError("Document revision differs from native proposal")
         documents.append({"id": f"v{revision}", "label": f"Notice revision {revision}", "digest": digest,
                           "payload": bound, "review": review["version"]})
-    return {"devops": deployments, "document": documents}
+    return {"devops": deployments, "document": documents, "transitive": dependency_inputs()}
 
 
 def build():
