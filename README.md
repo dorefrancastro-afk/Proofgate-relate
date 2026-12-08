@@ -186,7 +186,7 @@ The report `final-domain-effects.json` records each outcome and recovered receip
 
 ## Verify the result
 
-[Verification guide](docs/final-closure/README.md) · [Recorded native results](docs/competitive/results/final-domain-effects.json)
+[Verification guide](docs/final-closure/README.md) · [Interactive demo verification](docs/competitive/FINAL_DEMO_VERIFICATION.md) · [Recorded native results](docs/competitive/results/final-domain-effects.json)
 
 The qualification compares the browser lab and the independent native reference across 116 specified and 24 supplementary order observations. It also exercises saved cuts, evidence substitution, browser persistence, the local execution gate, the three evidence cases, and the controlled benchmark.
 

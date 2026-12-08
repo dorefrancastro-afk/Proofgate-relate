@@ -57,6 +57,9 @@ test('the pinned advisory selects only the release with an affected transitive d
 
     const after = graph.snapshot(true);
     const [independent, affected, replacement] = after.versions;
+    assert.deepEqual(after.versions.map(row => row.label), [
+      'actions/checkout 4.1.0', 'actions/checkout 4.2.2', 'actions/checkout 4.3.0',
+    ]);
     assert.deepEqual(after.selected, ['checkout-v4.2.2']);
     assert.equal(independent.state, 'Eligible in this check');
     assert.deepEqual(independent.paths, []);
@@ -67,5 +70,30 @@ test('the pinned advisory selects only the release with an affected transitive d
     assert.ok(replacement.paths.some(path => path.at(-1) === 'undici 5.29.0'));
     assert.equal(after.advisory.reference, 'GHSA-cxrh-j4jr-qwg3');
     assert.deepEqual(graph.snapshot(false), before);
+  } finally { db.free(); }
+});
+
+test('dependency graph reads reject WASM errors and missing rows', () => {
+  const responses = new Map([
+    ['RETURN 1', {error: 'Graph could not evaluate the query.', rows: []}],
+    ['RETURN 2', {}],
+  ]);
+  const db = {execute: cypher => JSON.stringify(responses.get(cypher) ?? {rows: []})};
+  const graph = new DependencyGraph(db, {artifacts: []});
+
+  assert.throws(() => graph.query('RETURN 1', {}), {message: 'Graph could not evaluate the query.'});
+  assert.throws(() => graph.query('RETURN 2', {}), {message: 'Could not read the dependency graph.'});
+});
+
+test('a release at the advisory timestamp is available before the advisory is applied', () => {
+  const evidence = structuredClone(inputs.transitive);
+  const replacement = evidence.artifacts.find(row => row.id === 'checkout-v4.3.0');
+  replacement.source.published_at = evidence.advisory.published_at;
+  const db = memory();
+  try {
+    const graph = new DependencyGraph(db, evidence);
+    const before = graph.snapshot(false).versions.find(row => row.id === replacement.id);
+    assert.equal(before.state, 'Eligible in this check');
+    assert.equal(before.releasedAfter, false);
   } finally { db.free(); }
 });
